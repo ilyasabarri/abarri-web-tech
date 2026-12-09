@@ -1,0 +1,19 @@
+<div class="page-shell">
+  <app-navbar />
+
+  <main id="main">
+    <app-hero />
+    <app-comparison />
+    <app-live-demos (openDemo)="openDemoModal($event)" />
+    <app-parent-company />
+    <app-sprint-process />
+    <app-pricing (claimSlot)="onClaimSlot()" />
+    <app-booking-contact [preselectedGoalTrigger]="claimTrigger()" />
+  </main>
+
+  <app-footer />
+
+  @if (activeDemo(); as demoId) {
+    <app-demo-modal [industryId]="demoId" (close)="closeDemoModal()" />
+  }
+</div>

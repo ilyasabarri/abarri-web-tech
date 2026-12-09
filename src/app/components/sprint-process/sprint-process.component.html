@@ -1,0 +1,23 @@
+<section id="process" class="section section-divider" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">{{ copy().eyebrow }}</span>
+      <h2 id="process-title" class="section-title">{{ copy().title }}</h2>
+      <p class="section-subtitle">{{ copy().subtitle }}</p>
+    </div>
+
+    <div class="timeline-grid">
+      @for (step of copy().steps; track step.stepLabel) {
+        <article class="surface-card timeline-card">
+          <div class="timeline-card__head">
+            <span class="timeline-card__step">{{ step.stepLabel }}</span>
+            <span class="timeline-card__day">{{ step.dayLabel }}</span>
+          </div>
+          <h3 class="timeline-card__title">{{ step.title }}</h3>
+          <p class="timeline-card__desc">{{ step.description }}</p>
+          <div class="timeline-card__tag">{{ step.deliverableTag }}</div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

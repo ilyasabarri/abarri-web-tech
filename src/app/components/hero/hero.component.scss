@@ -1,0 +1,117 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 56px 68px;
+
+  @media (min-width: 1024px) {
+    padding-block: 84px 92px;
+  }
+}
+
+.hero__grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(620px 320px at 50% -40px, rgba(74, 144, 226, 0.16), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, 56px 56px, 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 92%);
+}
+
+.hero__container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__content {
+  max-width: 860px;
+}
+
+.hero__eyebrow-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 24px;
+  max-width: 100%;
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+.hero__headline {
+  font-size: clamp(2.15rem, 4.8vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.hero__subheadline {
+  margin-top: 22px;
+  max-width: 700px;
+  font-size: clamp(1.02rem, 1.5vw, 1.1875rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.hero__actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero__trust-strip {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.trust-item {
+  padding: 20px 22px;
+}
+
+.trust-item__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trust-item__check {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: var(--status-emerald-soft);
+  border: 1px solid var(--status-emerald-border);
+  color: var(--status-emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trust-item__title {
+  font-size: 0.975rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.trust-item__detail {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}

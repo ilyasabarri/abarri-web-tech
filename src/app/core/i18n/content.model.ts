@@ -1,0 +1,183 @@
+export type Locale = 'en' | 'fr';
+
+export type DemoIndustryId = 'dental' | 'roofing' | 'medspa';
+
+export interface DemoOption {
+  id: string;
+  label: string;
+  durationOrSpec: string;
+  estimateLabel: string;
+}
+
+export interface DemoCard {
+  id: DemoIndustryId;
+  badge: string;
+  title: string;
+  summary: string;
+  features: string[];
+  ctaLabel: string;
+  metricTag: string;
+  simulator: {
+    modalEyebrow: string;
+    modalTitle: string;
+    step1Label: string;
+    step2Label: string;
+    step3Label: string;
+    optionsTitle: string;
+    options: DemoOption[];
+    secondaryFieldLabel: string;
+    secondaryFieldPlaceholder: string;
+    secondaryOptions?: string[];
+    slotTitle: string;
+    slots: string[];
+    nameLabel: string;
+    namePlaceholder: string;
+    phoneLabel: string;
+    phonePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    nextButton: string;
+    backButton: string;
+    submitButton: string;
+    confirmationTitle: string;
+    confirmationSubtitle: string;
+    automationLogs: string[];
+    restartButton: string;
+  };
+}
+
+export interface SiteContent {
+  meta: {
+    title: string;
+    description: string;
+  };
+  nav: {
+    divisionBadge: string;
+    links: {
+      liveSystems: string;
+      process: string;
+      pricing: string;
+      parentCompany: string;
+    };
+    cta: string;
+    toggleLabel: string;
+    menuOpenLabel: string;
+    menuCloseLabel: string;
+  };
+  hero: {
+    eyebrow: string;
+    headline: string;
+    subheadline: string;
+    primaryCta: string;
+    secondaryCta: string;
+    trustStrip: {
+      title: string;
+      detail: string;
+    }[];
+  };
+  comparison: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    problemCard: {
+      badge: string;
+      title: string;
+      items: string[];
+    };
+    solutionCard: {
+      badge: string;
+      title: string;
+      items: string[];
+    };
+  };
+  demos: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    cards: DemoCard[];
+  };
+  parentCompany: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    proofCards: {
+      tag: string;
+      title: string;
+      description: string;
+      url?: string;
+    }[];
+    ctaLink: string;
+  };
+  process: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    steps: {
+      stepLabel: string;
+      dayLabel: string;
+      title: string;
+      description: string;
+      deliverableTag: string;
+    }[];
+  };
+  pricing: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    card: {
+      badge: string;
+      price: string;
+      priceSubtitle: string;
+      checklist: string[];
+      paymentNote: string;
+      cta: string;
+      availabilityText: string;
+    };
+  };
+  booking: {
+    eyebrow: string;
+    headline: string;
+    subcopy: string;
+    emailsLabel: string;
+    locationLabel: string;
+    locationValue: string;
+    form: {
+      nameLabel: string;
+      namePlaceholder: string;
+      websiteLabel: string;
+      websitePlaceholder: string;
+      goalLabel: string;
+      goalOptions: string[];
+      submitButton: string;
+      validationError: string;
+      successTitle: string;
+      successMessage: string;
+      resetButton: string;
+    };
+    scheduler: {
+      badge: string;
+      title: string;
+      duration: string;
+      timezone: string;
+      selectDayLabel: string;
+      days: { label: string; date: string }[];
+      selectTimeLabel: string;
+      times: string[];
+      confirmSlotButton: string;
+      slotConfirmedTitle: string;
+      slotConfirmedSubtitle: string;
+      changeSlotButton: string;
+      embedNote: string;
+    };
+  };
+  footer: {
+    divisionText: string;
+    copyright: string;
+    links: {
+      parentCompany: string;
+      liveDemos: string;
+      pricing: string;
+      contact: string;
+    };
+  };
+}

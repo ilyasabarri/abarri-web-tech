@@ -1,0 +1,175 @@
+<section id="booking" class="section section-divider" aria-labelledby="booking-title">
+  <div class="container">
+    <div class="booking-grid">
+      <!-- Left Column: Direct Contact + Quick Inquiry Form -->
+      <div class="booking-left">
+        <span class="eyebrow">{{ copy().eyebrow }}</span>
+        <h2 id="booking-title" class="section-title">{{ copy().headline }}</h2>
+        <p class="section-subtitle">{{ copy().subcopy }}</p>
+
+        <div class="contact-meta">
+          <div class="contact-meta__item">
+            <span class="contact-meta__label">{{ copy().emailsLabel }}</span>
+            <div class="contact-meta__links">
+              <a href="mailto:ilyas@abarri.tech" class="contact-link">ilyas&#64;abarri.tech</a>
+              <a href="mailto:contact@abarriwebtech.com" class="contact-link">contact&#64;abarriwebtech.com</a>
+            </div>
+          </div>
+          <div class="contact-meta__item">
+            <span class="contact-meta__label">{{ copy().locationLabel }}</span>
+            <p class="contact-meta__value">{{ copy().locationValue }}</p>
+          </div>
+        </div>
+
+        <div class="surface-card inquiry-card">
+          @if (!formSubmitted()) {
+            <form (ngSubmit)="submitForm()" novalidate class="inquiry-form">
+              <div class="field-group">
+                <label class="field-label" for="lead-name">{{ copy().form.nameLabel }} *</label>
+                <input
+                  id="lead-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  class="form-input"
+                  [ngModel]="name()"
+                  (ngModelChange)="name.set($event)"
+                  [placeholder]="copy().form.namePlaceholder"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="lead-url">{{ copy().form.websiteLabel }} *</label>
+                <input
+                  id="lead-url"
+                  name="websiteUrl"
+                  type="url"
+                  autocomplete="url"
+                  class="form-input"
+                  [ngModel]="websiteUrl()"
+                  (ngModelChange)="websiteUrl.set($event)"
+                  [placeholder]="copy().form.websitePlaceholder"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="lead-goal">{{ copy().form.goalLabel }}</label>
+                <select
+                  id="lead-goal"
+                  name="goal"
+                  class="form-input"
+                  [ngModel]="goal()"
+                  (ngModelChange)="goal.set($event)"
+                >
+                  @for (opt of copy().form.goalOptions; track opt) {
+                    <option [value]="opt">{{ opt }}</option>
+                  }
+                </select>
+              </div>
+
+              @if (formError()) {
+                <p class="error-banner" role="alert">{{ copy().form.validationError }}</p>
+              }
+
+              <button type="submit" class="btn btn--primary btn--lg btn--full">
+                {{ copy().form.submitButton }}
+              </button>
+            </form>
+          } @else {
+            <div class="inquiry-success" role="status">
+              <div class="inquiry-success__head">
+                <span class="status-dot" aria-hidden="true"></span>
+                <h3>{{ copy().form.successTitle }}</h3>
+              </div>
+              <p class="inquiry-success__msg">{{ copy().form.successMessage }}</p>
+              <div class="inquiry-success__summary">
+                <div><span>{{ copy().form.nameLabel }}:</span> <strong>{{ name() }}</strong></div>
+                <div><span>{{ copy().form.websiteLabel }}:</span> <strong>{{ websiteUrl() }}</strong></div>
+                <div><span>{{ copy().form.goalLabel }}:</span> <strong>{{ goal() }}</strong></div>
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" (click)="resetForm()">
+                {{ copy().form.resetButton }}
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Right Column: Cal.com / Calendly Dark-Themed Scheduling Container -->
+      <aside class="surface-card scheduler-card" [attr.aria-label]="copy().scheduler.title">
+        <div class="scheduler-card__header">
+          <span class="scheduler-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            {{ copy().scheduler.badge }}
+          </span>
+          <h3 class="scheduler-card__title">{{ copy().scheduler.title }}</h3>
+          <div class="scheduler-card__meta">
+            <span>{{ copy().scheduler.duration }}</span>
+            <span aria-hidden="true">•</span>
+            <span>{{ copy().scheduler.timezone }}</span>
+          </div>
+        </div>
+
+        <div class="scheduler-embed-frame">
+          @if (!slotConfirmed()) {
+            <div class="scheduler-section">
+              <p class="field-label">{{ copy().scheduler.selectDayLabel }}</p>
+              <div class="day-grid">
+                @for (day of copy().scheduler.days; track day.date; let idx = $index) {
+                  <button
+                    type="button"
+                    class="day-pill"
+                    [class.is-selected]="selectedDayIndex() === idx"
+                    (click)="selectedDayIndex.set(idx)"
+                  >
+                    <span class="day-pill__label">{{ day.label }}</span>
+                    <span class="day-pill__date">{{ day.date }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="scheduler-section">
+              <p class="field-label">{{ copy().scheduler.selectTimeLabel }}</p>
+              <div class="time-grid">
+                @for (time of copy().scheduler.times; track time) {
+                  <button
+                    type="button"
+                    class="time-pill"
+                    [class.is-selected]="selectedTime() === time"
+                    (click)="selectedTime.set(time)"
+                  >
+                    {{ time }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--primary btn--full" (click)="confirmSlot()">
+              {{ copy().scheduler.confirmSlotButton }}
+            </button>
+          } @else {
+            <div class="slot-confirmed">
+              <div class="slot-confirmed__head">
+                <span class="status-dot" aria-hidden="true"></span>
+                <h4>{{ copy().scheduler.slotConfirmedTitle }}</h4>
+              </div>
+              <p class="slot-confirmed__sub">{{ copy().scheduler.slotConfirmedSubtitle }}</p>
+              <div class="slot-confirmed__pill">
+                {{ copy().scheduler.days[selectedDayIndex()].label }},
+                {{ copy().scheduler.days[selectedDayIndex()].date }} — {{ selectedTime() }}
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" (click)="changeSlot()">
+                {{ copy().scheduler.changeSlotButton }}
+              </button>
+            </div>
+          }
+        </div>
+
+        <p class="scheduler-embed-note">{{ copy().scheduler.embedNote }}</p>
+      </aside>
+    </div>
+  </div>
+</section>

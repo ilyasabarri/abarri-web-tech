@@ -1,0 +1,50 @@
+<section id="live-systems" class="section section-divider" aria-labelledby="demos-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">{{ copy().eyebrow }}</span>
+      <h2 id="demos-title" class="section-title">{{ copy().title }}</h2>
+      <p class="section-subtitle">{{ copy().subtitle }}</p>
+    </div>
+
+    <div class="demos-grid">
+      @for (card of copy().cards; track card.id) {
+        <article class="surface-card demo-card">
+          <div class="demo-card__top">
+            <span class="demo-card__badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              {{ card.badge }}
+            </span>
+            <span class="demo-card__metric">{{ card.metricTag }}</span>
+          </div>
+
+          <h3 class="demo-card__title">{{ card.title }}</h3>
+          <p class="demo-card__summary">{{ card.summary }}</p>
+
+          <ul class="demo-card__features">
+            @for (feature of card.features; track feature) {
+              <li class="demo-card__feature">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>{{ feature }}</span>
+              </li>
+            }
+          </ul>
+
+          <div class="demo-card__footer">
+            <button
+              type="button"
+              class="btn btn--primary btn--full"
+              (click)="openDemo.emit(card.id)"
+            >
+              <span>{{ card.ctaLabel }}</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,214 @@
+<div
+  class="modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="demo-modal-title"
+  (click)="onBackdropClick($event)"
+>
+  <div class="modal-panel surface-card">
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">{{ demo().simulator.modalEyebrow }}</span>
+        <h2 id="demo-modal-title" class="modal-title">{{ demo().simulator.modalTitle }}</h2>
+      </div>
+      <button
+        type="button"
+        class="modal-close"
+        (click)="close.emit()"
+        aria-label="Close modal"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Stepper -->
+    <div class="modal-stepper" aria-label="Funnel Steps">
+      <div class="stepper-pill" [class.is-active]="step() === 1" [class.is-done]="step() > 1">
+        {{ demo().simulator.step1Label }}
+      </div>
+      <div class="stepper-pill" [class.is-active]="step() === 2" [class.is-done]="step() > 2">
+        {{ demo().simulator.step2Label }}
+      </div>
+      <div class="stepper-pill" [class.is-active]="step() === 3">
+        {{ demo().simulator.step3Label }}
+      </div>
+    </div>
+
+    <!-- Step 1: Select Service & Qualifier -->
+    @if (step() === 1) {
+      <div class="modal-body">
+        <p class="field-label">{{ demo().simulator.optionsTitle }}</p>
+        <div class="option-list">
+          @for (opt of demo().simulator.options; track opt.id) {
+            <button
+              type="button"
+              class="option-row"
+              [class.is-selected]="selectedOptionId() === opt.id"
+              (click)="selectedOptionId.set(opt.id)"
+            >
+              <div class="option-row__main">
+                <span class="option-row__title">{{ opt.label }}</span>
+                <span class="option-row__spec">{{ opt.durationOrSpec }}</span>
+              </div>
+              <span class="option-row__price">{{ opt.estimateLabel }}</span>
+            </button>
+          }
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="demo-secondary">{{ demo().simulator.secondaryFieldLabel }}</label>
+          @if (demo().simulator.secondaryOptions?.length) {
+            <div class="chip-grid">
+              @for (item of demo().simulator.secondaryOptions; track item) {
+                <button
+                  type="button"
+                  class="chip-btn"
+                  [class.is-selected]="secondaryValue() === item"
+                  (click)="secondaryValue.set(item)"
+                >
+                  {{ item }}
+                </button>
+              }
+            </div>
+          } @else {
+            <input
+              id="demo-secondary"
+              type="text"
+              class="form-input"
+              [ngModel]="secondaryValue()"
+              (ngModelChange)="secondaryValue.set($event)"
+              [placeholder]="demo().simulator.secondaryFieldPlaceholder"
+            />
+          }
+        </div>
+
+        <div class="modal-actions modal-actions--end">
+          <button type="button" class="btn btn--primary" (click)="goToStep2()">
+            {{ demo().simulator.nextButton }}
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- Step 2: Time Slot & Contact -->
+    @if (step() === 2) {
+      <div class="modal-body">
+        <div class="selection-summary">
+          <span>{{ selectedOption().label }}</span>
+          <strong>{{ selectedOption().estimateLabel }}</strong>
+        </div>
+
+        <p class="field-label">{{ demo().simulator.slotTitle }}</p>
+        <div class="chip-grid">
+          @for (slot of demo().simulator.slots; track slot) {
+            <button
+              type="button"
+              class="chip-btn"
+              [class.is-selected]="selectedSlot() === slot"
+              (click)="selectedSlot.set(slot)"
+            >
+              {{ slot }}
+            </button>
+          }
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="sim-name">{{ demo().simulator.nameLabel }} *</label>
+            <input
+              id="sim-name"
+              type="text"
+              autocomplete="name"
+              class="form-input"
+              [ngModel]="contactName()"
+              (ngModelChange)="contactName.set($event)"
+              [placeholder]="demo().simulator.namePlaceholder"
+            />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-phone">{{ demo().simulator.phoneLabel }} *</label>
+            <input
+              id="sim-phone"
+              type="tel"
+              autocomplete="tel"
+              class="form-input"
+              [ngModel]="contactPhone()"
+              (ngModelChange)="contactPhone.set($event)"
+              [placeholder]="demo().simulator.phonePlaceholder"
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="sim-email">{{ demo().simulator.emailLabel }}</label>
+          <input
+            id="sim-email"
+            type="email"
+            autocomplete="email"
+            class="form-input"
+            [ngModel]="contactEmail()"
+            (ngModelChange)="contactEmail.set($event)"
+            [placeholder]="demo().simulator.emailPlaceholder"
+          />
+        </div>
+
+        @if (validationError()) {
+          <p class="error-banner" role="alert">
+            Please enter your name and phone/email to run the automated dispatch preview.
+          </p>
+        }
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn--ghost" (click)="backToStep1()">
+            {{ demo().simulator.backButton }}
+          </button>
+          <button type="button" class="btn btn--primary" (click)="submitFunnel()">
+            {{ demo().simulator.submitButton }}
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- Step 3: Live Automation Dispatch Result -->
+    @if (step() === 3) {
+      <div class="modal-body">
+        <div class="confirm-box">
+          <div class="confirm-box__head">
+            <span class="status-dot" aria-hidden="true"></span>
+            <h3>{{ demo().simulator.confirmationTitle }}</h3>
+          </div>
+          <p class="confirm-box__sub">{{ demo().simulator.confirmationSubtitle }}</p>
+
+          <div class="confirm-summary">
+            <div><span>Client:</span> <strong>{{ contactName() }}</strong></div>
+            <div><span>Selection:</span> <strong>{{ selectedOption().label }} ({{ selectedOption().estimateLabel }})</strong></div>
+            <div><span>Slot:</span> <strong>{{ selectedSlot() }}</strong></div>
+            @if (secondaryValue()) {
+              <div><span>{{ demo().simulator.secondaryFieldLabel }}:</span> <strong>{{ secondaryValue() }}</strong></div>
+            }
+          </div>
+        </div>
+
+        <div class="automation-log">
+          @for (log of demo().simulator.automationLogs; track log) {
+            <div class="automation-log__row">
+              <span class="automation-log__check" aria-hidden="true">✓</span>
+              <span>{{ log }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn--secondary" (click)="restart()">
+            {{ demo().simulator.restartButton }}
+          </button>
+          <a href="#booking" class="btn btn--primary" (click)="close.emit()">
+            Build This For My Business →
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</div>

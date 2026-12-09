@@ -1,0 +1,103 @@
+.pricing-card {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 28px;
+  border-color: var(--accent-blue-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(74, 144, 226, 0.25);
+
+  @media (min-width: 768px) {
+    padding: 40px 44px;
+  }
+}
+
+.pricing-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pricing-card__badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-blue-soft);
+  border: 1px solid var(--accent-blue-border);
+  color: #93C5FD;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pricing-card__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--status-emerald);
+}
+
+.pricing-card__price-row {
+  margin-top: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pricing-card__amount {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.pricing-card__subtitle {
+  margin-top: 10px;
+  font-size: 0.975rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.pricing-card__list {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pricing-card__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9625rem;
+  line-height: 1.55;
+}
+
+.pricing-card__check {
+  margin-top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background-color: var(--status-emerald-soft);
+  border: 1px solid var(--status-emerald-border);
+  color: var(--status-emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pricing-card__payment {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}

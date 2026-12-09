@@ -1,0 +1,50 @@
+<section id="pricing" class="section section-divider" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="section-header section-header--center">
+      <span class="eyebrow">{{ copy().eyebrow }}</span>
+      <h2 id="pricing-title" class="section-title">{{ copy().title }}</h2>
+      <p class="section-subtitle">{{ copy().subtitle }}</p>
+    </div>
+
+    <article class="surface-card pricing-card">
+      <div class="pricing-card__top">
+        <span class="pricing-card__badge">{{ copy().card.badge }}</span>
+        <span class="pricing-card__availability">
+          <span class="status-dot" aria-hidden="true"></span>
+          {{ copy().card.availabilityText }}
+        </span>
+      </div>
+
+      <div class="pricing-card__price-row">
+        <span class="pricing-card__amount">{{ copy().card.price }}</span>
+        <p class="pricing-card__subtitle">{{ copy().card.priceSubtitle }}</p>
+      </div>
+
+      <ul class="pricing-card__list">
+        @for (item of copy().card.checklist; track item) {
+          <li class="pricing-card__item">
+            <span class="pricing-card__check" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>{{ item }}</span>
+          </li>
+        }
+      </ul>
+
+      <p class="pricing-card__payment">{{ copy().card.paymentNote }}</p>
+
+      <a
+        href="#booking"
+        class="btn btn--primary btn--lg btn--full"
+        (click)="claimSlot.emit()"
+      >
+        <span>{{ copy().card.cta }}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </article>
+  </div>
+</section>
