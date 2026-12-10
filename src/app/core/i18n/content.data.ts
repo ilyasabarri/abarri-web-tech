@@ -523,6 +523,166 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         pricing: 'Pricing',
         contact: 'Contact',
       },
+      legalLinks: {
+        privacy: 'Privacy Policy',
+        terms: 'Terms of Service',
+        refund: 'Refund Policy',
+      },
+    },
+    legal: {
+      privacy: {
+        eyebrow: 'LEGAL DOCUMENTATION • PRIVACY',
+        title: 'Privacy Policy',
+        metaTitle: 'Privacy Policy — ABARRI WEB TECH',
+        metaDescription:
+          'How ABARRI WEB TECH collects, uses, and protects your inquiry and booking data.',
+        lastUpdatedLabel: 'Effective Date: December 10, 2026',
+        summary:
+          'ABARRI WEB TECH (a division of ABARRI Technology, abarri.tech) respects your privacy. This policy explains what information we collect when you browse this website or submit a project inquiry, how it is stored, and your rights.',
+        sections: [
+          {
+            heading: '1. Information You Provide Directly',
+            paragraphs: [
+              'When you submit a project brief or book a 15-minute discovery call through our inquiry form, we collect only the details needed to review your request and respond:',
+            ],
+            bullets: [
+              'Your name and preferred contact method (email address or WhatsApp number)',
+              'Selected service tier (Simple, Standard, or Complex) and optional primary goal',
+              'Optional current business website URL and required project notes describing your build',
+              'Optional discovery call day and time slot selected in the scheduler',
+            ],
+          },
+          {
+            heading: '2. Technical Data, Currency Localization & Preferences',
+            paragraphs: [
+              'To serve fast regional pricing and preserve your viewing preferences, our website performs minimal client-side checks:',
+            ],
+            bullets: [
+              'Automatic region check via ipapi.co (with browser timezone fallback) strictly to display pricing in USD ($) for international visitors or Moroccan Dirhams (DH) for visitors in Morocco.',
+              'Browser localStorage preferences to remember your selected color theme (dark or light), language (EN or FR), and manual currency override.',
+              'We do not sell, rent, or broker your personal data, and we do not run third-party behavioral advertising trackers.',
+            ],
+          },
+          {
+            heading: '3. How Your Data Is Stored & Processed',
+            paragraphs: [
+              'Submitted project inquiries and call bookings are securely recorded in Google Firebase (Cloud Firestore) and forwarded by transactional email notification via Web3Forms to our engineering contact inbox (abarri.ilyas@gmail.com) solely for client communication and project scoping.',
+              'We retain inquiry and project records only for as long as necessary to evaluate, deliver, and support your project or comply with standard invoicing obligations.',
+            ],
+          },
+          {
+            heading: '4. Your Rights & Contact',
+            paragraphs: [
+              'You may request access to, correction of, or permanent deletion of any inquiry or booking record we hold at any time by writing to abarri.ilyas@gmail.com.',
+            ],
+          },
+        ],
+        contactPrompt: 'Questions about your personal data or deletion requests?',
+        contactButton: 'Book Call or Send Inquiry',
+        backHomeLabel: '← Back to Home',
+      },
+      terms: {
+        eyebrow: 'LEGAL DOCUMENTATION • TERMS',
+        title: 'Terms of Service',
+        metaTitle: 'Terms of Service — ABARRI WEB TECH',
+        metaDescription:
+          'Service scope, 30% advance payment terms, 7+ day sprint delivery, and 100% code ownership terms for ABARRI WEB TECH.',
+        lastUpdatedLabel: 'Effective Date: December 10, 2026',
+        summary:
+          'These Terms of Service govern web design, engineering, interactive 3D, and lead-automation projects delivered by ABARRI WEB TECH, operating under ABARRI Technology (abarri.tech) from Tangier & Rabat, Morocco.',
+        sections: [
+          {
+            heading: '1. Scope of Services & Delivery Timeline',
+            paragraphs: [
+              'We build custom conversion-focused websites, automated booking and quote funnels, CRM/WhatsApp/SMS integrations, and interactive 3D web experiences tailored to your business.',
+              'Standard delivery timelines start from 7 days minimum once kickoff assets and project brief confirmation are received. Complex multi-integration builds or custom 3D web applications follow the agreed milestone schedule confirmed during scoping.',
+            ],
+          },
+          {
+            heading: '2. Pricing, 30% Advance & Invoicing',
+            paragraphs: [
+              'All packages operate on transparent project-based pricing with zero recurring agency retainers unless separately contracted:',
+            ],
+            bullets: [
+              '30% Advance Payment: Required upon confirming your build slot to schedule engineering time and initiate full sprint production.',
+              '70% Final Balance: Due upon completion and your approval of the staging build prior to final production launch and full handover.',
+              'International payments are invoiced via a verified Payoneer payment link (USD / GBP / EUR); Moroccan clients may settle via local DH invoicing arrangements.',
+            ],
+          },
+          {
+            heading: '3. Client Responsibilities',
+            paragraphs: [
+              'To maintain sprint velocity starting from 7 days, clients agree to provide timely brand assets (logos, copy direction, service pricing/offers, domain DNS access, or required third-party credentials) and consolidated revision feedback within agreed review windows.',
+            ],
+          },
+          {
+            heading: '4. Intellectual Property & 100% Ownership',
+            paragraphs: [
+              'Upon receipt of full final payment, 100% ownership of the custom front-end/back-end source code, build repository, and configured cloud deployment created specifically for your project transfers to you.',
+              'Pre-existing open-source frameworks (such as Angular, Firebase SDKs, or Three.js) remain governed by their respective open-source licenses. ABARRI WEB TECH reserves the right to list live launched work in our portfolio unless a written confidentiality agreement states otherwise.',
+            ],
+          },
+          {
+            heading: '5. Third-Party Services & Limitation of Liability',
+            paragraphs: [
+              'Third-party platforms integrated into your build—including hosting providers, domain registrars, WhatsApp/SMS gateways, CRM tools, and payment processors—operate under their own terms and fee schedules. To the maximum extent permitted by law, ABARRI WEB TECH’s aggregate liability for any claim relating to a project shall not exceed the total fees paid for that specific project.',
+            ],
+          },
+        ],
+        contactPrompt: 'Need clarification on project scope, invoicing, or NDA terms?',
+        contactButton: 'Discuss Your Project',
+        backHomeLabel: '← Back to Home',
+      },
+      refund: {
+        eyebrow: 'LEGAL DOCUMENTATION • REFUNDS',
+        title: 'Refund Policy',
+        metaTitle: 'Refund Policy — ABARRI WEB TECH',
+        metaDescription:
+          'Clear refund and cancellation rules covering the Day-1 prototype stage, 30% advance deposit, and final 70% milestone.',
+        lastUpdatedLabel: 'Effective Date: December 10, 2026',
+        summary:
+          'We structure every build with a Day-1 preview check and milestone split (30% advance / 70% upon delivery) so expectations stay aligned and risk remains minimal on both sides.',
+        sections: [
+          {
+            heading: '1. Pre-Production Prototype Alignment (Day 1)',
+            paragraphs: [
+              'Before locking in full sprint production, we align with you on visual direction and scope through our discovery process and Day-1 custom prototype preview. You are never forced into an open-ended monthly contract.',
+            ],
+          },
+          {
+            heading: '2. 30% Advance Deposit Terms',
+            paragraphs: [
+              'Once you approve moving forward and submit the 30% advance payment to reserve your build slot, our engineering team immediately allocates sprint capacity and begins architecture, UI engineering, and automation setup.',
+              'Because dedicated engineering labor and slot capacity are reserved upon payment, the 30% advance is non-refundable once production engineering work has commenced.',
+            ],
+          },
+          {
+            heading: '3. Cancellations Prior to Final Handover (70% Balance)',
+            paragraphs: [
+              'If business priorities change mid-sprint and you elect to pause or cancel before final launch approval:',
+            ],
+            bullets: [
+              'You will not be charged the remaining 70% final balance unless you choose to proceed to completion and handover.',
+              'Source code and cloud handover require full settlement; partial unpaid builds remain the property of ABARRI WEB TECH until finalized.',
+            ],
+          },
+          {
+            heading: '4. Non-Delivery Guarantee',
+            paragraphs: [
+              'If ABARRI WEB TECH is unable to deliver the agreed prototype or core scope and fails to remedy the issue within 5 business days after receiving written notice at abarri.ilyas@gmail.com, any unrendered advance payment will be refunded in full to your original Payoneer or bank payment method.',
+            ],
+          },
+          {
+            heading: '5. Requesting a Billing Review',
+            paragraphs: [
+              'For any billing question or refund review, contact us directly at abarri.ilyas@gmail.com with your project name and Payoneer/invoice reference. All inquiries receive a written response within 2 business days.',
+            ],
+          },
+        ],
+        contactPrompt: 'Questions about a payment, milestone, or invoice?',
+        contactButton: 'Contact Our Team',
+        backHomeLabel: '← Back to Home',
+      },
     },
   },
   fr: {
@@ -1047,6 +1207,166 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         liveDemos: 'Démos Live',
         pricing: 'Tarif',
         contact: 'Contact',
+      },
+      legalLinks: {
+        privacy: 'Politique de Confidentialité',
+        terms: 'Conditions d’Utilisation',
+        refund: 'Politique de Remboursement',
+      },
+    },
+    legal: {
+      privacy: {
+        eyebrow: 'MENTIONS LÉGALES • CONFIDENTIALITÉ',
+        title: 'Politique de Confidentialité',
+        metaTitle: 'Politique de Confidentialité — ABARRI WEB TECH',
+        metaDescription:
+          'Comment ABARRI WEB TECH collecte, utilise et protège vos données de demande de projet et de rendez-vous.',
+        lastUpdatedLabel: 'Date d’effet : 10 décembre 2026',
+        summary:
+          'ABARRI WEB TECH (division d’ABARRI Technology, abarri.tech) respecte votre vie privée. Cette politique détaille les données collectées lors de votre navigation ou de l’envoi d’un brief projet, leur stockage et vos droits.',
+        sections: [
+          {
+            heading: '1. Données que vous fournissez directement',
+            paragraphs: [
+              'Lorsque vous soumettez un brief projet ou réservez un appel découverte de 15 minutes via notre formulaire, nous collectons uniquement les informations nécessaires pour analyser votre demande et vous répondre :',
+            ],
+            bullets: [
+              'Votre nom et votre canal de contact préféré (adresse email ou numéro WhatsApp)',
+              'L’option tarifaire sélectionnée (Essentiel, Standard ou Complexe) et l’objectif éventuel',
+              'L’URL facultative de votre site existant ainsi que les détails obligatoires décrivant votre projet',
+              'Le jour et le créneau horaire éventuels choisis dans le planificateur d’appel',
+            ],
+          },
+          {
+            heading: '2. Données techniques, devise régionale & préférences',
+            paragraphs: [
+              'Pour adapter automatiquement la devise affichée et conserver vos préférences d’interface, le site effectue des vérifications minimales côté navigateur :',
+            ],
+            bullets: [
+              'Détection régionale automatique via ipapi.co (avec repli sur le fuseau horaire) uniquement pour afficher les tarifs en USD ($) à l’international ou en Dirhams (DH) pour les visiteurs au Maroc.',
+              'Stockage local (localStorage) pour mémoriser votre thème visuel (sombre ou clair), votre langue (EN ou FR) et votre choix manuel de devise.',
+              'Nous ne vendons, louons ni ne partageons vos données à des fins publicitaires et n’utilisons aucun traceur publicitaire tiers.',
+            ],
+          },
+          {
+            heading: '3. Hébergement & Traitement des données',
+            paragraphs: [
+              'Les briefs et demandes de rendez-vous soumis sont enregistrés dans Google Firebase (Cloud Firestore) et transmis par notification email via Web3Forms vers notre adresse de contact ingénierie (abarri.ilyas@gmail.com) exclusivement pour le suivi commercial et la réalisation de votre projet.',
+              'Nous conservons ces données uniquement pendant la durée nécessaire au traitement de votre demande, à la livraison du projet et au respect des obligations comptables.',
+            ],
+          },
+          {
+            heading: '4. Vos droits & Contact',
+            paragraphs: [
+              'Vous pouvez demander à tout moment l’accès, la rectification ou la suppression définitive de vos données de contact ou de réservation en écrivant à abarri.ilyas@gmail.com.',
+            ],
+          },
+        ],
+        contactPrompt: 'Une question sur vos données ou une demande de suppression ?',
+        contactButton: 'Réserver ou Envoyer un Message',
+        backHomeLabel: '← Retour à l’Accueil',
+      },
+      terms: {
+        eyebrow: 'MENTIONS LÉGALES • CONDITIONS',
+        title: 'Conditions d’Utilisation',
+        metaTitle: 'Conditions d’Utilisation — ABARRI WEB TECH',
+        metaDescription:
+          'Périmètre des prestations, acompte de 30 %, délais à partir de 7 jours et cession de propriété totale du code chez ABARRI WEB TECH.',
+        lastUpdatedLabel: 'Date d’effet : 10 décembre 2026',
+        summary:
+          'Les présentes Conditions d’Utilisation encadrent les prestations de création web, d’expériences 3D interactives et d’automatisation de leads réalisées par ABARRI WEB TECH, division d’ABARRI Technology (abarri.tech), basée à Tanger et Rabat, Maroc.',
+        sections: [
+          {
+            heading: '1. Périmètre des services & Délais de livraison',
+            paragraphs: [
+              'Nous concevons et développons des sites web haute conversion sur mesure, des modules de réservation et calculateurs de devis, des intégrations CRM/WhatsApp/SMS ainsi que des expériences web 3D interactives.',
+              'Les délais de réalisation démarrent à partir de 7 jours minimum après confirmation du brief et réception des éléments de démarrage. Les projets complexes (multi-intégrations ou 3D sur mesure) suivent le calendrier validé lors du cadrage.',
+            ],
+          },
+          {
+            heading: '2. Tarification, Acompte de 30 % & Facturation',
+            paragraphs: [
+              'Nos formules reposent sur un tarif forfaitaire transparent, sans abonnement d’agence récurrent sauf contrat de maintenance distinct :',
+            ],
+            bullets: [
+              'Acompte de 30 % : versé à la validation du projet pour réserver votre créneau d’ingénierie et lancer la production complète.',
+              'Solde de 70 % : réglé à la fin du sprint après validation de la version de préproduction et avant la mise en ligne finale et la cession complète.',
+              'Les paiements internationaux s’effectuent via un lien vérifié Payoneer (USD / GBP / EUR) ; au Maroc, le règlement en Dirhams (DH) s’effectue selon les modalités convenues sur facture.',
+            ],
+          },
+          {
+            heading: '3. Collaboration & Responsabilités du Client',
+            paragraphs: [
+              'Afin de tenir nos délais à partir de 7 jours, le client s’engage à fournir dans les temps convenus les éléments nécessaires (logo, textes ou orientations de contenu, accès DNS/hébergement ou comptes tiers) et à regrouper ses retours lors des cycles de révision prévus.',
+            ],
+          },
+          {
+            heading: '4. Propriété Intellectuelle & Cession à 100 %',
+            paragraphs: [
+              'Dès réception du paiement intégral (solde de 70 % compris), la propriété complète du code source spécifique, du dépôt et du déploiement cloud configuré pour le projet est transférée à 100 % au client.',
+              'Les bibliothèques open-source utilisées (telles qu’Angular, les SDK Firebase ou Three.js) restent soumises à leurs licences respectives. Sauf accord de confidentialité (NDA) contraire, ABARRI WEB TECH peut présenter les réalisations publiées dans son portfolio.',
+            ],
+          },
+          {
+            heading: '5. Services Tiers & Limitation de Responsabilité',
+            paragraphs: [
+              'Les services tiers intégrés (hébergeurs, bureaux d’enregistrement de domaines, passerelles SMS/WhatsApp, CRM ou prestataires de paiement) restent régis par leurs propres conditions et tarifs. Dans la limite autorisée par la loi, la responsabilité globale d’ABARRI WEB TECH au titre d’un projet ne saurait excéder le montant total effectivement perçu pour ce projet.',
+            ],
+          },
+        ],
+        contactPrompt: 'Besoin de précisions sur le périmètre, la facturation ou un NDA ?',
+        contactButton: 'Échanger sur Votre Projet',
+        backHomeLabel: '← Retour à l’Accueil',
+      },
+      refund: {
+        eyebrow: 'MENTIONS LÉGALES • REMBOURSEMENTS',
+        title: 'Politique de Remboursement',
+        metaTitle: 'Politique de Remboursement — ABARRI WEB TECH',
+        metaDescription:
+          'Règles transparentes concernant le prototype Jour 1, l’acompte de 30 % et le solde final de 70 % chez ABARRI WEB TECH.',
+        lastUpdatedLabel: 'Date d’effet : 10 décembre 2026',
+        summary:
+          'Chaque projet suit un cadrage clair dès le Jour 1 et un paiement en deux temps (30 % d’acompte au démarrage / 70 % à la livraison) afin de garantir une visibilité totale aux deux parties.',
+        sections: [
+          {
+            heading: '1. Alignement & Prototype Jour 1 avant engagement complet',
+            paragraphs: [
+              'Avant de lancer le développement complet, nous validons ensemble l’orientation visuelle et fonctionnelle dès la phase de découverte et le prototype personnalisé du Jour 1, sans jamais vous enfermer dans un forfait mensuel imposé.',
+            ],
+          },
+          {
+            heading: '2. Conditions relatives à l’acompte de 30 %',
+            paragraphs: [
+              'Une fois votre créneau confirmé et l’acompte de 30 % réglé, notre équipe d’ingénierie mobilise immédiatement sa capacité de production et démarre l’architecture, le développement UI et la mise en place des automatisations.',
+              'En raison de la mobilisation immédiate des ressources d’ingénierie et du blocage du créneau de sprint, l’acompte de 30 % n’est plus remboursable dès le démarrage effectif des travaux de production.',
+            ],
+          },
+          {
+            heading: '3. Annulation avant la livraison finale (Solde de 70 %)',
+            paragraphs: [
+              'Si vos priorités évoluent en cours de sprint et que vous décidez de suspendre ou d’annuler le projet avant la validation finale :',
+            ],
+            bullets: [
+              'Le solde restant de 70 % n’est pas facturé tant que vous ne demandez pas la finalisation et la mise en production.',
+              'La remise complète du code source et le transfert en production demeurent subordonnés au règlement intégral du projet.',
+            ],
+          },
+          {
+            heading: '4. Garantie en cas de non-livraison',
+            paragraphs: [
+              'Si ABARRI WEB TECH se trouvait dans l’impossibilité de livrer le prototype ou le périmètre convenu et n’y remédiait pas dans un délai de 5 jours ouvrés suivant une notification écrite adressée à abarri.ilyas@gmail.com, les sommes avancées pour la prestation non fournie seront intégralement remboursées via le moyen de paiement initial (Payoneer ou virement).',
+            ],
+          },
+          {
+            heading: '5. Demande de réexamen de facturation',
+            paragraphs: [
+              'Pour toute question liée à un paiement ou à une demande de remboursement, contactez-nous directement à abarri.ilyas@gmail.com en précisant le nom de votre projet et la référence Payoneer/facture. Une réponse écrite vous est apportée sous 2 jours ouvrés.',
+            ],
+          },
+        ],
+        contactPrompt: 'Une question sur un règlement, un palier ou une facture ?',
+        contactButton: 'Contacter Notre Équipe',
+        backHomeLabel: '← Retour à l’Accueil',
       },
     },
   },

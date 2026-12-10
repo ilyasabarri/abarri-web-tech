@@ -83,6 +83,31 @@
   &:hover { color: var(--navy-accent); }
 }
 
+.footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__legal-link {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--navy-muted);
+  transition: color var(--transition-fast);
+
+  &:hover,
+  &.is-active {
+    color: var(--navy-accent);
+    text-decoration: underline;
+  }
+}
+
+.footer__legal-sep {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
 .footer__copyright {
   font-size: 0.8125rem;
   color: var(--text-muted);

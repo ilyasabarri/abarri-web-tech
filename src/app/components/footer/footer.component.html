@@ -6,7 +6,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <a href="#top" class="footer__logo" aria-label="AWT — ABARRI WEB TECH">
+        <a routerLink="/" class="footer__logo" aria-label="AWT — ABARRI WEB TECH">
           <img
             src="assets/logo-awt.png"
             alt="AWT — ABARRI WEB TECH"
@@ -24,11 +24,26 @@
           <a href="https://abarri.tech/" target="_blank" rel="noopener noreferrer" class="footer__link">
             {{ copy().links.parentCompany }}
           </a>
-          <a href="#work" class="footer__link">{{ copy().links.work }}</a>
-          <a href="#live-systems" class="footer__link">{{ copy().links.liveDemos }}</a>
-          <a href="#pricing" class="footer__link">{{ copy().links.pricing }}</a>
-          <a href="#booking" class="footer__link">{{ copy().links.contact }}</a>
+          <a routerLink="/" fragment="work" class="footer__link">{{ copy().links.work }}</a>
+          <a routerLink="/" fragment="live-systems" class="footer__link">{{ copy().links.liveDemos }}</a>
+          <a routerLink="/" fragment="pricing" class="footer__link">{{ copy().links.pricing }}</a>
+          <a routerLink="/" fragment="booking" class="footer__link">{{ copy().links.contact }}</a>
         </nav>
+
+        <nav class="footer__legal-links" aria-label="Legal Navigation">
+          <a routerLink="/privacy-policy" routerLinkActive="is-active" class="footer__legal-link">
+            {{ copy().legalLinks.privacy }}
+          </a>
+          <span class="footer__legal-sep" aria-hidden="true">•</span>
+          <a routerLink="/terms-of-service" routerLinkActive="is-active" class="footer__legal-link">
+            {{ copy().legalLinks.terms }}
+          </a>
+          <span class="footer__legal-sep" aria-hidden="true">•</span>
+          <a routerLink="/refund-policy" routerLinkActive="is-active" class="footer__legal-link">
+            {{ copy().legalLinks.refund }}
+          </a>
+        </nav>
+
         <p class="footer__copyright">{{ copy().copyright }}</p>
       </div>
     </div>

@@ -2,7 +2,7 @@
   <header class="navbar">
     <div class="navbar__inner">
       <div class="navbar__brand">
-        <a href="#top" class="navbar__logo" aria-label="AWT — ABARRI WEB TECH">
+        <a routerLink="/" class="navbar__logo" aria-label="AWT — ABARRI WEB TECH">
           <img
             src="assets/logo-awt.png"
             alt="AWT — ABARRI WEB TECH"
@@ -14,11 +14,11 @@
       </div>
 
       <nav class="navbar__links" aria-label="Primary Navigation">
-        <a href="#live-systems" class="navbar__link">{{ content().links.liveSystems }}</a>
-        <a href="#work" class="navbar__link">{{ content().links.work }}</a>
-        <a href="#process" class="navbar__link">{{ content().links.process }}</a>
-        <a href="#pricing" class="navbar__link">{{ content().links.pricing }}</a>
-        <a href="#parent-company" class="navbar__link">{{ content().links.parentCompany }}</a>
+        <a routerLink="/" fragment="live-systems" class="navbar__link">{{ content().links.liveSystems }}</a>
+        <a routerLink="/" fragment="work" class="navbar__link">{{ content().links.work }}</a>
+        <a routerLink="/" fragment="process" class="navbar__link">{{ content().links.process }}</a>
+        <a routerLink="/" fragment="pricing" class="navbar__link">{{ content().links.pricing }}</a>
+        <a routerLink="/" fragment="parent-company" class="navbar__link">{{ content().links.parentCompany }}</a>
       </nav>
 
       <div class="navbar__actions">
@@ -35,7 +35,7 @@
           <span class="lang-toggle__opt" [class.is-active]="locale() === 'fr'">FR</span>
         </button>
 
-        <a href="#booking" class="btn btn--primary btn--sm navbar__cta">
+        <a routerLink="/" fragment="booking" class="btn btn--primary btn--sm navbar__cta">
           {{ content().cta }}
         </a>
 
@@ -62,22 +62,22 @@
     @if (mobileMenuOpen()) {
       <div class="navbar__mobile-drawer" role="region" aria-label="Mobile Menu">
         <div class="navbar__mobile-inner">
-          <a href="#live-systems" class="navbar__mobile-link" (click)="closeMobileMenu()">
+          <a routerLink="/" fragment="live-systems" class="navbar__mobile-link" (click)="closeMobileMenu()">
             {{ content().links.liveSystems }}
           </a>
-          <a href="#work" class="navbar__mobile-link" (click)="closeMobileMenu()">
+          <a routerLink="/" fragment="work" class="navbar__mobile-link" (click)="closeMobileMenu()">
             {{ content().links.work }}
           </a>
-          <a href="#process" class="navbar__mobile-link" (click)="closeMobileMenu()">
+          <a routerLink="/" fragment="process" class="navbar__mobile-link" (click)="closeMobileMenu()">
             {{ content().links.process }}
           </a>
-          <a href="#pricing" class="navbar__mobile-link" (click)="closeMobileMenu()">
+          <a routerLink="/" fragment="pricing" class="navbar__mobile-link" (click)="closeMobileMenu()">
             {{ content().links.pricing }}
           </a>
-          <a href="#parent-company" class="navbar__mobile-link" (click)="closeMobileMenu()">
+          <a routerLink="/" fragment="parent-company" class="navbar__mobile-link" (click)="closeMobileMenu()">
             {{ content().links.parentCompany }}
           </a>
-          <a href="#booking" class="btn btn--primary btn--full" (click)="closeMobileMenu()">
+          <a routerLink="/" fragment="booking" class="btn btn--primary btn--full" (click)="closeMobileMenu()">
             {{ content().cta }}
           </a>
         </div>

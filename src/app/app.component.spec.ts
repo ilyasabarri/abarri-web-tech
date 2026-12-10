@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
 import { LanguageService } from './core/services/language.service';
@@ -155,5 +155,33 @@ describe('App & HomeComponent', () => {
     for (const day of renderedDays) {
       expect(day.isoDate > todayIso).toBeTrue();
     }
+  });
+
+  it('should render footer legal links and serve Privacy Policy, Terms of Service, and Refund Policy routes', async () => {
+    const homeFixture = TestBed.createComponent(HomeComponent);
+    homeFixture.detectChanges();
+    const homeEl = homeFixture.nativeElement as HTMLElement;
+    expect(homeEl.querySelector('a[href="/privacy-policy"]')?.textContent).toContain('Privacy Policy');
+    expect(homeEl.querySelector('a[href="/terms-of-service"]')?.textContent).toContain('Terms of Service');
+    expect(homeEl.querySelector('a[href="/refund-policy"]')?.textContent).toContain('Refund Policy');
+
+    const appFixture = TestBed.createComponent(AppComponent);
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/privacy-policy');
+    appFixture.detectChanges();
+    expect((appFixture.nativeElement as HTMLElement).querySelector('h1')?.textContent).toContain('Privacy Policy');
+
+    await router.navigateByUrl('/terms-of-service');
+    appFixture.detectChanges();
+    const termsEl = appFixture.nativeElement as HTMLElement;
+    expect(termsEl.querySelector('h1')?.textContent).toContain('Terms of Service');
+    expect(termsEl.textContent).toContain('30%');
+
+    await router.navigateByUrl('/refund-policy');
+    appFixture.detectChanges();
+    const refundEl = appFixture.nativeElement as HTMLElement;
+    expect(refundEl.querySelector('h1')?.textContent).toContain('Refund Policy');
+    expect(refundEl.textContent).toContain('30%');
   });
 });

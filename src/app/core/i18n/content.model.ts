@@ -2,6 +2,27 @@ export type Locale = 'en' | 'fr';
 
 export type DemoIndustryId = 'dental' | 'roofing' | 'medspa';
 
+export type LegalDocId = 'privacy' | 'terms' | 'refund';
+
+export interface LegalSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface LegalDocument {
+  eyebrow: string;
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  lastUpdatedLabel: string;
+  summary: string;
+  sections: LegalSection[];
+  contactPrompt: string;
+  contactButton: string;
+  backHomeLabel: string;
+}
+
 export interface SchedulerDay {
   label: string;
   date: string;
@@ -225,5 +246,11 @@ export interface SiteContent {
       pricing: string;
       contact: string;
     };
+    legalLinks: {
+      privacy: string;
+      terms: string;
+      refund: string;
+    };
   };
+  legal: Record<LegalDocId, LegalDocument>;
 }

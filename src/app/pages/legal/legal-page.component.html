@@ -1,0 +1,76 @@
+<div class="page-shell">
+  <app-navbar />
+
+  <main id="main" class="legal-main">
+    <section class="legal-hero" aria-labelledby="legal-page-title">
+      <div class="container legal-container">
+        <a routerLink="/" class="legal-back-link">
+          {{ doc().backHomeLabel }}
+        </a>
+
+        <div class="legal-header">
+          <span class="eyebrow">{{ doc().eyebrow }}</span>
+          <h1 id="legal-page-title" class="legal-title">{{ doc().title }}</h1>
+          <p class="legal-summary">{{ doc().summary }}</p>
+          <span class="legal-updated">{{ doc().lastUpdatedLabel }}</span>
+        </div>
+
+        <nav class="legal-tabs" aria-label="Legal Documents">
+          <a
+            routerLink="/privacy-policy"
+            routerLinkActive="is-active"
+            class="legal-tab"
+          >
+            {{ footerLinks().privacy }}
+          </a>
+          <a
+            routerLink="/terms-of-service"
+            routerLinkActive="is-active"
+            class="legal-tab"
+          >
+            {{ footerLinks().terms }}
+          </a>
+          <a
+            routerLink="/refund-policy"
+            routerLinkActive="is-active"
+            class="legal-tab"
+          >
+            {{ footerLinks().refund }}
+          </a>
+        </nav>
+
+        <div class="legal-sections">
+          @for (section of doc().sections; track section.heading) {
+            <article class="surface-card legal-card">
+              <h2 class="legal-card__heading">{{ section.heading }}</h2>
+              @for (paragraph of section.paragraphs; track paragraph) {
+                <p class="legal-card__text">{{ paragraph }}</p>
+              }
+              @if (section.bullets?.length) {
+                <ul class="legal-card__list">
+                  @for (bullet of section.bullets; track bullet) {
+                    <li class="legal-card__item">{{ bullet }}</li>
+                  }
+                </ul>
+              }
+            </article>
+          }
+        </div>
+
+        <div class="surface-card legal-cta-card">
+          <div>
+            <p class="legal-cta-card__title">{{ doc().contactPrompt }}</p>
+            <a href="mailto:abarri.ilyas@gmail.com" class="legal-cta-card__email">
+              abarri.ilyas&#64;gmail.com
+            </a>
+          </div>
+          <a routerLink="/" fragment="booking" class="btn btn--primary">
+            <span>{{ doc().contactButton }}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <app-footer />
+</div>
