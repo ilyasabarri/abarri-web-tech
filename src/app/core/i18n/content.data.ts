@@ -346,7 +346,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           tag: 'AI Platform',
           title: 'Drawnaq',
           description: 'AI-powered visual design generation platform engineered by ABARRI Tech.',
-          url: 'https://www.drawnaq.com/',
+          url: 'https://abarri.tech/en/realisations/drawnaq',
         },
         {
           tag: 'Enterprise & B2B Deployments',
@@ -871,7 +871,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           title: 'Drawnaq',
           description:
             'Plateforme de création et génération visuelle propulsée par l’IA conçue par ABARRI Tech.',
-          url: 'https://www.drawnaq.com/',
+          url: 'https://abarri.tech/en/realisations/drawnaq',
         },
         {
           tag: 'Déploiements Entreprise & B2B',
