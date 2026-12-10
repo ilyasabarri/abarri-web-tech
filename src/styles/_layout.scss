@@ -37,6 +37,20 @@ body {
 
 ::view-transition-new(root) {
   z-index: 9999;
+  will-change: clip-path;
+}
+
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+  backdrop-filter: none !important;
+}
+
+html.theme-transitioning .theme-switch,
+html.theme-transitioning .theme-switch * {
+  transition-property: transform, opacity, background, box-shadow !important;
+  transition-duration: 340ms !important;
 }
 
 h1, h2, h3, h4 {

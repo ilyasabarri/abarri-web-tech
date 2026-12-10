@@ -27,15 +27,7 @@ export class ThemeService {
     }
 
     effect(() => {
-      const mode = this.theme();
-      const root = this.document.documentElement;
-      root.classList.toggle('theme-light', mode === 'light');
-      root.style.colorScheme = mode;
-
-      const metaTheme = this.document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) {
-        metaTheme.setAttribute('content', mode === 'light' ? '#F8FAFC' : '#0D131F');
-      }
+      this.applyThemeToDom(this.theme());
     });
   }
 
@@ -46,12 +38,24 @@ export class ThemeService {
 
   setTheme(mode: ThemeMode): void {
     this.theme.set(mode);
+    this.applyThemeToDom(mode);
     if (isPlatformBrowser(this.platformId)) {
       try {
         localStorage.setItem(STORAGE_KEY, mode);
       } catch {
         // Ignore storage errors
       }
+    }
+  }
+
+  private applyThemeToDom(mode: ThemeMode): void {
+    const root = this.document.documentElement;
+    root.classList.toggle('theme-light', mode === 'light');
+    root.style.colorScheme = mode;
+
+    const metaTheme = this.document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', mode === 'light' ? '#F8FAFC' : '#0D131F');
     }
   }
 
@@ -62,7 +66,10 @@ export class ThemeService {
     }
 
     const doc = this.document as Document & {
-      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+      startViewTransition?: (cb: () => void) => {
+        ready: Promise<void>;
+        finished: Promise<void>;
+      };
     };
 
     const prefersReducedMotion =
@@ -90,13 +97,17 @@ export class ThemeService {
       Math.max(y, window.innerHeight - y)
     );
 
+    const root = this.document.documentElement;
+    // Freeze competing CSS transitions and heavy backdrop-filters while snapshotting
+    root.classList.add('theme-transitioning');
+
     const transition = doc.startViewTransition(() => {
       this.setTheme(next);
     });
 
     transition.ready
       .then(() => {
-        this.document.documentElement.animate(
+        root.animate(
           {
             clipPath: [
               `circle(0px at ${x}px ${y}px)`,
@@ -104,7 +115,7 @@ export class ThemeService {
             ],
           },
           {
-            duration: 500,
+            duration: 340,
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             pseudoElement: '::view-transition-new(root)',
           }
@@ -112,6 +123,11 @@ export class ThemeService {
       })
       .catch(() => {
         // Fallback already applied
+      });
+
+    transition.finished
+      .finally(() => {
+        root.classList.remove('theme-transitioning');
       });
   }
 }
