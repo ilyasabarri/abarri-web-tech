@@ -3,15 +3,15 @@ import { Locale, SiteContent } from './content.model';
 export const SITE_CONTENT: Record<Locale, SiteContent> = {
   en: {
     meta: {
-      title: 'ABARRI WEB TECH — Custom Booking Websites & Automated Lead Systems in 7 Days',
+      title: 'ABARRI WEB TECH — Custom Booking Websites & Automated Lead Systems Starting From 7 Days',
       description:
-        'High-speed web development and lead-automation division of ABARRI Technology (abarri.tech). Whatever your business, we build your virtual presence in the best way possible—custom websites, booking engines, and automated lead funnels in 7 days.',
+        'High-speed web development and lead-automation division of ABARRI Technology (abarri.tech). Whatever your business, we build your virtual presence in the best way possible—custom websites, booking engines, and automated lead funnels delivered starting from 7 days.',
     },
     nav: {
       divisionBadge: 'A Division of ABARRI Technology',
       links: {
         liveSystems: 'Live Systems',
-        process: '7-Day Process',
+        process: '7+ Day Process',
         pricing: 'Pricing',
         parentCompany: 'Parent Company',
       },
@@ -22,15 +22,15 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
     },
     hero: {
       eyebrow: 'HIGH-SPEED WEB & AUTOMATION DIVISION • ABARRI.TECH',
-      headline: 'Custom Booking Websites & Automated Lead Systems Built in 7 Days.',
+      headline: 'Custom Booking Websites & Automated Lead Systems Starting From 7 Days.',
       subheadline:
-        'Whatever your business, we engineer your virtual presence in the best way possible. Stop losing mobile visitors and after-hours inquiries to slow, static websites—get a custom conversion platform connected to your calendar, SMS/WhatsApp, and CRM for one flat fee.',
+        'Whatever your business, we engineer your virtual presence in the best way possible. Stop losing mobile visitors and after-hours inquiries to slow, static websites—get a custom conversion platform connected to your calendar, SMS/WhatsApp, and CRM in as little as 7 days for one flat fee.',
       primaryCta: 'Book a 15-Minute Demo Call',
       secondaryCta: 'Explore Live Demos',
       trustStrip: [
         {
-          title: '7-Day Turnaround',
-          detail: 'From live prototype to production launch',
+          title: '7-Day Minimum Turnaround',
+          detail: 'From live prototype to launch starting from 7 days, depending on scope',
         },
         {
           title: '100% Ownership',
@@ -64,7 +64,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           'Sub-second custom Angular web application engineered for mobile conversion',
           'Embedded 24/7 instant booking & automated quote-calculator funnel',
           'Automated SMS, email, and WhatsApp lead routing via Make.com & Firebase',
-          'Delivered in 7 days for a transparent one-time investment',
+          'Delivered starting from 7 days for a transparent one-time investment',
         ],
       },
     },
@@ -300,9 +300,9 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
     },
     process: {
       eyebrow: 'EXECUTION TIMELINE',
-      title: 'The 7-Day Sprint Process',
+      title: 'The 7+ Day Sprint Process',
       subtitle:
-        'A tightly scoped engineering sprint that replaces multi-month agency delays with a predictable launch week.',
+        'A tightly scoped engineering sprint starting from 7 days minimum—replacing multi-month agency delays with a clear, predictable launch timeline.',
       steps: [
         {
           stepLabel: 'Step 01',
@@ -314,7 +314,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         },
         {
           stepLabel: 'Step 02',
-          dayLabel: 'Days 2–5',
+          dayLabel: 'Days 2–5+',
           title: 'Full Engineering & Automation',
           description:
             'Complete custom build in Angular & Firebase, integrated with your booking calendar, SMS/WhatsApp alerts, and CRM.',
@@ -322,7 +322,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         },
         {
           stepLabel: 'Step 03',
-          dayLabel: 'Day 7',
+          dayLabel: 'Day 7+',
           title: 'Launch, SEO & Full Handover',
           description:
             'Deployed on fast global cloud hosting with technical SEO, SSL security, analytics, and 100% ownership transferred to you.',
@@ -348,7 +348,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         ],
         paymentNote:
           'Secure international invoicing via a Payoneer verified payment link (USD / GBP / EUR).',
-        cta: 'Claim Your 7-Day Build Slot',
+        cta: 'Claim Your Build Slot',
         availabilityText: '2 build slots open this week',
       },
     },
@@ -368,7 +368,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         websitePlaceholder: 'https://yourbusiness.com',
         goalLabel: 'Primary Goal',
         goalOptions: [
-          'Claim $1,200 7-Day Turnkey Build Slot',
+          'Claim $1,200 Turnkey Build Slot (7+ Days)',
           'Custom Brand Website & Complete Virtual Presence',
           'Booking Website + Automated SMS / WhatsApp Reminders',
           'Instant Quote Calculator & Automated CRM Lead Funnel',
@@ -415,15 +415,15 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
   },
   fr: {
     meta: {
-      title: 'ABARRI WEB TECH — Sites de Réservation & Systèmes Automatisés en 7 Jours',
+      title: 'ABARRI WEB TECH — Sites Sur Mesure & Systèmes Automatisés dès 7 Jours',
       description:
-        "Division haute vélocité d'ABARRI Technology (abarri.tech). Quel que soit votre secteur, nous créons votre présence digitale dans les meilleures conditions : sites sur mesure, réservation et tunnels automatisés en 7 jours.",
+        "Division haute vélocité d'ABARRI Technology (abarri.tech). Quel que soit votre secteur, nous créons votre présence digitale dans les meilleures conditions : sites sur mesure, réservation et tunnels automatisés livrés à partir de 7 jours.",
     },
     nav: {
       divisionBadge: "Une division d'ABARRI Technology",
       links: {
         liveSystems: 'Systèmes Live',
-        process: 'Sprint 7 Jours',
+        process: 'Sprint 7+ Jours',
         pricing: 'Tarif',
         parentCompany: 'Maison Mère',
       },
@@ -434,15 +434,15 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
     },
     hero: {
       eyebrow: 'DIVISION WEB & AUTOMATISATION HAUTE VÉLOCITÉ • ABARRI.TECH',
-      headline: 'Sites de Réservation Sur Mesure & Systèmes de Leads Automatisés en 7 Jours.',
+      headline: 'Sites de Réservation Sur Mesure & Systèmes de Leads Automatisés dès 7 Jours.',
       subheadline:
-        'Quel que soit votre secteur d’activité, nous concevons votre présence digitale de la meilleure façon possible. Ne perdez plus de visiteurs mobiles ni de demandes hors horaires sur un site lent : obtenez une plateforme connectée à votre agenda, SMS/WhatsApp et CRM pour un tarif unique.',
+        'Quel que soit votre secteur d’activité, nous concevons votre présence digitale de la meilleure façon possible. Ne perdez plus de visiteurs mobiles ni de demandes hors horaires sur un site lent : obtenez une plateforme connectée à votre agenda, SMS/WhatsApp et CRM à partir de 7 jours pour un tarif unique.',
       primaryCta: 'Réserver un Appel Démo de 15 Min',
       secondaryCta: 'Explorer les Démos Live',
       trustStrip: [
         {
-          title: 'Livraison en 7 Jours',
-          detail: 'Du prototype interactif jusqu’au lancement en production',
+          title: 'Délai Minimum : 7 Jours',
+          detail: 'Du prototype à la mise en ligne dès 7 jours selon la portée du projet',
         },
         {
           title: 'Propriété à 100 %',
@@ -476,7 +476,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           'Application web Angular sur mesure ultra-rapide conçue pour le mobile',
           'Réservation 24/7 intégrée & calculateur de devis automatisé',
           'Routage instantané SMS, email et WhatsApp via Make.com & Firebase',
-          'Livré en 7 jours pour un investissement unique et transparent',
+          'Livré à partir de 7 jours pour un investissement unique et transparent',
         ],
       },
     },
@@ -714,9 +714,9 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
     },
     process: {
       eyebrow: 'CALENDRIER D’EXÉCUTION',
-      title: 'Le Processus Sprint en 7 Jours',
+      title: 'Le Processus Sprint (7 Jours Minimum)',
       subtitle:
-        'Un sprint d’ingénierie rigoureux qui remplace les délais d’agence de plusieurs mois par une mise en ligne prévisible.',
+        'Un sprint d’ingénierie rigoureux à partir de 7 jours minimum qui remplace les délais d’agence de plusieurs mois par un calendrier clair et prévisible.',
       steps: [
         {
           stepLabel: 'Étape 01',
@@ -728,7 +728,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         },
         {
           stepLabel: 'Étape 02',
-          dayLabel: 'Jours 2–5',
+          dayLabel: 'Jours 2–5+',
           title: 'Ingénierie & Automatisation Complète',
           description:
             'Développement complet sous Angular & Firebase, connecté à votre agenda de réservation, alertes SMS/WhatsApp et CRM.',
@@ -736,7 +736,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         },
         {
           stepLabel: 'Étape 03',
-          dayLabel: 'Jour 7',
+          dayLabel: 'Jour 7+',
           title: 'Lancement, SEO & Transfert Total',
           description:
             'Déployé sur un hébergement cloud mondial rapide avec SEO technique, sécurité SSL, analytics et propriété transférée à 100 %.',
@@ -762,7 +762,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         ],
         paymentNote:
           'Facturation internationale sécurisée via un lien de paiement vérifié Payoneer (USD / GBP / EUR).',
-        cta: 'Réserver Votre Créneau de 7 Jours',
+        cta: 'Réserver Votre Créneau de Lancement',
         availabilityText: '2 créneaux ouverts cette semaine',
       },
     },
@@ -782,7 +782,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         websitePlaceholder: 'https://votreentreprise.ma',
         goalLabel: 'Objectif Principal',
         goalOptions: [
-          'Réserver le Forfait Clé en Main 7 Jours (12 000 MAD)',
+          'Réserver le Forfait Clé en Main (12 000 MAD • dès 7 Jours)',
           'Site Vitrine Premium & Présence Digitale Complète',
           'Site de Réservation + Rappels Automatiques SMS / WhatsApp',
           'Calculateur de Devis Instantané & Tunnel CRM Automatisé',

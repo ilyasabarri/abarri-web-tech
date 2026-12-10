@@ -19,7 +19,7 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Custom Booking Websites & Automated Lead Systems Built in 7 Days.'
+      'Custom Booking Websites & Automated Lead Systems Starting From 7 Days.'
     );
     expect(compiled.textContent).toContain('$1,200');
   });
@@ -31,7 +31,7 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Sites de Réservation Sur Mesure & Systèmes de Leads Automatisés en 7 Jours.'
+      'Sites de Réservation Sur Mesure & Systèmes de Leads Automatisés dès 7 Jours.'
     );
     expect(compiled.textContent).toContain('12 000 MAD');
   });
