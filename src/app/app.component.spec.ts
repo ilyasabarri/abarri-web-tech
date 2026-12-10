@@ -34,6 +34,7 @@ describe('App & HomeComponent', () => {
     expect(compiled.textContent).toContain('$1,199');
     expect(compiled.textContent).toContain('$1,499');
     expect(compiled.textContent).toContain('$1,999+');
+    expect(compiled.textContent).toContain('30% advance');
     expect(compiled.textContent).toContain('3D');
     expect(compiled.textContent).toContain('abarri.ilyas@gmail.com');
   });

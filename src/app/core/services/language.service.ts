@@ -51,8 +51,8 @@ export class LanguageService {
 
     const maSubtitle =
       lang === 'fr'
-        ? 'Tarification transparente selon le projet • Zéro frais récurrents d’agence'
-        : 'Transparent project-based pricing • Zero monthly charges';
+        ? 'Tarification selon le projet • 30 % d’acompte • Zéro frais récurrents d’agence'
+        : 'Transparent project-based pricing • 30% advance • Zero monthly charges';
 
     return {
       ...base,

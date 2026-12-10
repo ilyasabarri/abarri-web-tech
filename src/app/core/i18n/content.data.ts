@@ -397,13 +397,13 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         'Everything required to replace a leaking brochure site with an automated 24/7 booking and lead-capture engine.',
       availabilityText: '2 build slots open this week',
       paymentNote:
-        'Secure international invoicing via a Payoneer verified payment link (USD / GBP / EUR).',
+        '30% advance to start your build, remaining 70% upon delivery • Secure international invoicing via a Payoneer verified payment link (USD / GBP / EUR).',
       tiers: [
         {
           id: 'simple',
           name: 'Simple',
           price: '$1,199',
-          priceSubtitle: 'One-time payment • Zero monthly charges',
+          priceSubtitle: 'One-time payment • 30% advance • Zero monthly charges',
           summary: '4–5 pages, clean conversion-focused layouts, and automated lead capture.',
           checklist: [
             'Custom mobile-first website (up to 5 core pages / high-converting landing architecture)',
@@ -421,7 +421,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           badge: 'RECOMMENDED',
           recommended: true,
           price: '$1,499',
-          priceSubtitle: 'One-time payment • Zero monthly charges',
+          priceSubtitle: 'One-time payment • 30% advance • Zero monthly charges',
           summary: '6–7 pages, bespoke detailed layouts, and multi-channel booking + CRM automation.',
           checklist: [
             '6–7 custom mobile-first pages with conversion architecture',
@@ -438,7 +438,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           name: 'Complex',
           badge: '3D & WEB APPS',
           price: '$1,999+',
-          priceSubtitle: 'Scope-based one-time fee • Zero monthly charges',
+          priceSubtitle: 'Scope-based one-time fee • 30% advance • Zero monthly charges',
           summary: '7+ pages or custom web app featuring interactive 3D visuals and advanced integrations.',
           checklist: [
             '7+ custom pages or full-stack web application architecture',
@@ -922,13 +922,13 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         'Tout le nécessaire pour remplacer un site statique par un moteur de prise de rendez-vous et de capture de leads actif 24/7.',
       availabilityText: '2 créneaux ouverts cette semaine',
       paymentNote:
-        'Facturation internationale sécurisée via un lien de paiement vérifié Payoneer (USD / GBP / EUR).',
+        '30 % d’acompte au démarrage du projet, 70 % à la livraison • Facturation internationale sécurisée via un lien de paiement vérifié Payoneer (USD / GBP / EUR).',
       tiers: [
         {
           id: 'simple',
           name: 'Essentiel',
           price: '$1,199',
-          priceSubtitle: 'Paiement unique • Zéro abonnement mensuel',
+          priceSubtitle: 'Paiement unique • 30 % d’acompte • Zéro abonnement mensuel',
           summary: '4–5 pages, architecture épurée orientée conversion et capture automatisée.',
           checklist: [
             'Site web mobile-first sur mesure (jusqu’à 5 pages clés / architecture de conversion)',
@@ -946,7 +946,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           badge: 'RECOMMANDÉ',
           recommended: true,
           price: '$1,499',
-          priceSubtitle: 'Paiement unique • Zéro abonnement mensuel',
+          priceSubtitle: 'Paiement unique • 30 % d’acompte • Zéro abonnement mensuel',
           summary: '6–7 pages, design sur mesure détaillé et automatisation CRM multicanale.',
           checklist: [
             '6–7 pages mobile-first sur mesure orientées conversion',
@@ -963,7 +963,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           name: 'Complexe',
           badge: '3D & WEB APP',
           price: '$1,999+',
-          priceSubtitle: 'Tarif unique selon portée • Zéro abonnement mensuel',
+          priceSubtitle: 'Tarif unique selon portée • 30 % d’acompte • Zéro abonnement mensuel',
           summary: '7+ pages ou application web complète avec 3D interactive et intégrations avancées.',
           checklist: [
             '7+ pages sur mesure ou architecture d’application web complète',
