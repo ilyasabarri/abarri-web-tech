@@ -1,85 +1,87 @@
-<header class="navbar">
-  <div class="container navbar__inner">
-    <div class="navbar__brand">
-      <a href="#top" class="navbar__logo" aria-label="AWT — ABARRI WEB TECH">
-        <img
-          src="assets/logo-awt.png"
-          alt="AWT — ABARRI WEB TECH"
-          width="136"
-          height="40"
-          class="navbar__logo-img"
-        />
-      </a>
-    </div>
-
-    <nav class="navbar__links" aria-label="Primary Navigation">
-      <a href="#live-systems" class="navbar__link">{{ content().links.liveSystems }}</a>
-      <a href="#work" class="navbar__link">{{ content().links.work }}</a>
-      <a href="#process" class="navbar__link">{{ content().links.process }}</a>
-      <a href="#pricing" class="navbar__link">{{ content().links.pricing }}</a>
-      <a href="#parent-company" class="navbar__link">{{ content().links.parentCompany }}</a>
-    </nav>
-
-    <div class="navbar__actions">
-      <app-theme-toggle />
-
-      <button
-        type="button"
-        class="lang-toggle"
-        (click)="toggleLanguage()"
-        [attr.aria-label]="content().toggleLabel"
-      >
-        <span class="lang-toggle__opt" [class.is-active]="locale() === 'en'">EN</span>
-        <span class="lang-toggle__sep" aria-hidden="true">/</span>
-        <span class="lang-toggle__opt" [class.is-active]="locale() === 'fr'">FR</span>
-      </button>
-
-      <a href="#booking" class="btn btn--primary btn--sm navbar__cta">
-        {{ content().cta }}
-      </a>
-
-      <button
-        type="button"
-        class="navbar__menu-btn"
-        (click)="toggleMobileMenu()"
-        [attr.aria-expanded]="mobileMenuOpen()"
-        [attr.aria-label]="mobileMenuOpen() ? content().menuCloseLabel : content().menuOpenLabel"
-      >
-        @if (mobileMenuOpen()) {
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
-          </svg>
-        } @else {
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
-          </svg>
-        }
-      </button>
-    </div>
-  </div>
-
-  @if (mobileMenuOpen()) {
-    <div class="navbar__mobile-drawer" role="region" aria-label="Mobile Menu">
-      <div class="container navbar__mobile-inner">
-        <a href="#live-systems" class="navbar__mobile-link" (click)="closeMobileMenu()">
-          {{ content().links.liveSystems }}
-        </a>
-        <a href="#work" class="navbar__mobile-link" (click)="closeMobileMenu()">
-          {{ content().links.work }}
-        </a>
-        <a href="#process" class="navbar__mobile-link" (click)="closeMobileMenu()">
-          {{ content().links.process }}
-        </a>
-        <a href="#pricing" class="navbar__mobile-link" (click)="closeMobileMenu()">
-          {{ content().links.pricing }}
-        </a>
-        <a href="#parent-company" class="navbar__mobile-link" (click)="closeMobileMenu()">
-          {{ content().links.parentCompany }}
-        </a>
-        <a href="#booking" class="btn btn--primary btn--full" (click)="closeMobileMenu()">
-          {{ content().cta }}
+<div class="navbar-wrap">
+  <header class="navbar">
+    <div class="navbar__inner">
+      <div class="navbar__brand">
+        <a href="#top" class="navbar__logo" aria-label="AWT — ABARRI WEB TECH">
+          <img
+            src="assets/logo-awt.png"
+            alt="AWT — ABARRI WEB TECH"
+            width="136"
+            height="40"
+            class="navbar__logo-img"
+          />
         </a>
       </div>
+
+      <nav class="navbar__links" aria-label="Primary Navigation">
+        <a href="#live-systems" class="navbar__link">{{ content().links.liveSystems }}</a>
+        <a href="#work" class="navbar__link">{{ content().links.work }}</a>
+        <a href="#process" class="navbar__link">{{ content().links.process }}</a>
+        <a href="#pricing" class="navbar__link">{{ content().links.pricing }}</a>
+        <a href="#parent-company" class="navbar__link">{{ content().links.parentCompany }}</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <app-theme-toggle />
+
+        <button
+          type="button"
+          class="lang-toggle"
+          (click)="toggleLanguage()"
+          [attr.aria-label]="content().toggleLabel"
+        >
+          <span class="lang-toggle__opt" [class.is-active]="locale() === 'en'">EN</span>
+          <span class="lang-toggle__sep" aria-hidden="true">/</span>
+          <span class="lang-toggle__opt" [class.is-active]="locale() === 'fr'">FR</span>
+        </button>
+
+        <a href="#booking" class="btn btn--primary btn--sm navbar__cta">
+          {{ content().cta }}
+        </a>
+
+        <button
+          type="button"
+          class="navbar__menu-btn"
+          (click)="toggleMobileMenu()"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          [attr.aria-label]="mobileMenuOpen() ? content().menuCloseLabel : content().menuOpenLabel"
+        >
+          @if (mobileMenuOpen()) {
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+            </svg>
+          } @else {
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+            </svg>
+          }
+        </button>
+      </div>
     </div>
-  }
-</header>
+
+    @if (mobileMenuOpen()) {
+      <div class="navbar__mobile-drawer" role="region" aria-label="Mobile Menu">
+        <div class="navbar__mobile-inner">
+          <a href="#live-systems" class="navbar__mobile-link" (click)="closeMobileMenu()">
+            {{ content().links.liveSystems }}
+          </a>
+          <a href="#work" class="navbar__mobile-link" (click)="closeMobileMenu()">
+            {{ content().links.work }}
+          </a>
+          <a href="#process" class="navbar__mobile-link" (click)="closeMobileMenu()">
+            {{ content().links.process }}
+          </a>
+          <a href="#pricing" class="navbar__mobile-link" (click)="closeMobileMenu()">
+            {{ content().links.pricing }}
+          </a>
+          <a href="#parent-company" class="navbar__mobile-link" (click)="closeMobileMenu()">
+            {{ content().links.parentCompany }}
+          </a>
+          <a href="#booking" class="btn btn--primary btn--full" (click)="closeMobileMenu()">
+            {{ content().cta }}
+          </a>
+        </div>
+      </div>
+    }
+  </header>
+</div>

@@ -1,4 +1,4 @@
-<section id="live-systems" class="section section-divider" aria-labelledby="demos-title">
+<section id="live-systems" class="section section--tinted section-divider" aria-labelledby="demos-title">
   <div class="container">
     <div class="section-header">
       <span class="eyebrow">{{ copy().eyebrow }}</span>
@@ -7,8 +7,12 @@
     </div>
 
     <div class="demos-grid">
-      @for (card of copy().cards; track card.id) {
+      @for (card of copy().cards; track card.id; let idx = $index) {
         <article class="surface-card demo-card">
+          <div class="demo-card__icon-box" aria-hidden="true">
+            <span>0{{ idx + 1 }}</span>
+          </div>
+
           <div class="demo-card__top">
             <span class="demo-card__badge">
               <span class="status-dot" aria-hidden="true"></span>

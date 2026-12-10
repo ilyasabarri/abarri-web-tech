@@ -1,43 +1,88 @@
 <section id="top" class="hero">
-  <div class="hero__grid-bg" aria-hidden="true"></div>
+  <div class="hero__backdrop" aria-hidden="true"></div>
+
   <div class="container hero__container">
-    <div class="hero__content">
-      <div class="hero__eyebrow-wrap">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="eyebrow">{{ hero().eyebrow }}</span>
+    <div class="hero__split">
+      <!-- Left: Oak Harbor Bold Condensed Headline + Xtract Dual CTAs -->
+      <div class="hero__content">
+        <span class="hero__eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ hero().eyebrow }}</span>
+        </span>
+
+        <h1 class="hero__headline">{{ hero().headline }}</h1>
+
+        <p class="hero__subheadline">{{ hero().subheadline }}</p>
+
+        <div class="hero__actions">
+          <a href="#booking" class="btn btn--primary btn--lg">
+            <span>{{ hero().primaryCta }}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#live-systems" class="hero__secondary-link">
+            <span>{{ hero().secondaryCta }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
 
-      <h1 class="hero__headline">{{ hero().headline }}</h1>
+      <!-- Right: Oak Harbor Angled Device Frame + Xtract Layered UI Collage -->
+      <div class="hero__visual" aria-hidden="true">
+        <div class="mockup-browser">
+          <div class="mockup-browser__bar">
+            <span class="dot dot--r"></span>
+            <span class="dot dot--y"></span>
+            <span class="dot dot--g"></span>
+            <span class="mockup-browser__url">abarri-web-tech.web.app</span>
+          </div>
 
-      <p class="hero__subheadline">{{ hero().subheadline }}</p>
+          <div class="mockup-browser__body">
+            <div class="mockup-collage-card">
+              <span class="collage-tag">01 · LIGHTHOUSE</span>
+              <div class="collage-score">100<span>/100</span></div>
+              <div class="collage-bar"><span style="width: 98%"></span></div>
+            </div>
 
-      <div class="hero__actions">
-        <a href="#booking" class="btn btn--primary btn--lg">
-          <span>{{ hero().primaryCta }}</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-        <a href="#live-systems" class="btn btn--secondary btn--lg">
-          {{ hero().secondaryCta }}
-        </a>
+            <div class="mockup-collage-card">
+              <span class="collage-tag collage-tag--green">02 · BOOKING LIVE</span>
+              <div class="collage-row">
+                <span class="status-dot"></span>
+                <span>Calendar + SMS Synced</span>
+              </div>
+              <div class="collage-pills">
+                <span>09:30</span>
+                <span class="is-on">14:15</span>
+                <span>16:30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mockup-phone">
+          <span class="mockup-phone__tag">03 · INSTANT LEAD</span>
+          <div class="mockup-phone__msg">
+            <strong>New Booking</strong>
+            <span>SMS + WhatsApp dispatched in &lt;2s</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="hero__trust-strip" role="list" aria-label="Core Guarantees">
+    <!-- Xtract-style Hairline Proof Bar -->
+    <div class="hero__proof-bar" role="list" aria-label="Core Guarantees">
       @for (item of hero().trustStrip; track item.title) {
-        <div class="trust-item surface-card" role="listitem">
-          <div class="trust-item__head">
-            <span class="trust-item__check" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <h2 class="trust-item__title">{{ item.title }}</h2>
-          </div>
-          <p class="trust-item__detail">{{ item.detail }}</p>
+        <div class="proof-cell" role="listitem">
+          <h2 class="proof-cell__title">{{ item.title }}</h2>
+          <p class="proof-cell__detail">{{ item.detail }}</p>
         </div>
       }
     </div>
   </div>
+
+  <!-- Oak Harbor Asymmetric Sweeping Bottom Wave -->
+  <svg class="hero__wave" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,48 C360,96 1020,0 1440,56 L1440,84 L0,84 Z" />
+  </svg>
 </section>

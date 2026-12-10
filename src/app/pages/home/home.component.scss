@@ -7,3 +7,35 @@
     flex: 1;
   }
 }
+
+/* Xtract.ai-inspired persistent vertical conversion tab */
+.xt-edge-tab {
+  display: none;
+
+  @media (min-width: 1180px) {
+    position: fixed;
+    right: 0;
+    top: 54%;
+    transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    padding: 16px 10px;
+    border-radius: 0 12px 12px 0;
+    background-color: #43B7FF;
+    color: #001F3F;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.28);
+    transition: padding-inline 160ms ease, background-color 160ms ease;
+
+    &:hover {
+      padding-inline: 13px;
+      background-color: #FFFFFF;
+    }
+  }
+}

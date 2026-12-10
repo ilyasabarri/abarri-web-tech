@@ -1,22 +1,45 @@
 .demos-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 32px;
+  padding-top: 18px;
 
   @media (min-width: 900px) {
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 24px;
   }
 }
 
 .demo-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: 26px;
+  padding: 44px 26px 28px;
+  background-color: var(--bg-surface-solid);
 
   &:hover {
-    border-color: var(--accent-blue-border);
-    transform: translateY(-2px);
+    border-color: #43B7FF;
+    transform: translateY(-3px);
+  }
+
+  /* Oak Harbor signature overhanging top-left icon box */
+  &__icon-box {
+    position: absolute;
+    top: -20px;
+    left: 26px;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background-color: #001F3F;
+    border: 2px solid #43B7FF;
+    color: #43B7FF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(0, 31, 63, 0.25);
   }
 }
 
@@ -32,7 +55,8 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.6875rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -40,20 +64,21 @@
 }
 
 .demo-card__metric {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--text-muted);
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: var(--radius-full);
-  background-color: var(--bg-primary);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
 }
 
 .demo-card__title {
-  margin-top: 16px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.25;
+  margin-top: 14px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.2;
 }
 
 .demo-card__summary {
@@ -83,11 +108,9 @@
 
   svg {
     margin-top: 3px;
-    color: var(--accent-blue);
+    color: #43B7FF;
     flex-shrink: 0;
   }
 }
 
-.demo-card__footer {
-  margin-top: 24px;
-}
+.demo-card__footer { margin-top: 24px; }

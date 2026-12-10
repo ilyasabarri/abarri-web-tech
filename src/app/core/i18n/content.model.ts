@@ -150,15 +150,19 @@ export interface SiteContent {
     eyebrow: string;
     title: string;
     subtitle: string;
-    card: {
-      badge: string;
+    availabilityText: string;
+    paymentNote: string;
+    tiers: {
+      id: 'simple' | 'standard' | 'complex';
+      name: string;
+      badge?: string;
+      recommended?: boolean;
       price: string;
       priceSubtitle: string;
+      summary: string;
       checklist: string[];
-      paymentNote: string;
       cta: string;
-      availabilityText: string;
-    };
+    }[];
   };
   booking: {
     eyebrow: string;

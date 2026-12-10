@@ -1,4 +1,4 @@
-<section id="work" class="section section-divider" aria-labelledby="portfolio-title">
+<section id="work" class="section" aria-labelledby="portfolio-title">
   <div class="container">
     <div class="section-header">
       <span class="eyebrow">{{ copy().eyebrow }}</span>
@@ -9,6 +9,19 @@
     <div class="work-grid">
       @for (item of copy().items; track item.id) {
         <article class="surface-card work-card">
+          <div class="work-card__topbar">
+            <div class="work-card__chrome" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span
+              class="work-card__status"
+              [class.is-progress]="item.isInProgress"
+            >
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>{{ item.statusLabel }}</span>
+            </span>
+          </div>
+
           <a
             [href]="item.url"
             target="_blank"
@@ -24,13 +37,6 @@
               loading="lazy"
               class="work-card__img"
             />
-            <span
-              class="work-card__status"
-              [class.is-progress]="item.isInProgress"
-            >
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>{{ item.statusLabel }}</span>
-            </span>
           </a>
 
           <div class="work-card__body">

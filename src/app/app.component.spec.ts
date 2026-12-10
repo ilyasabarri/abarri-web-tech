@@ -32,6 +32,9 @@ describe('App & HomeComponent', () => {
       'Custom Booking Websites & Automated Lead Systems Starting From 7 Days.'
     );
     expect(compiled.textContent).toContain('$1,200');
+    expect(compiled.textContent).toContain('$1,499');
+    expect(compiled.textContent).toContain('$1,999+');
+    expect(compiled.textContent).toContain('3D');
     expect(compiled.textContent).toContain('abarri.ilyas@gmail.com');
   });
 
@@ -49,13 +52,15 @@ describe('App & HomeComponent', () => {
     expect(compiled.textContent).toContain('$1,200');
   });
 
-  it('should show Starting from 2,500 DH when visitor region is Morocco', () => {
+  it('should show Starting from 2,500 DH, 5,000 DH, and 8,000+ DH when visitor region is Morocco', () => {
     const fixture = TestBed.createComponent(HomeComponent);
     const regionService = TestBed.inject(RegionService);
     regionService.setRegion('ma');
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('Starting from 2,500 DH');
+    expect(compiled.textContent).toContain('Starting from 5,000 DH');
+    expect(compiled.textContent).toContain('Starting from 8,000+ DH');
   });
 
   it('should render all 4 client showcase websites', () => {

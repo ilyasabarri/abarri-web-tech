@@ -14,6 +14,10 @@
 
   <app-footer />
 
+  <a href="#booking" class="xt-edge-tab" aria-label="Book 15-Minute Discovery Call">
+    {{ navCopy().cta }}
+  </a>
+
   @if (activeDemo(); as demoId) {
     <app-demo-modal [industryId]="demoId" (close)="closeDemoModal()" />
   }

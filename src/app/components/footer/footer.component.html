@@ -1,30 +1,36 @@
-<footer class="footer section-divider">
-  <div class="container footer__inner">
-    <div class="footer__brand">
-      <a href="#top" class="footer__logo" aria-label="AWT — ABARRI WEB TECH">
-        <img
-          src="assets/logo-awt.png"
-          alt="AWT — ABARRI WEB TECH"
-          width="136"
-          height="40"
-          class="footer__logo-img"
-        />
-      </a>
-      <p class="footer__division">{{ copy().divisionText }}</p>
-      <a href="mailto:abarri.ilyas@gmail.com" class="footer__email">abarri.ilyas&#64;gmail.com</a>
-    </div>
+<footer class="footer-wrap">
+  <svg class="footer-wave" viewBox="0 0 1440 76" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,24 C420,84 1020,0 1440,48 L1440,76 L0,76 Z" />
+  </svg>
 
-    <div class="footer__right">
-      <nav class="footer__links" aria-label="Footer Navigation">
-        <a href="https://abarri.tech/" target="_blank" rel="noopener noreferrer" class="footer__link">
-          {{ copy().links.parentCompany }}
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#top" class="footer__logo" aria-label="AWT — ABARRI WEB TECH">
+          <img
+            src="assets/logo-awt.png"
+            alt="AWT — ABARRI WEB TECH"
+            width="136"
+            height="40"
+            class="footer__logo-img"
+          />
         </a>
-        <a href="#work" class="footer__link">{{ copy().links.work }}</a>
-        <a href="#live-systems" class="footer__link">{{ copy().links.liveDemos }}</a>
-        <a href="#pricing" class="footer__link">{{ copy().links.pricing }}</a>
-        <a href="#booking" class="footer__link">{{ copy().links.contact }}</a>
-      </nav>
-      <p class="footer__copyright">{{ copy().copyright }}</p>
+        <p class="footer__division">{{ copy().divisionText }}</p>
+        <a href="mailto:abarri.ilyas@gmail.com" class="footer__email">abarri.ilyas&#64;gmail.com</a>
+      </div>
+
+      <div class="footer__right">
+        <nav class="footer__links" aria-label="Footer Navigation">
+          <a href="https://abarri.tech/" target="_blank" rel="noopener noreferrer" class="footer__link">
+            {{ copy().links.parentCompany }}
+          </a>
+          <a href="#work" class="footer__link">{{ copy().links.work }}</a>
+          <a href="#live-systems" class="footer__link">{{ copy().links.liveDemos }}</a>
+          <a href="#pricing" class="footer__link">{{ copy().links.pricing }}</a>
+          <a href="#booking" class="footer__link">{{ copy().links.contact }}</a>
+        </nav>
+        <p class="footer__copyright">{{ copy().copyright }}</p>
+      </div>
     </div>
-  </div>
+  </footer>
 </footer>

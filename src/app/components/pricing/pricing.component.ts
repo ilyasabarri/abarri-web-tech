@@ -15,9 +15,13 @@ export class PricingComponent {
   readonly copy = computed(() => this.langService.content().pricing);
   readonly locale = this.langService.locale;
   readonly region = this.regionService.region;
-  readonly claimSlot = output<void>();
+  readonly claimSlot = output<string>();
 
   setRegion(next: 'intl' | 'ma'): void {
     this.regionService.setRegion(next);
+  }
+
+  onSelectTier(tierName: string, price: string): void {
+    this.claimSlot.emit(`${tierName} (${price})`);
   }
 }

@@ -36,11 +36,24 @@ export class LanguageService {
       };
     }
 
-    const maPrice = lang === 'fr' ? 'À partir de 2 500 DH' : 'Starting from 2,500 DH';
+    const maTierPrices: Record<'simple' | 'standard' | 'complex', string> =
+      lang === 'fr'
+        ? {
+            simple: 'À partir de 2 500 DH',
+            standard: 'À partir de 5 000 DH',
+            complex: 'À partir de 8 000+ DH',
+          }
+        : {
+            simple: 'Starting from 2,500 DH',
+            standard: 'Starting from 5,000 DH',
+            complex: 'Starting from 8,000+ DH',
+          };
+
     const maSubtitle =
       lang === 'fr'
         ? 'Tarification transparente selon le projet • Zéro frais récurrents d’agence'
-        : 'Transparent project-based pricing • Zero recurring agency fees';
+        : 'Transparent project-based pricing • Zero monthly charges';
+
     const maGoalOption =
       lang === 'fr'
         ? 'Réserver le Forfait Clé en Main (dès 2 500 DH • dès 7 Jours)'
@@ -50,11 +63,11 @@ export class LanguageService {
       ...base,
       pricing: {
         ...base.pricing,
-        card: {
-          ...base.pricing.card,
-          price: maPrice,
+        tiers: base.pricing.tiers.map((tier) => ({
+          ...tier,
+          price: maTierPrices[tier.id],
           priceSubtitle: maSubtitle,
-        },
+        })),
       },
       booking: {
         ...base.booking,

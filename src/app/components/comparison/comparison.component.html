@@ -1,4 +1,4 @@
-<section class="section section-divider" aria-labelledby="comparison-title">
+<section class="section" aria-labelledby="comparison-title">
   <div class="container">
     <div class="section-header">
       <span class="eyebrow">{{ copy().eyebrow }}</span>
@@ -9,6 +9,7 @@
     <div class="comparison-grid">
       <!-- Left Card: Problem -->
       <article class="surface-card comp-card comp-card--problem">
+        <div class="comp-card__corner comp-card__corner--problem" aria-hidden="true">✕</div>
         <span class="comp-card__badge comp-card__badge--problem">
           {{ copy().problemCard.badge }}
         </span>
@@ -29,6 +30,7 @@
 
       <!-- Right Card: ABARRI Web Tech System -->
       <article class="surface-card comp-card comp-card--solution">
+        <div class="comp-card__corner comp-card__corner--solution" aria-hidden="true">✓</div>
         <span class="comp-card__badge comp-card__badge--solution">
           {{ copy().solutionCard.badge }}
         </span>

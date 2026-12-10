@@ -1,11 +1,11 @@
 .timeline-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 22px;
 
   @media (min-width: 860px) {
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 24px;
   }
 }
 
@@ -13,10 +13,12 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 26px;
+  padding: 28px;
+  background-color: var(--bg-surface-solid);
 
   &:hover {
-    border-color: var(--accent-blue-border);
+    border-color: #43B7FF;
+    transform: translateY(-2px);
   }
 }
 
@@ -27,30 +29,49 @@
   gap: 10px;
 }
 
-.timeline-card__step {
+.timeline-card__circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #43B7FF;
+  color: #001F3F;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 1rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-blue);
 }
 
 .timeline-card__day {
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: var(--radius-full);
-  background-color: var(--bg-primary);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--text-primary);
 }
 
-.timeline-card__title {
+.timeline-card__step {
   margin-top: 18px;
-  font-size: 1.2rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
   font-weight: 700;
-  line-height: 1.25;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #43B7FF;
+}
+
+.timeline-card__title {
+  margin-top: 6px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.2;
 }
 
 .timeline-card__desc {
@@ -65,7 +86,7 @@
   margin-top: 20px;
   padding-top: 14px;
   border-top: 1px solid var(--border-subtle);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 700;
   color: var(--status-emerald);
 }
