@@ -19,23 +19,6 @@
   &__logo { display: inline-flex; align-items: center; flex-shrink: 0; }
   &__logo-img { display: block; height: 36px; width: auto; filter: var(--logo-filter); transition: filter 240ms ease; }
 
-  &__division-pill {
-    display: none;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 11px;
-    border-radius: var(--radius-full);
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    white-space: nowrap;
-
-    &:hover { border-color: var(--accent-blue-border); color: var(--text-primary); }
-    @media (min-width: 1120px) { display: inline-flex; }
-  }
-
   &__links {
     display: none;
     align-items: center;

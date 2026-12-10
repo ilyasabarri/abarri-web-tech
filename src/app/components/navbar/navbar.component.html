@@ -10,15 +10,6 @@
           class="navbar__logo-img"
         />
       </a>
-      <a
-        href="https://abarri.tech/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="navbar__division-pill"
-      >
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>{{ content().divisionBadge }}</span>
-      </a>
     </div>
 
     <nav class="navbar__links" aria-label="Primary Navigation">
@@ -84,15 +75,6 @@
         </a>
         <a href="#parent-company" class="navbar__mobile-link" (click)="closeMobileMenu()">
           {{ content().links.parentCompany }}
-        </a>
-        <a
-          href="https://abarri.tech/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="navbar__mobile-link navbar__mobile-link--muted"
-          (click)="closeMobileMenu()"
-        >
-          {{ content().divisionBadge }} ↗
         </a>
         <a href="#booking" class="btn btn--primary btn--full" (click)="closeMobileMenu()">
           {{ content().cta }}
