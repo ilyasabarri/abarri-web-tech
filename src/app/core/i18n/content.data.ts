@@ -5,7 +5,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
     meta: {
       title: 'ABARRI WEB TECH — Custom Booking Websites & Automated Lead Systems in 7 Days',
       description:
-        'High-speed web development and lead-automation division of ABARRI Technology (abarri.tech). Custom booking websites and SMS/WhatsApp/CRM funnels built in 7 days for $1,200.',
+        'High-speed web development and lead-automation division of ABARRI Technology (abarri.tech). Whatever your business, we build your virtual presence in the best way possible—custom websites, booking engines, and automated lead funnels in 7 days.',
     },
     nav: {
       divisionBadge: 'A Division of ABARRI Technology',
@@ -24,7 +24,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       eyebrow: 'HIGH-SPEED WEB & AUTOMATION DIVISION • ABARRI.TECH',
       headline: 'Custom Booking Websites & Automated Lead Systems Built in 7 Days.',
       subheadline:
-        'Stop losing mobile visitors and after-hours inquiries to slow, static websites. We engineer custom conversion platforms connected directly to your calendar, SMS, and CRM—for one flat fee.',
+        'Whatever your business, we engineer your virtual presence in the best way possible. Stop losing mobile visitors and after-hours inquiries to slow, static websites—get a custom conversion platform connected to your calendar, SMS/WhatsApp, and CRM for one flat fee.',
       primaryCta: 'Book a 15-Minute Demo Call',
       secondaryCta: 'Explore Live Demos',
       trustStrip: [
@@ -46,7 +46,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       eyebrow: 'REVENUE ARCHITECTURE',
       title: 'Why Standard SMB Websites Leak Revenue vs. Our Conversion Stack',
       subtitle:
-        'Most service businesses pay thousands for a static digital brochure that drops leads the moment a prospect visits on mobile after hours.',
+        'Most businesses pay thousands for a static digital brochure that fails to represent their brand or capture leads when visitors browse on mobile after hours.',
       problemCard: {
         badge: 'LEGACY BROCHURE SITES',
         title: 'Why Standard SMB Websites Leak Revenue',
@@ -72,7 +72,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       eyebrow: 'INTERACTIVE LIVE SYSTEMS',
       title: 'Test Our Conversion Funnels Firsthand',
       subtitle:
-        'Click any industry blueprint below to step through a live booking and automated dispatch flow engineered for speed on mobile and desktop.',
+        'We craft custom digital platforms for any business or industry. Test three sample conversion architectures below—appointment booking, instant quote estimation, and consultation checkout—to experience the speed firsthand.',
       cards: [
         {
           id: 'dental',
@@ -369,9 +369,9 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         goalLabel: 'Primary Goal',
         goalOptions: [
           'Claim $1,200 7-Day Turnkey Build Slot',
-          'Dental / Med-Spa Booking Website + SMS Reminders',
-          'Roofing / Home Services Quote Calculator Funnel',
-          'Real Estate / Luxury Rental Lead Automation',
+          'Custom Brand Website & Complete Virtual Presence',
+          'Booking Website + Automated SMS / WhatsApp Reminders',
+          'Instant Quote Calculator & Automated CRM Lead Funnel',
         ],
         submitButton: 'Request Day-1 Prototype & Slot',
         validationError: 'Please enter your name and business website URL (or "none yet").',
@@ -417,7 +417,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
     meta: {
       title: 'ABARRI WEB TECH — Sites de Réservation & Systèmes Automatisés en 7 Jours',
       description:
-        "Division haute vélocité d'ABARRI Technology (abarri.tech). Sites web sur mesure et tunnels de prise de rendez-vous SMS/WhatsApp/CRM livrés en 7 jours pour un tarif unique de 12 000 MAD.",
+        "Division haute vélocité d'ABARRI Technology (abarri.tech). Quel que soit votre secteur, nous créons votre présence digitale dans les meilleures conditions : sites sur mesure, réservation et tunnels automatisés en 7 jours.",
     },
     nav: {
       divisionBadge: "Une division d'ABARRI Technology",
@@ -436,7 +436,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       eyebrow: 'DIVISION WEB & AUTOMATISATION HAUTE VÉLOCITÉ • ABARRI.TECH',
       headline: 'Sites de Réservation Sur Mesure & Systèmes de Leads Automatisés en 7 Jours.',
       subheadline:
-        'Cessez de perdre des visiteurs mobiles et des demandes hors horaires sur des sites lents et statiques. Nous concevons des plateformes de conversion connectées à votre agenda, SMS/WhatsApp et CRM — pour un tarif unique.',
+        'Quel que soit votre secteur d’activité, nous concevons votre présence digitale de la meilleure façon possible. Ne perdez plus de visiteurs mobiles ni de demandes hors horaires sur un site lent : obtenez une plateforme connectée à votre agenda, SMS/WhatsApp et CRM pour un tarif unique.',
       primaryCta: 'Réserver un Appel Démo de 15 Min',
       secondaryCta: 'Explorer les Démos Live',
       trustStrip: [
@@ -458,7 +458,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       eyebrow: 'ARCHITECTURE DE CONVERSION',
       title: 'Pourquoi les Sites Vitrines Classiques Perdent des Clients vs. Notre Stack',
       subtitle:
-        'La plupart des entreprises de services investissent dans des sites vitrines statiques qui laissent filer les prospects mobiles dès la fermeture des bureaux.',
+        'Trop d’entreprises investissent dans un site vitrine statique qui ne reflète pas leur niveau d’exigence et laisse filer les prospects mobiles dès la fermeture des bureaux.',
       problemCard: {
         badge: 'SITES CLASSIQUES',
         title: 'Pourquoi les Sites Standards Perdent du Chiffre',
@@ -484,7 +484,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       eyebrow: 'SYSTÈMES INTERACTIFS EN DIRECT',
       title: 'Testez Nos Tunnels de Conversion en Temps Réel',
       subtitle:
-        'Cliquez sur une maquette métier ci-dessous pour parcourir un tunnel complet de réservation ou de devis automatisé sur mobile et ordinateur.',
+        'Nous concevons la présence digitale idéale pour tout type d’entreprise et de secteur. Testez trois exemples d’architectures ci-dessous — prise de rendez-vous, calculateur de devis et réservation premium — pour éprouver notre réactivité en direct.',
       cards: [
         {
           id: 'dental',
@@ -783,9 +783,9 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         goalLabel: 'Objectif Principal',
         goalOptions: [
           'Réserver le Forfait Clé en Main 7 Jours (12 000 MAD)',
-          'Site Clinique / Med-Spa avec Prise de RDV & Rappels',
-          'Tunnel Calculateur de Devis BTP / Solaire / Services',
-          'Automatisation Leads Immobilier / Location Premium',
+          'Site Vitrine Premium & Présence Digitale Complète',
+          'Site de Réservation + Rappels Automatiques SMS / WhatsApp',
+          'Calculateur de Devis Instantané & Tunnel CRM Automatisé',
         ],
         submitButton: 'Demander le Prototype Jour 1',
         validationError: 'Veuillez renseigner votre nom et l’URL de votre site (ou « aucun »).',
