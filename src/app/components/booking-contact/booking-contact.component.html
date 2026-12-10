@@ -11,8 +11,7 @@
           <div class="contact-meta__item">
             <span class="contact-meta__label">{{ copy().emailsLabel }}</span>
             <div class="contact-meta__links">
-              <a href="mailto:ilyas@abarri.tech" class="contact-link">ilyas&#64;abarri.tech</a>
-              <a href="mailto:contact@abarriwebtech.com" class="contact-link">contact&#64;abarriwebtech.com</a>
+              <a href="mailto:abarri.ilyas@gmail.com" class="contact-link">abarri.ilyas&#64;gmail.com</a>
             </div>
           </div>
           <div class="contact-meta__item">
@@ -35,6 +34,21 @@
                   [ngModel]="name()"
                   (ngModelChange)="name.set($event)"
                   [placeholder]="copy().form.namePlaceholder"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="lead-email">{{ copy().form.emailLabel }} *</label>
+                <input
+                  id="lead-email"
+                  name="email"
+                  type="text"
+                  autocomplete="email"
+                  class="form-input"
+                  [ngModel]="email()"
+                  (ngModelChange)="email.set($event)"
+                  [placeholder]="copy().form.emailPlaceholder"
                   required
                 />
               </div>
@@ -73,8 +87,16 @@
                 <p class="error-banner" role="alert">{{ copy().form.validationError }}</p>
               }
 
-              <button type="submit" class="btn btn--primary btn--lg btn--full">
-                {{ copy().form.submitButton }}
+              @if (submitIssue()) {
+                <p class="error-banner" role="alert">{{ submitIssue() }}</p>
+              }
+
+              <button
+                type="submit"
+                class="btn btn--primary btn--lg btn--full"
+                [disabled]="formSubmitting()"
+              >
+                {{ formSubmitting() ? copy().form.submittingButton : copy().form.submitButton }}
               </button>
             </form>
           } @else {
@@ -86,6 +108,7 @@
               <p class="inquiry-success__msg">{{ copy().form.successMessage }}</p>
               <div class="inquiry-success__summary">
                 <div><span>{{ copy().form.nameLabel }}:</span> <strong>{{ name() }}</strong></div>
+                <div><span>{{ copy().form.emailLabel }}:</span> <strong>{{ email() }}</strong></div>
                 <div><span>{{ copy().form.websiteLabel }}:</span> <strong>{{ websiteUrl() }}</strong></div>
                 <div><span>{{ copy().form.goalLabel }}:</span> <strong>{{ goal() }}</strong></div>
               </div>
@@ -97,7 +120,7 @@
         </div>
       </div>
 
-      <!-- Right Column: Cal.com / Calendly Dark-Themed Scheduling Container -->
+      <!-- Right Column: Live Firestore Call Scheduler -->
       <aside class="surface-card scheduler-card" [attr.aria-label]="copy().scheduler.title">
         <div class="scheduler-card__header">
           <span class="scheduler-badge">
@@ -122,7 +145,7 @@
                     type="button"
                     class="day-pill"
                     [class.is-selected]="selectedDayIndex() === idx"
-                    (click)="selectedDayIndex.set(idx)"
+                    (click)="selectDay(idx)"
                   >
                     <span class="day-pill__label">{{ day.label }}</span>
                     <span class="day-pill__date">{{ day.date }}</span>
@@ -138,20 +161,60 @@
                   <button
                     type="button"
                     class="time-pill"
-                    [class.is-selected]="selectedTime() === time"
+                    [class.is-selected]="selectedTime() === time && !isSlotBooked(copy().scheduler.days[selectedDayIndex()].date, time)"
+                    [disabled]="isSlotBooked(copy().scheduler.days[selectedDayIndex()].date, time)"
                     (click)="selectedTime.set(time)"
                   >
-                    {{ time }}
+                    <span>{{ time }}</span>
+                    @if (isSlotBooked(copy().scheduler.days[selectedDayIndex()].date, time)) {
+                      <span class="time-pill__booked">{{ copy().scheduler.bookedTag }}</span>
+                    }
                   </button>
                 }
               </div>
             </div>
 
-            <button type="button" class="btn btn--primary btn--full" (click)="confirmSlot()">
-              {{ copy().scheduler.confirmSlotButton }}
+            <div class="scheduler-inputs">
+              <div class="field-group">
+                <label class="field-label" for="sched-name">{{ copy().scheduler.nameLabel }} *</label>
+                <input
+                  id="sched-name"
+                  type="text"
+                  autocomplete="name"
+                  class="form-input"
+                  [ngModel]="schedulerName()"
+                  (ngModelChange)="schedulerName.set($event)"
+                  [placeholder]="copy().scheduler.namePlaceholder"
+                />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sched-email">{{ copy().scheduler.emailLabel }} *</label>
+                <input
+                  id="sched-email"
+                  type="email"
+                  autocomplete="email"
+                  class="form-input"
+                  [ngModel]="schedulerEmail()"
+                  (ngModelChange)="schedulerEmail.set($event)"
+                  [placeholder]="copy().scheduler.emailPlaceholder"
+                />
+              </div>
+            </div>
+
+            @if (schedulerError()) {
+              <p class="error-banner" role="alert">{{ copy().scheduler.validationError }}</p>
+            }
+
+            <button
+              type="button"
+              class="btn btn--primary btn--full"
+              [disabled]="schedulerSubmitting()"
+              (click)="confirmSlot()"
+            >
+              {{ schedulerSubmitting() ? copy().scheduler.confirmingButton : copy().scheduler.confirmSlotButton }}
             </button>
           } @else {
-            <div class="slot-confirmed">
+            <div class="slot-confirmed" role="status">
               <div class="slot-confirmed__head">
                 <span class="status-dot" aria-hidden="true"></span>
                 <h4>{{ copy().scheduler.slotConfirmedTitle }}</h4>
@@ -167,8 +230,6 @@
             </div>
           }
         </div>
-
-        <p class="scheduler-embed-note">{{ copy().scheduler.embedNote }}</p>
       </aside>
     </div>
   </div>

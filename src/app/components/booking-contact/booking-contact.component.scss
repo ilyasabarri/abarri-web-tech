@@ -150,6 +150,27 @@
     background-color: var(--accent-blue-soft);
     color: #FFFFFF;
   }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &__booked {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+}
+
+.scheduler-inputs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+
+  @media (min-width: 520px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .day-pill__label { font-size: 0.72rem; text-transform: uppercase; }
@@ -170,11 +191,4 @@
     font-weight: 700;
     font-size: 0.9rem;
   }
-}
-
-.scheduler-embed-note {
-  margin-top: 12px;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-align: center;
 }

@@ -164,11 +164,14 @@ export interface SiteContent {
     form: {
       nameLabel: string;
       namePlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
       websiteLabel: string;
       websitePlaceholder: string;
       goalLabel: string;
       goalOptions: string[];
       submitButton: string;
+      submittingButton: string;
       validationError: string;
       successTitle: string;
       successMessage: string;
@@ -183,11 +186,17 @@ export interface SiteContent {
       days: { label: string; date: string }[];
       selectTimeLabel: string;
       times: string[];
+      nameLabel: string;
+      namePlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      bookedTag: string;
       confirmSlotButton: string;
+      confirmingButton: string;
+      validationError: string;
       slotConfirmedTitle: string;
       slotConfirmedSubtitle: string;
       changeSlotButton: string;
-      embedNote: string;
     };
   };
   footer: {

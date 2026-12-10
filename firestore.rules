@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public visitors can submit project inquiries; only authenticated admins can read/manage them.
+    match /leads/{leadId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'websiteUrl', 'goal', 'status'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.websiteUrl is string
+        && request.resource.data.websiteUrl.size() > 0
+        && request.resource.data.websiteUrl.size() <= 300
+        && request.resource.data.status == 'new';
+
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // Public visitors can book 15-min call slots; only authenticated admins can read/manage PII.
+    match /bookings/{bookingId} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'date', 'time', 'slotKey', 'status'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 3
+        && request.resource.data.slotKey is string
+        && request.resource.data.status == 'confirmed';
+
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // Non-PII public slot availability locks (e.g. "Thu_Dec_10_01_30_PM")
+    match /availability/{slotKey} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['booked', 'date', 'time', 'createdAt'])
+        && request.resource.data.booked == true;
+      allow update, delete: if request.auth != null;
+    }
+  }
+}

@@ -1,0 +1,254 @@
+<div class="admin-shell">
+  <header class="admin-topbar">
+    <div class="container admin-topbar__inner">
+      <div class="admin-topbar__brand">
+        <a routerLink="/" class="admin-back">← Website</a>
+        <span class="admin-title">ABARRI WEB TECH • Admin</span>
+      </div>
+      @if (currentUser()) {
+        <div class="admin-topbar__actions">
+          <span class="admin-user">{{ currentUser()?.email }}</span>
+          <button type="button" class="btn btn--ghost btn--sm" (click)="logout()">Sign Out</button>
+        </div>
+      }
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    @if (!isConfigured) {
+      <section class="surface-card admin-card admin-setup">
+        <span class="eyebrow">FIREBASE SETUP REQUIRED</span>
+        <h1>Connect Firebase Web App Config</h1>
+        <p class="admin-muted">
+          To enable live Firestore reads and Firebase Admin authentication on <code>/admin</code>, paste your
+          Web App <code>apiKey</code>, <code>messagingSenderId</code>, and <code>appId</code> from Firebase Console
+          into <code>src/environments/firebase.config.ts</code>, enable Email/Password Auth, and deploy
+          <code>firestore.rules</code>.
+        </p>
+        <a routerLink="/" class="btn btn--primary">Back to Landing Page</a>
+      </section>
+    } @else if (!authReady()) {
+      <section class="surface-card admin-card">
+        <p class="admin-muted">Checking authentication session...</p>
+      </section>
+    } @else if (!currentUser()) {
+      <section class="surface-card admin-card admin-login">
+        <span class="eyebrow">RESTRICTED ACCESS</span>
+        <h1>Admin Sign In</h1>
+        <p class="admin-muted">Sign in with your Firebase Authentication admin account to view leads and booked calls.</p>
+
+        <form (ngSubmit)="signIn()" class="admin-login__form">
+          <div>
+            <label class="field-label" for="admin-email">Admin Email</label>
+            <input
+              id="admin-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              class="form-input"
+              [ngModel]="loginEmail()"
+              (ngModelChange)="loginEmail.set($event)"
+              required
+            />
+          </div>
+          <div>
+            <label class="field-label" for="admin-password">Password</label>
+            <input
+              id="admin-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              class="form-input"
+              [ngModel]="loginPassword()"
+              (ngModelChange)="loginPassword.set($event)"
+              required
+            />
+          </div>
+
+          @if (loginError()) {
+            <p class="error-banner" role="alert">{{ loginError() }}</p>
+          }
+
+          <button type="submit" class="btn btn--primary btn--full" [disabled]="loggingIn()">
+            {{ loggingIn() ? 'Signing In...' : 'Sign In to Dashboard' }}
+          </button>
+        </form>
+      </section>
+    } @else {
+      <section class="admin-kpis" aria-label="Lead Metrics">
+        <article class="surface-card kpi-card">
+          <span class="kpi-card__label">Total Inquiries</span>
+          <strong class="kpi-card__value">{{ leads().length }}</strong>
+        </article>
+        <article class="surface-card kpi-card">
+          <span class="kpi-card__label">New / Unreviewed</span>
+          <strong class="kpi-card__value kpi-card__value--blue">{{ newLeadsCount() }}</strong>
+        </article>
+        <article class="surface-card kpi-card">
+          <span class="kpi-card__label">Confirmed 15-Min Calls</span>
+          <strong class="kpi-card__value kpi-card__value--green">{{ confirmedBookingsCount() }}</strong>
+        </article>
+      </section>
+
+      <section class="surface-card admin-panel">
+        <div class="admin-toolbar">
+          <div class="admin-tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              class="chip-btn"
+              [class.is-selected]="activeTab() === 'leads'"
+              (click)="setTab('leads')"
+            >
+              Inquiries ({{ leads().length }})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="chip-btn"
+              [class.is-selected]="activeTab() === 'bookings'"
+              (click)="setTab('bookings')"
+            >
+              Booked Calls ({{ bookings().length }})
+            </button>
+          </div>
+
+          <div class="admin-controls">
+            <input
+              type="search"
+              class="form-input admin-search"
+              placeholder="Search name, email, website..."
+              [ngModel]="searchTerm()"
+              (ngModelChange)="searchTerm.set($event)"
+            />
+            <select
+              class="form-input admin-filter"
+              [ngModel]="statusFilter()"
+              (ngModelChange)="statusFilter.set($event)"
+              aria-label="Filter by status"
+            >
+              <option value="all">All Statuses</option>
+              @if (activeTab() === 'leads') {
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="booked">Booked</option>
+                <option value="archived">Archived</option>
+              } @else {
+                <option value="confirmed">Confirmed</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              }
+            </select>
+            <button type="button" class="btn btn--secondary btn--sm" (click)="refreshData()" [disabled]="loadingData()">
+              {{ loadingData() ? 'Refreshing...' : 'Refresh' }}
+            </button>
+            <button type="button" class="btn btn--ghost btn--sm" (click)="exportCsv()">Export CSV</button>
+          </div>
+        </div>
+
+        @if (loadError()) {
+          <p class="error-banner" role="alert">{{ loadError() }}</p>
+        }
+
+        @if (activeTab() === 'leads') {
+          <div class="admin-table-wrap">
+            @if (filteredLeads().length === 0) {
+              <p class="admin-empty">No inquiries found.</p>
+            } @else {
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Contact</th>
+                    <th>Website</th>
+                    <th>Primary Goal</th>
+                    <th>Meta</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (lead of filteredLeads(); track lead.id) {
+                    <tr>
+                      <td>
+                        <strong>{{ lead.name }}</strong>
+                        <div class="admin-sub">{{ lead.email }}</div>
+                      </td>
+                      <td>{{ lead.websiteUrl }}</td>
+                      <td>{{ lead.goal }}</td>
+                      <td class="admin-sub">
+                        {{ lead.region.toUpperCase() }} / {{ lead.locale.toUpperCase() }}<br />
+                        {{ lead.createdAtMs | date: 'MMM d, HH:mm' }}
+                      </td>
+                      <td>
+                        <select
+                          class="status-select"
+                          [ngModel]="lead.status"
+                          (ngModelChange)="changeLeadStatus(lead.id, $event)"
+                        >
+                          <option value="new">new</option>
+                          <option value="contacted">contacted</option>
+                          <option value="booked">booked</option>
+                          <option value="archived">archived</option>
+                        </select>
+                      </td>
+                      <td>
+                        <button type="button" class="btn-del" (click)="removeLead(lead.id)">Delete</button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+          </div>
+        } @else {
+          <div class="admin-table-wrap">
+            @if (filteredBookings().length === 0) {
+              <p class="admin-empty">No booked calls found.</p>
+            } @else {
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Contact</th>
+                    <th>Slot</th>
+                    <th>Website</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (b of filteredBookings(); track b.id) {
+                    <tr>
+                      <td>
+                        <strong>{{ b.name }}</strong>
+                        <div class="admin-sub">{{ b.email }}</div>
+                      </td>
+                      <td>
+                        <strong>{{ b.day }}, {{ b.date }}</strong>
+                        <div class="admin-sub">{{ b.time }} ({{ b.timezone }})</div>
+                      </td>
+                      <td>{{ b.websiteUrl || '—' }}</td>
+                      <td>
+                        <select
+                          class="status-select"
+                          [ngModel]="b.status"
+                          (ngModelChange)="changeBookingStatus(b.id, $event, b.slotKey)"
+                        >
+                          <option value="confirmed">confirmed</option>
+                          <option value="completed">completed</option>
+                          <option value="cancelled">cancelled</option>
+                        </select>
+                      </td>
+                      <td>
+                        <button type="button" class="btn-del" (click)="removeBooking(b.id, b.slotKey)">Delete</button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+          </div>
+        }
+      </section>
+    }
+  </main>
+</div>
