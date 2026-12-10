@@ -160,8 +160,8 @@
                   <tr>
                     <th>Contact</th>
                     <th>Website</th>
-                    <th>Primary Goal</th>
-                    <th>Meta</th>
+                    <th>Option &amp; Goal</th>
+                    <th>Call Slot</th>
                     <th>Status</th>
                     <th></th>
                   </tr>
@@ -174,10 +174,16 @@
                         <div class="admin-sub">{{ lead.email }}</div>
                       </td>
                       <td>{{ lead.websiteUrl }}</td>
-                      <td>{{ lead.goal }}</td>
+                      <td>
+                        <strong>{{ lead.selectedPlan }}</strong>
+                        <div class="admin-sub">{{ lead.goal }}</div>
+                        @if (lead.notes) {
+                          <div class="admin-sub">{{ lead.notes }}</div>
+                        }
+                      </td>
                       <td class="admin-sub">
-                        {{ lead.region.toUpperCase() }} / {{ lead.locale.toUpperCase() }}<br />
-                        {{ lead.createdAtMs | date: 'MMM d, HH:mm' }}
+                        {{ lead.preferredSlot || '—' }}<br />
+                        {{ lead.region.toUpperCase() }} / {{ lead.locale.toUpperCase() }} • {{ lead.createdAtMs | date: 'MMM d, HH:mm' }}
                       </td>
                       <td>
                         <select

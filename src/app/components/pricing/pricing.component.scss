@@ -77,23 +77,22 @@
   background-color: var(--bg-surface-solid);
 
   &.is-recommended {
-    background-color: #001F3F;
-    border: 2px solid #43B7FF;
-    color: #FFFFFF;
-    box-shadow: 0 24px 54px rgba(0, 31, 63, 0.35), 0 0 28px rgba(67, 183, 255, 0.16);
+    background-color: var(--bg-navy);
+    border: 2px solid var(--navy-accent);
+    color: var(--navy-text);
+    box-shadow: 0 24px 54px rgba(0, 31, 63, 0.22);
 
     .tier-card__name,
     .tier-card__price,
-    .tier-card__item { color: #FFFFFF; }
+    .tier-card__item { color: var(--navy-text); }
     .tier-card__sub,
-    .tier-card__summary { color: #CBD5E1; }
-    .tier-card__summary { border-bottom-color: rgba(255, 255, 255, 0.14); }
+    .tier-card__summary { color: var(--navy-muted); }
+    .tier-card__summary { border-bottom-color: var(--navy-line); }
 
     .btn--primary {
-      --btn-primary-bg: #43B7FF;
-      --btn-primary-wipe: #FFFFFF;
-      --btn-primary-text: #001F3F;
-      --btn-primary-shadow: 0 0 24px rgba(67, 183, 255, 0.25), 0 8px 20px rgba(0, 0, 0, 0.3);
+      --btn-primary-bg: var(--navy-btn-bg);
+      --btn-primary-wipe: var(--navy-btn-wipe);
+      --btn-primary-text: var(--navy-btn-text);
     }
   }
 

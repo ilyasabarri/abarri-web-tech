@@ -1,9 +1,10 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, PLATFORM_ID, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, PLATFORM_ID, computed, effect, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BookingDataService } from '../../core/services/booking-data.service';
 import { LanguageService } from '../../core/services/language.service';
 import { RegionService } from '../../core/services/region.service';
+import { PlanTierId } from '../pricing/pricing.component';
 
 @Component({
   selector: 'app-booking-contact',
@@ -19,27 +20,42 @@ export class BookingContactComponent {
   private readonly bookingData = inject(BookingDataService);
 
   readonly copy = computed(() => this.langService.content().booking);
-  readonly preselectedGoalTrigger = input<number>(0);
+  readonly tiers = computed(() => this.langService.content().pricing.tiers);
+  readonly selectedPlanId = input<PlanTierId>('standard');
+  readonly selectedPlanChange = output<PlanTierId>();
 
-  // Quick Inquiry Form signals
+  // Unified Form Signals
   readonly name = signal('');
   readonly email = signal('');
   readonly websiteUrl = signal('');
   readonly goal = signal('');
+  readonly notes = signal('');
+  readonly includeCallSlot = signal(true);
+  readonly selectedDayIndex = signal(0);
+  readonly selectedTime = signal('');
+
   readonly formError = signal(false);
   readonly formSubmitting = signal(false);
   readonly formSubmitted = signal(false);
   readonly submitIssue = signal('');
-
-  // Live Scheduler signals
-  readonly selectedDayIndex = signal(0);
-  readonly selectedTime = signal('');
-  readonly schedulerName = signal('');
-  readonly schedulerEmail = signal('');
-  readonly schedulerError = signal(false);
-  readonly schedulerSubmitting = signal(false);
-  readonly slotConfirmed = signal(false);
   readonly bookedSlotKeys = signal<Set<string>>(new Set());
+
+  readonly selectedPlanDisplay = computed(() => {
+    const tier = this.tiers().find((t) => t.id === this.selectedPlanId()) ?? this.tiers()[0];
+    return `${tier.name} — ${tier.price}`;
+  });
+
+  readonly selectedSlotDisplay = computed(() => {
+    if (!this.includeCallSlot()) {
+      return this.copy().form.callSlotSkipLabel;
+    }
+    const day = this.copy().scheduler.days[this.selectedDayIndex()];
+    const time = this.selectedTime();
+    if (!day || !time) {
+      return this.copy().form.callSlotSkipLabel;
+    }
+    return `${day.label}, ${day.date} — ${time} (${this.copy().scheduler.timezone})`;
+  });
 
   constructor() {
     effect(
@@ -53,19 +69,13 @@ export class BookingContactComponent {
       { allowSignalWrites: true }
     );
 
-    effect(
-      () => {
-        const trigger = this.preselectedGoalTrigger();
-        if (trigger > 0) {
-          this.goal.set(this.copy().form.goalOptions[0] ?? '');
-        }
-      },
-      { allowSignalWrites: true }
-    );
-
     if (isPlatformBrowser(this.platformId)) {
       void this.loadAvailability();
     }
+  }
+
+  selectPlan(planId: PlanTierId): void {
+    this.selectedPlanChange.emit(planId);
   }
 
   isSlotBooked(isoDate: string, time: string): boolean {
@@ -87,19 +97,50 @@ export class BookingContactComponent {
       return;
     }
 
+    const day = this.copy().scheduler.days[this.selectedDayIndex()];
+    const time = this.selectedTime();
+    const wantsCall = this.includeCallSlot() && Boolean(day) && Boolean(time);
+    if (wantsCall && this.isSlotBooked(day.isoDate, time)) {
+      this.formError.set(true);
+      return;
+    }
+
     this.formError.set(false);
     this.submitIssue.set('');
     this.formSubmitting.set(true);
+
+    const planText = this.selectedPlanDisplay();
+    const slotText = wantsCall ? this.selectedSlotDisplay() : 'Email / WhatsApp follow-up';
 
     try {
       await this.bookingData.submitLead({
         name: this.name().trim(),
         email: this.email().trim(),
         websiteUrl: this.websiteUrl().trim(),
+        selectedPlan: planText,
         goal: this.goal(),
+        notes: this.notes().trim() || undefined,
+        preferredSlot: slotText,
         locale: this.langService.locale(),
         region: this.regionService.region(),
       });
+
+      if (wantsCall && day) {
+        const slotKey = BookingDataService.makeSlotKey(day.isoDate, time);
+        await this.bookingData.submitBooking({
+          name: this.name().trim(),
+          email: this.email().trim(),
+          websiteUrl: this.websiteUrl().trim(),
+          day: day.label,
+          date: day.date,
+          time,
+          timezone: this.copy().scheduler.timezone,
+          slotKey,
+          locale: this.langService.locale(),
+        });
+        this.bookedSlotKeys.update((prev) => new Set([...prev, slotKey]));
+      }
+
       this.formSubmitted.set(true);
     } catch {
       this.submitIssue.set('Unable to submit right now. Please email abarri.ilyas@gmail.com directly.');
@@ -112,50 +153,11 @@ export class BookingContactComponent {
     this.name.set('');
     this.email.set('');
     this.websiteUrl.set('');
+    this.notes.set('');
     this.goal.set(this.copy().form.goalOptions[0] ?? '');
     this.formError.set(false);
     this.submitIssue.set('');
     this.formSubmitted.set(false);
-  }
-
-  async confirmSlot(): Promise<void> {
-    const resolvedName = (this.schedulerName() || this.name()).trim();
-    const resolvedEmail = (this.schedulerEmail() || this.email()).trim();
-    const day = this.copy().scheduler.days[this.selectedDayIndex()];
-    const time = this.selectedTime();
-
-    if (!resolvedName || !resolvedEmail || !day || !time || this.isSlotBooked(day.isoDate, time)) {
-      this.schedulerError.set(true);
-      return;
-    }
-
-    this.schedulerError.set(false);
-    this.schedulerSubmitting.set(true);
-    const slotKey = BookingDataService.makeSlotKey(day.isoDate, time);
-
-    try {
-      await this.bookingData.submitBooking({
-        name: resolvedName,
-        email: resolvedEmail,
-        websiteUrl: this.websiteUrl().trim() || undefined,
-        day: day.label,
-        date: day.date,
-        time,
-        timezone: this.copy().scheduler.timezone,
-        slotKey,
-        locale: this.langService.locale(),
-      });
-      this.bookedSlotKeys.update((prev) => new Set([...prev, slotKey]));
-      this.slotConfirmed.set(true);
-    } catch {
-      this.schedulerError.set(true);
-    } finally {
-      this.schedulerSubmitting.set(false);
-    }
-  }
-
-  changeSlot(): void {
-    this.slotConfirmed.set(false);
   }
 
   private async loadAvailability(): Promise<void> {

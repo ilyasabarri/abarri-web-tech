@@ -1,7 +1,7 @@
 <section id="booking" class="section section--tinted section-divider" aria-labelledby="booking-title">
   <div class="container">
     <div class="booking-grid">
-      <!-- Left Column: Direct Contact + Quick Inquiry Form -->
+      <!-- Left Column: Info & Contact -->
       <div class="booking-left">
         <span class="eyebrow">{{ copy().eyebrow }}</span>
         <h2 id="booking-title" class="section-title">{{ copy().headline }}</h2>
@@ -20,9 +20,38 @@
           </div>
         </div>
 
-        <div class="surface-card inquiry-card">
-          @if (!formSubmitted()) {
-            <form (ngSubmit)="submitForm()" novalidate class="inquiry-form">
+        <div class="surface-card selected-preview">
+          <span class="selected-preview__label">{{ copy().form.packageLabel }}</span>
+          <strong class="selected-preview__value">{{ selectedPlanDisplay() }}</strong>
+          <div class="selected-preview__slot">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{{ copy().scheduler.duration }} • {{ copy().scheduler.timezone }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Single Unified Inquiry + Call Slot Form -->
+      <div class="surface-card inquiry-card">
+        @if (!formSubmitted()) {
+          <form (ngSubmit)="submitForm()" novalidate class="inquiry-form">
+            <div class="field-group">
+              <span class="field-label">{{ copy().form.packageLabel }} *</span>
+              <div class="plan-pills" role="group" [attr.aria-label]="copy().form.packageLabel">
+                @for (tier of tiers(); track tier.id) {
+                  <button
+                    type="button"
+                    class="plan-pill"
+                    [class.is-selected]="selectedPlanId() === tier.id"
+                    (click)="selectPlan(tier.id)"
+                  >
+                    <span class="plan-pill__name">{{ tier.name }}</span>
+                    <span class="plan-pill__price">{{ tier.price }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="form-row-2">
               <div class="field-group">
                 <label class="field-label" for="lead-name">{{ copy().form.nameLabel }} *</label>
                 <input
@@ -52,7 +81,9 @@
                   required
                 />
               </div>
+            </div>
 
+            <div class="form-row-2">
               <div class="field-group">
                 <label class="field-label" for="lead-url">{{ copy().form.websiteLabel }} *</label>
                 <input
@@ -82,155 +113,106 @@
                   }
                 </select>
               </div>
+            </div>
 
-              @if (formError()) {
-                <p class="error-banner" role="alert">{{ copy().form.validationError }}</p>
+            <div class="field-group">
+              <label class="field-label" for="lead-notes">{{ copy().form.notesLabel }}</label>
+              <textarea
+                id="lead-notes"
+                name="notes"
+                rows="2"
+                class="form-input form-textarea"
+                [ngModel]="notes()"
+                (ngModelChange)="notes.set($event)"
+                [placeholder]="copy().form.notesPlaceholder"
+              ></textarea>
+            </div>
+
+            <!-- Integrated Call Slot Picker Inside the Same Form -->
+            <div class="call-slot-box">
+              <div class="call-slot-box__head">
+                <span class="field-label">{{ copy().form.callSlotToggleLabel }}</span>
+                <button
+                  type="button"
+                  class="slot-mode-btn"
+                  [class.is-active]="!includeCallSlot()"
+                  (click)="includeCallSlot.set(!includeCallSlot())"
+                >
+                  {{ includeCallSlot() ? copy().form.callSlotSkipLabel : copy().scheduler.selectDayLabel }}
+                </button>
+              </div>
+
+              @if (includeCallSlot()) {
+                <div class="day-grid">
+                  @for (day of copy().scheduler.days; track day.isoDate; let idx = $index) {
+                    <button
+                      type="button"
+                      class="day-pill"
+                      [class.is-selected]="selectedDayIndex() === idx"
+                      (click)="selectDay(idx)"
+                    >
+                      <span class="day-pill__label">{{ day.label }}</span>
+                      <span class="day-pill__date">{{ day.date }}</span>
+                    </button>
+                  }
+                </div>
+
+                <div class="time-grid">
+                  @for (time of copy().scheduler.times; track time) {
+                    <button
+                      type="button"
+                      class="time-pill"
+                      [class.is-selected]="selectedTime() === time && !isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)"
+                      [disabled]="isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)"
+                      (click)="selectedTime.set(time)"
+                    >
+                      <span>{{ time }}</span>
+                      @if (isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)) {
+                        <span class="time-pill__booked">{{ copy().scheduler.bookedTag }}</span>
+                      }
+                    </button>
+                  }
+                </div>
               }
-
-              @if (submitIssue()) {
-                <p class="error-banner" role="alert">{{ submitIssue() }}</p>
-              }
-
-              <button
-                type="submit"
-                class="btn btn--primary btn--lg btn--full"
-                [disabled]="formSubmitting()"
-              >
-                {{ formSubmitting() ? copy().form.submittingButton : copy().form.submitButton }}
-              </button>
-            </form>
-          } @else {
-            <div class="inquiry-success" role="status">
-              <div class="inquiry-success__head">
-                <span class="status-dot" aria-hidden="true"></span>
-                <h3>{{ copy().form.successTitle }}</h3>
-              </div>
-              <p class="inquiry-success__msg">{{ copy().form.successMessage }}</p>
-              <div class="inquiry-success__summary">
-                <div><span>{{ copy().form.nameLabel }}:</span> <strong>{{ name() }}</strong></div>
-                <div><span>{{ copy().form.emailLabel }}:</span> <strong>{{ email() }}</strong></div>
-                <div><span>{{ copy().form.websiteLabel }}:</span> <strong>{{ websiteUrl() }}</strong></div>
-                <div><span>{{ copy().form.goalLabel }}:</span> <strong>{{ goal() }}</strong></div>
-              </div>
-              <button type="button" class="btn btn--secondary btn--sm" (click)="resetForm()">
-                {{ copy().form.resetButton }}
-              </button>
-            </div>
-          }
-        </div>
-      </div>
-
-      <!-- Right Column: Live Firestore Call Scheduler -->
-      <aside class="surface-card scheduler-card" [attr.aria-label]="copy().scheduler.title">
-        <div class="scheduler-card__header">
-          <span class="scheduler-badge">
-            <span class="status-dot" aria-hidden="true"></span>
-            {{ copy().scheduler.badge }}
-          </span>
-          <h3 class="scheduler-card__title">{{ copy().scheduler.title }}</h3>
-          <div class="scheduler-card__meta">
-            <span>{{ copy().scheduler.duration }}</span>
-            <span aria-hidden="true">•</span>
-            <span>{{ copy().scheduler.timezone }}</span>
-          </div>
-        </div>
-
-        <div class="scheduler-embed-frame">
-          @if (!slotConfirmed()) {
-            <div class="scheduler-section">
-              <p class="field-label">{{ copy().scheduler.selectDayLabel }}</p>
-              <div class="day-grid">
-                @for (day of copy().scheduler.days; track day.isoDate; let idx = $index) {
-                  <button
-                    type="button"
-                    class="day-pill"
-                    [class.is-selected]="selectedDayIndex() === idx"
-                    (click)="selectDay(idx)"
-                  >
-                    <span class="day-pill__label">{{ day.label }}</span>
-                    <span class="day-pill__date">{{ day.date }}</span>
-                  </button>
-                }
-              </div>
             </div>
 
-            <div class="scheduler-section">
-              <p class="field-label">{{ copy().scheduler.selectTimeLabel }}</p>
-              <div class="time-grid">
-                @for (time of copy().scheduler.times; track time) {
-                  <button
-                    type="button"
-                    class="time-pill"
-                    [class.is-selected]="selectedTime() === time && !isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)"
-                    [disabled]="isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)"
-                    (click)="selectedTime.set(time)"
-                  >
-                    <span>{{ time }}</span>
-                    @if (isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)) {
-                      <span class="time-pill__booked">{{ copy().scheduler.bookedTag }}</span>
-                    }
-                  </button>
-                }
-              </div>
-            </div>
+            @if (formError()) {
+              <p class="error-banner" role="alert">{{ copy().form.validationError }}</p>
+            }
 
-            <div class="scheduler-inputs">
-              <div class="field-group">
-                <label class="field-label" for="sched-name">{{ copy().scheduler.nameLabel }} *</label>
-                <input
-                  id="sched-name"
-                  type="text"
-                  autocomplete="name"
-                  class="form-input"
-                  [ngModel]="schedulerName()"
-                  (ngModelChange)="schedulerName.set($event)"
-                  [placeholder]="copy().scheduler.namePlaceholder"
-                />
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="sched-email">{{ copy().scheduler.emailLabel }} *</label>
-                <input
-                  id="sched-email"
-                  type="email"
-                  autocomplete="email"
-                  class="form-input"
-                  [ngModel]="schedulerEmail()"
-                  (ngModelChange)="schedulerEmail.set($event)"
-                  [placeholder]="copy().scheduler.emailPlaceholder"
-                />
-              </div>
-            </div>
-
-            @if (schedulerError()) {
-              <p class="error-banner" role="alert">{{ copy().scheduler.validationError }}</p>
+            @if (submitIssue()) {
+              <p class="error-banner" role="alert">{{ submitIssue() }}</p>
             }
 
             <button
-              type="button"
-              class="btn btn--primary btn--full"
-              [disabled]="schedulerSubmitting()"
-              (click)="confirmSlot()"
+              type="submit"
+              class="btn btn--primary btn--lg btn--full"
+              [disabled]="formSubmitting()"
             >
-              {{ schedulerSubmitting() ? copy().scheduler.confirmingButton : copy().scheduler.confirmSlotButton }}
+              {{ formSubmitting() ? copy().form.submittingButton : copy().form.submitButton }}
             </button>
-          } @else {
-            <div class="slot-confirmed" role="status">
-              <div class="slot-confirmed__head">
-                <span class="status-dot" aria-hidden="true"></span>
-                <h4>{{ copy().scheduler.slotConfirmedTitle }}</h4>
-              </div>
-              <p class="slot-confirmed__sub">{{ copy().scheduler.slotConfirmedSubtitle }}</p>
-              <div class="slot-confirmed__pill">
-                {{ copy().scheduler.days[selectedDayIndex()].label }},
-                {{ copy().scheduler.days[selectedDayIndex()].date }} — {{ selectedTime() }}
-              </div>
-              <button type="button" class="btn btn--secondary btn--sm" (click)="changeSlot()">
-                {{ copy().scheduler.changeSlotButton }}
-              </button>
+          </form>
+        } @else {
+          <div class="inquiry-success" role="status">
+            <div class="inquiry-success__head">
+              <span class="status-dot" aria-hidden="true"></span>
+              <h3>{{ copy().form.successTitle }}</h3>
             </div>
-          }
-        </div>
-      </aside>
+            <p class="inquiry-success__msg">{{ copy().form.successMessage }}</p>
+            <div class="inquiry-success__summary">
+              <div><span>{{ copy().form.packageLabel }}:</span> <strong>{{ selectedPlanDisplay() }}</strong></div>
+              <div><span>{{ copy().form.nameLabel }}:</span> <strong>{{ name() }}</strong></div>
+              <div><span>{{ copy().form.emailLabel }}:</span> <strong>{{ email() }}</strong></div>
+              <div><span>{{ copy().form.websiteLabel }}:</span> <strong>{{ websiteUrl() }}</strong></div>
+              <div><span>{{ copy().form.goalLabel }}:</span> <strong>{{ goal() }}</strong></div>
+              <div><span>15-Min Call:</span> <strong>{{ selectedSlotDisplay() }}</strong></div>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" (click)="resetForm()">
+              {{ copy().form.resetButton }}
+            </button>
+          </div>
+        }
+      </div>
     </div>
   </div>
 </section>

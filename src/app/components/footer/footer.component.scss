@@ -7,7 +7,7 @@
   display: block;
   width: 100%;
   height: 44px;
-  fill: #001F3F;
+  fill: var(--bg-navy);
 
   @media (min-width: 768px) {
     height: 68px;
@@ -16,8 +16,8 @@
 
 .footer {
   padding-block: 44px 52px;
-  background-color: #001F3F;
-  color: #FFFFFF;
+  background-color: var(--bg-navy);
+  color: var(--navy-text);
 }
 
 .footer__inner {
@@ -38,12 +38,13 @@
   display: block;
   height: 36px;
   width: auto;
+  filter: var(--logo-filter);
 }
 
 .footer__division {
   margin-top: 10px;
   font-size: 0.875rem;
-  color: #CBD5E1;
+  color: var(--navy-muted);
 }
 
 .footer__email {
@@ -51,7 +52,7 @@
   margin-top: 6px;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #43B7FF;
+  color: var(--navy-accent);
 
   &:hover { text-decoration: underline; }
 }
@@ -76,13 +77,13 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #CBD5E1;
+  color: var(--navy-muted);
   transition: color var(--transition-fast);
 
-  &:hover { color: #43B7FF; }
+  &:hover { color: var(--navy-accent); }
 }
 
 .footer__copyright {
   font-size: 0.8125rem;
-  color: #9FB3C8;
+  color: var(--text-muted);
 }

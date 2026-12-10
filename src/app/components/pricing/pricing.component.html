@@ -74,7 +74,7 @@
             class="btn btn--full tier-card__cta"
             [class.btn--primary]="tier.recommended"
             [class.btn--secondary]="!tier.recommended"
-            (click)="onSelectTier(tier.name, tier.price)"
+            (click)="onSelectTier(tier.id)"
           >
             <span>{{ tier.cta }}</span>
           </a>

@@ -1,13 +1,11 @@
-.parent-banner {
-  padding: 0;
-}
+.parent-banner { padding: 0; }
 
 .parent-banner__top {
   display: flex;
   flex-direction: column;
   gap: 24px;
   padding-bottom: 34px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid var(--navy-line);
 
   @media (min-width: 960px) {
     flex-direction: row;
@@ -36,14 +34,13 @@
   flex-direction: column;
   padding: 24px;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(67, 183, 255, 0.2);
-  color: #FFFFFF;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+  background: var(--navy-card-bg);
+  border: 1px solid var(--navy-card-border);
+  color: var(--navy-text);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
 
   &:hover {
-    border-color: #43B7FF;
-    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--navy-accent);
     transform: translateY(-2px);
   }
 }
@@ -54,9 +51,9 @@
   display: inline-block;
   padding: 4px 10px;
   border-radius: var(--radius-full);
-  background: rgba(67, 183, 255, 0.16);
-  border: 1px solid rgba(67, 183, 255, 0.4);
-  color: #43B7FF;
+  background: var(--accent-blue-soft);
+  border: 1px solid var(--accent-blue-border);
+  color: var(--navy-accent);
   font-family: var(--font-display);
   font-size: 0.74rem;
   font-weight: 700;
@@ -64,6 +61,6 @@
   text-transform: uppercase;
 }
 
-.proof-card__ext { color: #9FB3C8; font-size: 0.95rem; }
-.proof-card__title { margin-top: 16px; font-size: 1.25rem; font-weight: 800; text-transform: uppercase; color: #FFFFFF; }
-.proof-card__desc { margin-top: 8px; font-size: 0.92rem; line-height: 1.6; color: #CBD5E1; }
+.proof-card__ext { color: var(--navy-muted); font-size: 0.95rem; }
+.proof-card__title { margin-top: 16px; font-size: 1.25rem; font-weight: 800; text-transform: uppercase; color: var(--navy-text); }
+.proof-card__desc { margin-top: 8px; font-size: 0.92rem; line-height: 1.6; color: var(--navy-muted); }

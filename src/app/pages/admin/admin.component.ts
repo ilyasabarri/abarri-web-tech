@@ -167,12 +167,14 @@ export class AdminComponent implements OnDestroy {
     const rows =
       this.activeTab() === 'leads'
         ? [
-            ['Name', 'Email', 'Website', 'Goal', 'Region', 'Status', 'Created'],
+            ['Name', 'Email', 'Website', 'Plan', 'Goal', 'Call Slot', 'Region', 'Status', 'Created'],
             ...this.filteredLeads().map((l) => [
               l.name,
               l.email,
               l.websiteUrl,
+              l.selectedPlan,
               l.goal,
+              l.preferredSlot ?? '',
               l.region,
               l.status,
               new Date(l.createdAtMs).toISOString(),

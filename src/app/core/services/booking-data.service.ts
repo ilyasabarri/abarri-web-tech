@@ -22,7 +22,10 @@ export interface LeadSubmission {
   name: string;
   email: string;
   websiteUrl: string;
+  selectedPlan: string;
   goal: string;
+  notes?: string;
+  preferredSlot?: string;
   locale: string;
   region: string;
 }
@@ -150,7 +153,10 @@ export class BookingDataService {
         name: String(data['name'] ?? ''),
         email: String(data['email'] ?? ''),
         websiteUrl: String(data['websiteUrl'] ?? ''),
+        selectedPlan: String(data['selectedPlan'] ?? 'Simple'),
         goal: String(data['goal'] ?? ''),
+        notes: data['notes'] ? String(data['notes']) : undefined,
+        preferredSlot: data['preferredSlot'] ? String(data['preferredSlot']) : undefined,
         locale: String(data['locale'] ?? 'en'),
         region: String(data['region'] ?? 'intl'),
         status: (data['status'] as LeadStatus) ?? 'new',

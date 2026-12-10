@@ -85,6 +85,16 @@ describe('App & HomeComponent', () => {
     );
   });
 
+  it('should render only one unified inquiry+booking form and sync selected pricing option', () => {
+    const fixture = TestBed.createComponent(HomeComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelectorAll('#booking form').length).toBe(1);
+    fixture.componentInstance.onClaimSlot('complex');
+    fixture.detectChanges();
+    expect(compiled.querySelector('.selected-preview__value')?.textContent).toContain('Complex');
+  });
+
   it('should render the /admin dashboard component', () => {
     const fixture = TestBed.createComponent(AdminComponent);
     fixture.detectChanges();

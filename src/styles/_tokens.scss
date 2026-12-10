@@ -3,6 +3,16 @@
   --bg-primary: #030F18;
   --bg-secondary-band: #051624;
   --bg-navy: #001F3F;
+  --navy-text: #FAFBFC;
+  --navy-muted: #CBD5E1;
+  --navy-accent: #43B7FF;
+  --navy-card-bg: rgba(255, 255, 255, 0.05);
+  --navy-card-border: rgba(67, 183, 255, 0.24);
+  --navy-line: rgba(255, 255, 255, 0.14);
+  --navy-btn-bg: #43B7FF;
+  --navy-btn-text: #001F3F;
+  --navy-btn-wipe: #FFFFFF;
+
   --bg-surface: #071928;
   --bg-surface-solid: #081C2E;
   --bg-surface-hover: #0C2338;
@@ -58,10 +68,20 @@
 }
 
 html.theme-light {
-  /* Oak Harbor Daylight Aesthetic: Crisp White + #F7F7F7 Tint + #001F3F Deep Navy */
+  /* Oak Harbor Daylight Aesthetic + Soft Ice-Blue Sections */
   --bg-primary: #FFFFFF;
   --bg-secondary-band: #F7F7F7;
-  --bg-navy: #001F3F;
+  --bg-navy: #EBF4FF;
+  --navy-text: #001F3F;
+  --navy-muted: #334E68;
+  --navy-accent: #0066CC;
+  --navy-card-bg: #FFFFFF;
+  --navy-card-border: rgba(0, 31, 63, 0.14);
+  --navy-line: rgba(0, 31, 63, 0.12);
+  --navy-btn-bg: #001F3F;
+  --navy-btn-text: #FFFFFF;
+  --navy-btn-wipe: #43B7FF;
+
   --bg-surface: #F7F7F7;
   --bg-surface-solid: #FFFFFF;
   --bg-surface-hover: #EFEFEF;

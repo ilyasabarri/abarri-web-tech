@@ -8,7 +8,7 @@ import { LiveDemosComponent } from '../../components/live-demos/live-demos.compo
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { ParentCompanyComponent } from '../../components/parent-company/parent-company.component';
 import { PortfolioShowcaseComponent } from '../../components/portfolio-showcase/portfolio-showcase.component';
-import { PricingComponent } from '../../components/pricing/pricing.component';
+import { PlanTierId, PricingComponent } from '../../components/pricing/pricing.component';
 import { SprintProcessComponent } from '../../components/sprint-process/sprint-process.component';
 import { DemoIndustryId } from '../../core/i18n/content.model';
 import { LanguageService } from '../../core/services/language.service';
@@ -36,7 +36,7 @@ export class HomeComponent {
   private readonly langService = inject(LanguageService);
   readonly navCopy = computed(() => this.langService.content().nav);
   readonly activeDemo = signal<DemoIndustryId | null>(null);
-  readonly claimTrigger = signal<number>(0);
+  readonly selectedPlanId = signal<PlanTierId>('standard');
 
   openDemoModal(id: DemoIndustryId): void {
     this.activeDemo.set(id);
@@ -46,7 +46,7 @@ export class HomeComponent {
     this.activeDemo.set(null);
   }
 
-  onClaimSlot(_tier?: string): void {
-    this.claimTrigger.update((n) => n + 1);
+  onClaimSlot(tierId: PlanTierId): void {
+    this.selectedPlanId.set(tierId);
   }
 }

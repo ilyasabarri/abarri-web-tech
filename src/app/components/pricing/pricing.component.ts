@@ -2,6 +2,8 @@ import { Component, computed, inject, output } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { RegionService } from '../../core/services/region.service';
 
+export type PlanTierId = 'simple' | 'standard' | 'complex';
+
 @Component({
   selector: 'app-pricing',
   standalone: true,
@@ -15,13 +17,13 @@ export class PricingComponent {
   readonly copy = computed(() => this.langService.content().pricing);
   readonly locale = this.langService.locale;
   readonly region = this.regionService.region;
-  readonly claimSlot = output<string>();
+  readonly claimSlot = output<PlanTierId>();
 
   setRegion(next: 'intl' | 'ma'): void {
     this.regionService.setRegion(next);
   }
 
-  onSelectTier(tierName: string, price: string): void {
-    this.claimSlot.emit(`${tierName} (${price})`);
+  onSelectTier(tierId: PlanTierId): void {
+    this.claimSlot.emit(tierId);
   }
 }

@@ -112,25 +112,28 @@ ul {
 
   &--navy {
     background-color: var(--bg-navy);
-    color: #FFFFFF;
+    color: var(--navy-text);
 
     h2, h3, h4 {
-      color: #FFFFFF;
+      color: var(--navy-text);
     }
 
     .section-subtitle {
-      color: #CBD5E1;
+      color: var(--navy-muted);
     }
 
     .eyebrow {
-      color: #43B7FF;
+      color: var(--navy-accent);
+
+      &::before {
+        background-color: var(--navy-accent);
+      }
     }
 
     .btn--primary {
-      --btn-primary-bg: #43B7FF;
-      --btn-primary-wipe: #FFFFFF;
-      --btn-primary-text: #001F3F;
-      --btn-primary-shadow: 0 0 24px rgba(67, 183, 255, 0.25), 0 8px 20px rgba(0, 0, 0, 0.3);
+      --btn-primary-bg: var(--navy-btn-bg);
+      --btn-primary-wipe: var(--navy-btn-wipe);
+      --btn-primary-text: var(--navy-btn-text);
     }
   }
 }

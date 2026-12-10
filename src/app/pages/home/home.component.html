@@ -8,8 +8,11 @@
     <app-portfolio-showcase />
     <app-parent-company />
     <app-sprint-process />
-    <app-pricing (claimSlot)="onClaimSlot()" />
-    <app-booking-contact [preselectedGoalTrigger]="claimTrigger()" />
+    <app-pricing (claimSlot)="onClaimSlot($event)" />
+    <app-booking-contact
+      [selectedPlanId]="selectedPlanId()"
+      (selectedPlanChange)="onClaimSlot($event)"
+    />
   </main>
 
   <app-footer />

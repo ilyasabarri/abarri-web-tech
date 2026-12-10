@@ -462,6 +462,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       locationValue:
         'Tangier & Rabat, Morocco (serving US, UK, Canada & Europe remotely across EST/GMT time zones).',
       form: {
+        packageLabel: 'Selected Option',
         nameLabel: 'Your Name',
         namePlaceholder: 'Alex Morgan',
         emailLabel: 'Email or WhatsApp',
@@ -475,7 +476,11 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           'Booking Website + Automated SMS / WhatsApp Reminders',
           'Instant Quote Calculator & Automated CRM Lead Funnel',
         ],
-        submitButton: 'Request Day-1 Prototype & Slot',
+        notesLabel: 'Project Notes (Optional)',
+        notesPlaceholder: 'Briefly describe your business, target clients, or any 3D/automation features you need...',
+        callSlotToggleLabel: 'Book 15-Min Discovery Call Slot (Optional)',
+        callSlotSkipLabel: 'No call needed yet — reply by email/WhatsApp',
+        submitButton: 'Submit Inquiry & Confirm Selection',
         submittingButton: 'Saving & Notifying...',
         validationError: 'Please enter your name, contact email/WhatsApp, and website URL (or "none yet").',
         successTitle: 'Inquiry Received — Expect Your Brief Shortly',
@@ -980,6 +985,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       locationValue:
         'Tanger & Rabat, Maroc (accompagnement à distance Maroc, Europe, US, UK & Canada sur fuseaux GMT/EST).',
       form: {
+        packageLabel: 'Option Sélectionnée',
         nameLabel: 'Votre Nom',
         namePlaceholder: 'Youssef Berrada',
         emailLabel: 'Email ou WhatsApp',
@@ -993,7 +999,11 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           'Site de Réservation + Rappels Automatiques SMS / WhatsApp',
           'Calculateur de Devis Instantané & Tunnel CRM Automatisé',
         ],
-        submitButton: 'Demander le Prototype Jour 1',
+        notesLabel: 'Détails du Projet (Optionnel)',
+        notesPlaceholder: 'Décrivez brièvement votre activité, vos objectifs ou vos besoins 3D / automatisation...',
+        callSlotToggleLabel: 'Réserver un Appel Découverte de 15 Min (Optionnel)',
+        callSlotSkipLabel: 'Pas d’appel nécessaire — contactez-moi par email/WhatsApp',
+        submitButton: 'Envoyer la Demande & Confirmer',
         submittingButton: 'Enregistrement...',
         validationError: 'Veuillez renseigner votre nom, email/WhatsApp et l’URL de votre site (ou « aucun »).',
         successTitle: 'Demande Enregistrée — Réponse Rapide',

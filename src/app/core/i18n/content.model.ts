@@ -172,6 +172,7 @@ export interface SiteContent {
     locationLabel: string;
     locationValue: string;
     form: {
+      packageLabel: string;
       nameLabel: string;
       namePlaceholder: string;
       emailLabel: string;
@@ -180,6 +181,10 @@ export interface SiteContent {
       websitePlaceholder: string;
       goalLabel: string;
       goalOptions: string[];
+      notesLabel: string;
+      notesPlaceholder: string;
+      callSlotToggleLabel: string;
+      callSlotSkipLabel: string;
       submitButton: string;
       submittingButton: string;
       validationError: string;
