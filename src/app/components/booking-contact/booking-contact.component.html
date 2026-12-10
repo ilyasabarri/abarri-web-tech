@@ -108,6 +108,7 @@
                   [ngModel]="goal()"
                   (ngModelChange)="goal.set($event)"
                 >
+                  <option value="">{{ copy().form.goalPlaceholder }}</option>
                   @for (opt of copy().form.goalOptions; track opt) {
                     <option [value]="opt">{{ opt }}</option>
                   }
@@ -204,7 +205,9 @@
               <div><span>{{ copy().form.nameLabel }}:</span> <strong>{{ name() }}</strong></div>
               <div><span>{{ copy().form.emailLabel }}:</span> <strong>{{ email() }}</strong></div>
               <div><span>{{ copy().form.websiteLabel }}:</span> <strong>{{ websiteUrl() }}</strong></div>
-              <div><span>{{ copy().form.goalLabel }}:</span> <strong>{{ goal() }}</strong></div>
+              @if (goal()) {
+                <div><span>{{ copy().form.goalLabel }}:</span> <strong>{{ goal() }}</strong></div>
+              }
               <div><span>15-Min Call:</span> <strong>{{ selectedSlotDisplay() }}</strong></div>
             </div>
             <button type="button" class="btn btn--secondary btn--sm" (click)="resetForm()">

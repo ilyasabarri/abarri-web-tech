@@ -90,6 +90,8 @@ describe('App & HomeComponent', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('#booking form').length).toBe(1);
+    const goalSelect = compiled.querySelector('#lead-goal') as HTMLSelectElement | null;
+    expect(goalSelect?.value).toBe('');
     fixture.componentInstance.onClaimSlot('complex');
     fixture.detectChanges();
     expect(compiled.querySelector('.selected-preview__value')?.textContent).toContain('Complex');

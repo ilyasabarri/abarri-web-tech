@@ -180,6 +180,7 @@ export interface SiteContent {
       websiteLabel: string;
       websitePlaceholder: string;
       goalLabel: string;
+      goalPlaceholder: string;
       goalOptions: string[];
       notesLabel: string;
       notesPlaceholder: string;

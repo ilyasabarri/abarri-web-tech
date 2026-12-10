@@ -54,11 +54,6 @@ export class LanguageService {
         ? 'Tarification transparente selon le projet • Zéro frais récurrents d’agence'
         : 'Transparent project-based pricing • Zero monthly charges';
 
-    const maGoalOption =
-      lang === 'fr'
-        ? 'Réserver le Forfait Clé en Main (dès 2 500 DH • dès 7 Jours)'
-        : 'Claim Turnkey Build Slot (Starting from 2,500 DH • 7+ Days)';
-
     return {
       ...base,
       pricing: {
@@ -71,10 +66,6 @@ export class LanguageService {
       },
       booking: {
         ...base.booking,
-        form: {
-          ...base.booking.form,
-          goalOptions: [maGoalOption, ...base.booking.form.goalOptions.slice(1)],
-        },
         scheduler: {
           ...base.booking.scheduler,
           days: liveDays,

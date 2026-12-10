@@ -61,7 +61,6 @@ export class BookingContactComponent {
     effect(
       () => {
         const bookingCopy = this.copy();
-        this.goal.set(bookingCopy.form.goalOptions[0] ?? '');
         if (!this.selectedTime()) {
           this.selectedTime.set(bookingCopy.scheduler.times[0] ?? '');
         }
@@ -118,7 +117,7 @@ export class BookingContactComponent {
         email: this.email().trim(),
         websiteUrl: this.websiteUrl().trim(),
         selectedPlan: planText,
-        goal: this.goal(),
+        goal: this.goal().trim() || 'General Inquiry',
         notes: this.notes().trim() || undefined,
         preferredSlot: slotText,
         locale: this.langService.locale(),
@@ -154,7 +153,7 @@ export class BookingContactComponent {
     this.email.set('');
     this.websiteUrl.set('');
     this.notes.set('');
-    this.goal.set(this.copy().form.goalOptions[0] ?? '');
+    this.goal.set('');
     this.formError.set(false);
     this.submitIssue.set('');
     this.formSubmitted.set(false);
