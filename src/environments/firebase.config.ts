@@ -11,14 +11,15 @@
  */
 export const FIREBASE_SETTINGS = {
   config: {
-    apiKey: 'REPLACE_WITH_FIREBASE_WEB_API_KEY',
+    apiKey: 'AIzaSyCM8v1vTQtTaXOiCyym-78oLE_dTsqNMAs',
     authDomain: 'abarri-web-tech.firebaseapp.com',
     projectId: 'abarri-web-tech',
     storageBucket: 'abarri-web-tech.firebasestorage.app',
-    messagingSenderId: 'REPLACE_WITH_SENDER_ID',
-    appId: 'REPLACE_WITH_APP_ID',
+    messagingSenderId: '972388576699',
+    appId: '1:972388576699:web:ad46997670f44984d1289e',
+    measurementId: "G-C0N0K98VBQ"
   },
   notificationEmail: 'abarri.ilyas@gmail.com',
-  web3formsAccessKey: '',
+  web3formsAccessKey: '8ca0d757-0e7b-4a4b-8ea2-66e206095ce3',
   notificationWebhookUrl: '',
 } as const;
