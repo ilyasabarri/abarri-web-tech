@@ -402,7 +402,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         {
           id: 'simple',
           name: 'Simple',
-          price: '$1,200',
+          price: '$1,199',
           priceSubtitle: 'One-time payment • Zero monthly charges',
           summary: '4–5 pages, clean conversion-focused layouts, and automated lead capture.',
           checklist: [
@@ -927,7 +927,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         {
           id: 'simple',
           name: 'Essentiel',
-          price: '$1,200',
+          price: '$1,199',
           priceSubtitle: 'Paiement unique • Zéro abonnement mensuel',
           summary: '4–5 pages, architecture épurée orientée conversion et capture automatisée.',
           checklist: [

@@ -22,7 +22,7 @@ describe('App & HomeComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the EN hero headline and $1,200 pricing by default for international visitors', () => {
+  it('should render the EN hero headline and $1,199 pricing by default for international visitors', () => {
     const fixture = TestBed.createComponent(HomeComponent);
     const regionService = TestBed.inject(RegionService);
     regionService.setRegion('intl');
@@ -31,14 +31,14 @@ describe('App & HomeComponent', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain(
       'Custom Booking Websites & Automated Lead Systems Starting From 7 Days.'
     );
-    expect(compiled.textContent).toContain('$1,200');
+    expect(compiled.textContent).toContain('$1,199');
     expect(compiled.textContent).toContain('$1,499');
     expect(compiled.textContent).toContain('$1,999+');
     expect(compiled.textContent).toContain('3D');
     expect(compiled.textContent).toContain('abarri.ilyas@gmail.com');
   });
 
-  it('should keep $1,200 pricing in French for international visitors', () => {
+  it('should keep $1,199 pricing in French for international visitors', () => {
     const fixture = TestBed.createComponent(HomeComponent);
     const langService = TestBed.inject(LanguageService);
     const regionService = TestBed.inject(RegionService);
@@ -49,7 +49,7 @@ describe('App & HomeComponent', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain(
       'Sites de Réservation Sur Mesure & Systèmes de Leads Automatisés dès 7 Jours.'
     );
-    expect(compiled.textContent).toContain('$1,200');
+    expect(compiled.textContent).toContain('$1,199');
   });
 
   it('should show Starting from 2,500 DH, 5,000 DH, and 8,000+ DH when visitor region is Morocco', () => {
