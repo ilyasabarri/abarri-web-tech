@@ -39,14 +39,14 @@ export class LanguageService {
     const maTierPrices: Record<'simple' | 'standard' | 'complex', string> =
       lang === 'fr'
         ? {
-            simple: 'À partir de 2 500 DH',
-            standard: 'À partir de 5 000 DH',
-            complex: 'À partir de 8 000 DH',
+            simple: 'À partir de 2 500 DH HT',
+            standard: 'À partir de 5 000 DH HT',
+            complex: 'À partir de 8 000 DH HT',
           }
         : {
-            simple: 'Starting from 2,500 DH',
-            standard: 'Starting from 5,000 DH',
-            complex: 'Starting from 8,000 DH',
+            simple: 'Starting from 2,500 DH HT',
+            standard: 'Starting from 5,000 DH HT',
+            complex: 'Starting from 8,000 DH HT',
           };
 
     const maSubtitle =

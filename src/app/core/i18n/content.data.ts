@@ -402,7 +402,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         {
           id: 'simple',
           name: 'Simple',
-          price: '$1,199',
+          price: '$1,199 HT',
           priceSubtitle: 'One-time payment • 30% advance • Zero monthly charges',
           summary: '4–5 pages, clean conversion-focused layouts, and automated lead capture.',
           checklist: [
@@ -420,7 +420,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           name: 'Standard',
           badge: 'RECOMMENDED',
           recommended: true,
-          price: '$1,499',
+          price: '$1,499 HT',
           priceSubtitle: 'One-time payment • 30% advance • Zero monthly charges',
           summary: '6–7 pages, bespoke detailed layouts, and multi-channel booking + CRM automation.',
           checklist: [
@@ -437,7 +437,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           id: 'complex',
           name: 'Complex',
           badge: '3D & WEB APPS',
-          price: '$1,999+',
+          price: '$1,999 HT',
           priceSubtitle: 'Scope-based one-time fee • 30% advance • Zero monthly charges',
           summary: '7+ pages or custom web app featuring interactive 3D visuals and advanced integrations.',
           checklist: [
@@ -1087,7 +1087,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         {
           id: 'simple',
           name: 'Essentiel',
-          price: '$1,199',
+          price: '$1,199 HT',
           priceSubtitle: 'Paiement unique • 30 % d’acompte • Zéro abonnement mensuel',
           summary: '4–5 pages, architecture épurée orientée conversion et capture automatisée.',
           checklist: [
@@ -1105,7 +1105,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           name: 'Standard',
           badge: 'RECOMMANDÉ',
           recommended: true,
-          price: '$1,499',
+          price: '$1,499 HT',
           priceSubtitle: 'Paiement unique • 30 % d’acompte • Zéro abonnement mensuel',
           summary: '6–7 pages, design sur mesure détaillé et automatisation CRM multicanale.',
           checklist: [
@@ -1122,7 +1122,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           id: 'complex',
           name: 'Complexe',
           badge: '3D & WEB APP',
-          price: '$1,999+',
+          price: '$1,999 HT',
           priceSubtitle: 'Tarif unique selon portée • 30 % d’acompte • Zéro abonnement mensuel',
           summary: '7+ pages ou application web complète avec 3D interactive et intégrations avancées.',
           checklist: [
