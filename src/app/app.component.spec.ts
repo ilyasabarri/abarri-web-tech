@@ -4,6 +4,7 @@ import { AppComponent } from './app.component';
 import { routes } from './app.routes';
 import { LanguageService } from './core/services/language.service';
 import { RegionService } from './core/services/region.service';
+import { ThemeService } from './core/services/theme.service';
 import { AdminComponent } from './pages/admin/admin.component';
 import { HomeComponent } from './pages/home/home.component';
 
@@ -83,5 +84,16 @@ describe('App & HomeComponent', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('ABARRI WEB TECH • Admin');
+  });
+
+  it('should toggle dark and light theme classes on documentElement', () => {
+    const fixture = TestBed.createComponent(HomeComponent);
+    const themeService = TestBed.inject(ThemeService);
+    themeService.setTheme('light');
+    fixture.detectChanges();
+    expect(document.documentElement.classList.contains('theme-light')).toBeTrue();
+    themeService.setTheme('dark');
+    fixture.detectChanges();
+    expect(document.documentElement.classList.contains('theme-light')).toBeFalse();
   });
 });

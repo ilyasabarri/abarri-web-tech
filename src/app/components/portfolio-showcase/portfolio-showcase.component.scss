@@ -50,7 +50,7 @@
     gap: 7px;
     padding: 5px 11px;
     border-radius: var(--radius-full);
-    background-color: rgba(13, 19, 31, 0.88);
+    background-color: var(--status-pill-bg);
     backdrop-filter: blur(8px);
     border: 1px solid var(--status-emerald-border);
     color: var(--status-emerald);
@@ -61,7 +61,7 @@
 
     &.is-progress {
       border-color: var(--accent-blue-border);
-      color: #93C5FD;
+      color: var(--text-accent);
 
       .status-dot {
         background-color: var(--accent-blue);
@@ -126,7 +126,7 @@
     justify-content: space-between;
     font-size: 0.875rem;
     font-weight: 600;
-    color: #93C5FD;
+    color: var(--text-accent);
     transition: color var(--transition-fast);
 
     &:hover {

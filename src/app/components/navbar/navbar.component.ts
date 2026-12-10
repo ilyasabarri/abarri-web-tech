@@ -1,9 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
+import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
+  imports: [ThemeToggleComponent],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
 })

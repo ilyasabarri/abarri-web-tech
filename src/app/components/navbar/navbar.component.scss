@@ -3,7 +3,7 @@
   top: 0;
   z-index: 40;
   height: var(--header-height);
-  background-color: rgba(13, 19, 31, 0.88);
+  background-color: var(--navbar-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
 
@@ -17,7 +17,7 @@
 
   &__brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
   &__logo { display: inline-flex; align-items: center; flex-shrink: 0; }
-  &__logo-img { display: block; height: 36px; width: auto; }
+  &__logo-img { display: block; height: 36px; width: auto; filter: var(--logo-filter); transition: filter 240ms ease; }
 
   &__division-pill {
     display: none;

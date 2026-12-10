@@ -37,13 +37,13 @@
 
   &--problem {
     background-color: var(--danger-rose-soft);
-    color: #FDA4AF;
+    color: var(--text-danger);
     border: 1px solid var(--danger-rose-border);
   }
 
   &--solution {
     background-color: var(--accent-blue-soft);
-    color: #93C5FD;
+    color: var(--text-accent);
     border: 1px solid var(--accent-blue-border);
   }
 }

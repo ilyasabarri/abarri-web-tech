@@ -42,7 +42,7 @@
 .contact-link {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #93C5FD;
+  color: var(--text-accent);
 
   &:hover { text-decoration: underline; }
 }
@@ -148,7 +148,7 @@
   &.is-selected {
     border-color: var(--accent-blue);
     background-color: var(--accent-blue-soft);
-    color: #FFFFFF;
+    color: var(--text-accent);
   }
 
   &:disabled {
