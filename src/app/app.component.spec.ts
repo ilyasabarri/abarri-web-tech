@@ -50,6 +50,17 @@ describe('AppComponent', () => {
     expect(compiled.textContent).toContain('Starting from 2,500 DH');
   });
 
+  it('should render all 4 client showcase websites', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const workSection = compiled.querySelector('#work')?.textContent ?? '';
+    expect(workSection).toContain('Supreme Toiture');
+    expect(workSection).toContain('Kesh Majestic Mobility');
+    expect(workSection).toContain('Taha El Maanaoui');
+    expect(workSection).toContain('North Creative Agency');
+  });
+
   it('should open the interactive demo modal when a demo is triggered', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;

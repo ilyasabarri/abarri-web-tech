@@ -11,6 +11,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       divisionBadge: 'A Division of ABARRI Technology',
       links: {
         liveSystems: 'Live Systems',
+        work: 'Our Work',
         process: '7+ Day Process',
         pricing: 'Pricing',
         parentCompany: 'Parent Company',
@@ -270,6 +271,64 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         },
       ],
     },
+    portfolio: {
+      eyebrow: 'RECENT CLIENT BUILDS',
+      title: 'Websites Engineered for Real Businesses',
+      subtitle:
+        'From Brussels emergency roofing and Marrakech luxury mobility to creative studios and post-production specialists—every platform is custom-built around how that business wins clients.',
+      items: [
+        {
+          id: 'supreme-toiture',
+          title: 'Supreme Toiture',
+          url: 'https://supremetoiture.be/',
+          image: 'assets/portfolio/supremetoiture.jpg',
+          category: 'Brussels, Belgium • Roofing & Emergency Repairs',
+          statusLabel: 'Live in Production',
+          summary:
+            'High-trust conversion website for a Brussels roofing contractor featuring 24/7 emergency call routing, service breakdowns, project gallery, and a free on-site quote funnel.',
+          highlights: ['24/7 Click-to-Call', 'Free Quote Funnel', '8-Service Architecture'],
+          visitLabel: 'Visit supremetoiture.be',
+        },
+        {
+          id: 'kesh-majestic-mobility',
+          title: 'Kesh Majestic Mobility',
+          url: 'https://keshmajesticmobility.com/',
+          image: 'assets/portfolio/keshmajesticmobility.jpg',
+          category: 'Marrakech, Morocco • Luxury Chauffeur & Transfers',
+          statusLabel: 'Live in Production',
+          summary:
+            'Bespoke luxury mobility platform with a 4-mode ride booking engine (Airport, Day Trip, Intercity, Hourly), dynamic EUR/USD/GBP conversion, 4 languages, and instant WhatsApp dispatch.',
+          highlights: ['Live Ride Booking', '4 Languages • 3 Currencies', 'WhatsApp Integration'],
+          visitLabel: 'Visit keshmajesticmobility.com',
+        },
+        {
+          id: 'taha-el-maanaoui',
+          title: 'Taha El Maanaoui',
+          url: 'https://portfolio-taha-editor.vercel.app/',
+          image: 'assets/portfolio/taha-editor.jpg',
+          category: 'Global • Senior Video Editor & 3D Specialist',
+          statusLabel: 'Final Launch Phase',
+          isInProgress: true,
+          summary:
+            'Cinematic dark-mode portfolio engineered to convert agency and creator leads—complete with an interactive 6-project reel showcase, 13-service directory, and bilingual EN/FR toggle.',
+          highlights: ['Interactive Reel Carousel', 'EN / FR Toggle', 'Project Brief Funnel'],
+          visitLabel: 'Preview Staging Build',
+        },
+        {
+          id: 'north-creative-agency',
+          title: 'North Creative Agency',
+          url: 'https://north-creative-agency.vercel.app/',
+          image: 'assets/portfolio/north-creative.jpg',
+          category: 'Creative Studio • 3D, CGI & Digital Production',
+          statusLabel: 'Final Launch Phase',
+          isInProgress: true,
+          summary:
+            'Editorial studio website anchored by a 3D starfield centerpiece, showcasing 7 creative disciplines, an interactive case-study carousel, team roster, and direct project intake.',
+          highlights: ['3D Hero Centerpiece', '7-Discipline Catalog', 'EN / FR Toggle'],
+          visitLabel: 'Preview Staging Build',
+        },
+      ],
+    },
     parentCompany: {
       eyebrow: 'PARENT ENGINEERING INFRASTRUCTURE',
       title: 'Engineered Under ABARRI Technology',
@@ -407,6 +466,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       copyright: '© 2026 ABARRI WEB TECH. All rights reserved.',
       links: {
         parentCompany: 'Parent Company (abarri.tech)',
+        work: 'Our Work',
         liveDemos: 'Live Demos',
         pricing: 'Pricing',
         contact: 'Contact',
@@ -423,6 +483,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       divisionBadge: "Une division d'ABARRI Technology",
       links: {
         liveSystems: 'Systèmes Live',
+        work: 'Réalisations',
         process: 'Sprint 7+ Jours',
         pricing: 'Tarif',
         parentCompany: 'Maison Mère',
@@ -682,6 +743,64 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         },
       ],
     },
+    portfolio: {
+      eyebrow: 'RÉALISATIONS CLIENTS RÉCENTES',
+      title: 'Des Sites Web Conçus pour de Vraies Entreprises',
+      subtitle:
+        'Couvreurs d’urgence à Bruxelles, mobilité de luxe à Marrakech, studios créatifs ou spécialistes 3D — chaque plateforme est façonnée sur mesure autour de votre activité et de vos clients.',
+      items: [
+        {
+          id: 'supreme-toiture',
+          title: 'Supreme Toiture',
+          url: 'https://supremetoiture.be/',
+          image: 'assets/portfolio/supremetoiture.jpg',
+          category: 'Bruxelles, Belgique • Toiture & Urgences 24/24',
+          statusLabel: 'En Production',
+          summary:
+            'Site haute confiance pour un couvreur bruxellois intégrant appels d’urgence 24h/24, présentation de 8 prestations, galerie de chantiers et demande de devis gratuit après visite.',
+          highlights: ['Appel Direct 24/24', 'Tunnel Devis Gratuit', '8 Pôles Métiers'],
+          visitLabel: 'Visiter supremetoiture.be',
+        },
+        {
+          id: 'kesh-majestic-mobility',
+          title: 'Kesh Majestic Mobility',
+          url: 'https://keshmajesticmobility.com/',
+          image: 'assets/portfolio/keshmajesticmobility.jpg',
+          category: 'Marrakech, Maroc • Chauffeur Privé & Transferts',
+          statusLabel: 'En Production',
+          summary:
+            'Plateforme de mobilité haut de gamme dotée d’un moteur de réservation 4 modes (Aéroport, Excursion, Interurbain, À l’heure), conversion EUR/USD/GBP, 4 langues et dispatching WhatsApp.',
+          highlights: ['Réservation en Direct', '4 Langues • 3 Devises', 'Intégration WhatsApp'],
+          visitLabel: 'Visiter keshmajesticmobility.com',
+        },
+        {
+          id: 'taha-el-maanaoui',
+          title: 'Taha El Maanaoui',
+          url: 'https://portfolio-taha-editor.vercel.app/',
+          image: 'assets/portfolio/taha-editor.jpg',
+          category: 'International • Monteur Vidéo Senior & Artiste 3D',
+          statusLabel: 'Finition en Cours',
+          isInProgress: true,
+          summary:
+            'Portfolio dark-mode cinématographique pensé pour convertir agences et créateurs : carrousel interactif de 6 projets, catalogue de 13 services et bascule bilingue EN / FR.',
+          highlights: ['Carrousel Projets', 'Bascule EN / FR', 'Parcours Brief Projet'],
+          visitLabel: 'Voir l’Aperçu Live',
+        },
+        {
+          id: 'north-creative-agency',
+          title: 'North Creative Agency',
+          url: 'https://north-creative-agency.vercel.app/',
+          image: 'assets/portfolio/north-creative.jpg',
+          category: 'Studio Créatif • 3D, CGI & Production Digitale',
+          statusLabel: 'Finition en Cours',
+          isInProgress: true,
+          summary:
+            'Site de studio éditorial centré sur un visuel 3D interactif, présentant 7 disciplines créatives, un carrousel de réalisations, l’équipe et une prise de brief directe.',
+          highlights: ['Visuel Hero 3D', '7 Disciplines', 'Bascule EN / FR'],
+          visitLabel: 'Voir l’Aperçu Live',
+        },
+      ],
+    },
     parentCompany: {
       eyebrow: 'INFRASTRUCTURE D’INGÉNIERIE',
       title: 'Conçu sous ABARRI Technology',
@@ -821,6 +940,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       copyright: '© 2026 ABARRI WEB TECH. Tous droits réservés.',
       links: {
         parentCompany: 'Maison Mère (abarri.tech)',
+        work: 'Réalisations',
         liveDemos: 'Démos Live',
         pricing: 'Tarif',
         contact: 'Contact',

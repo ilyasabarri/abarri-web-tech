@@ -23,6 +23,7 @@
 
     <nav class="navbar__links" aria-label="Primary Navigation">
       <a href="#live-systems" class="navbar__link">{{ content().links.liveSystems }}</a>
+      <a href="#work" class="navbar__link">{{ content().links.work }}</a>
       <a href="#process" class="navbar__link">{{ content().links.process }}</a>
       <a href="#pricing" class="navbar__link">{{ content().links.pricing }}</a>
       <a href="#parent-company" class="navbar__link">{{ content().links.parentCompany }}</a>
@@ -69,6 +70,9 @@
       <div class="container navbar__mobile-inner">
         <a href="#live-systems" class="navbar__mobile-link" (click)="closeMobileMenu()">
           {{ content().links.liveSystems }}
+        </a>
+        <a href="#work" class="navbar__mobile-link" (click)="closeMobileMenu()">
+          {{ content().links.work }}
         </a>
         <a href="#process" class="navbar__mobile-link" (click)="closeMobileMenu()">
           {{ content().links.process }}

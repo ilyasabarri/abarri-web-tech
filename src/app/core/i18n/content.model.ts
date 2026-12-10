@@ -46,6 +46,19 @@ export interface DemoCard {
   };
 }
 
+export interface PortfolioItem {
+  id: string;
+  title: string;
+  url: string;
+  image: string;
+  category: string;
+  statusLabel: string;
+  isInProgress?: boolean;
+  summary: string;
+  highlights: string[];
+  visitLabel: string;
+}
+
 export interface SiteContent {
   meta: {
     title: string;
@@ -55,6 +68,7 @@ export interface SiteContent {
     divisionBadge: string;
     links: {
       liveSystems: string;
+      work: string;
       process: string;
       pricing: string;
       parentCompany: string;
@@ -95,6 +109,12 @@ export interface SiteContent {
     title: string;
     subtitle: string;
     cards: DemoCard[];
+  };
+  portfolio: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: PortfolioItem[];
   };
   parentCompany: {
     eyebrow: string;
@@ -175,6 +195,7 @@ export interface SiteContent {
     copyright: string;
     links: {
       parentCompany: string;
+      work: string;
       liveDemos: string;
       pricing: string;
       contact: string;
