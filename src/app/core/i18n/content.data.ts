@@ -402,7 +402,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         {
           id: 'simple',
           name: 'Simple',
-          price: '$1,199 HT',
+          price: '$1,199 before tax',
           priceSubtitle: 'One-time payment • 30% advance • Zero monthly charges',
           summary: '4–5 pages, clean conversion-focused layouts, and automated lead capture.',
           checklist: [
@@ -420,7 +420,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           name: 'Standard',
           badge: 'RECOMMENDED',
           recommended: true,
-          price: '$1,499 HT',
+          price: '$1,499 before tax',
           priceSubtitle: 'One-time payment • 30% advance • Zero monthly charges',
           summary: '6–7 pages, bespoke detailed layouts, and multi-channel booking + CRM automation.',
           checklist: [
@@ -437,7 +437,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
           id: 'complex',
           name: 'Complex',
           badge: '3D & WEB APPS',
-          price: '$1,999 HT',
+          price: '$1,999 before tax',
           priceSubtitle: 'Scope-based one-time fee • 30% advance • Zero monthly charges',
           summary: '7+ pages or custom web app featuring interactive 3D visuals and advanced integrations.',
           checklist: [

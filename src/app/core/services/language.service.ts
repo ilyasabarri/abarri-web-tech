@@ -44,9 +44,9 @@ export class LanguageService {
             complex: 'À partir de 8 000 DH HT',
           }
         : {
-            simple: 'Starting from 2,500 DH HT',
-            standard: 'Starting from 5,000 DH HT',
-            complex: 'Starting from 8,000 DH HT',
+            simple: 'Starting from 2,500 DH before tax',
+            standard: 'Starting from 5,000 DH before tax',
+            complex: 'Starting from 8,000 DH before tax',
           };
 
     const maSubtitle =
