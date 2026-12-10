@@ -46,13 +46,47 @@
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.pricing-card__price-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
 .pricing-card__amount {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.08;
   letter-spacing: -0.03em;
+}
+
+.region-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  gap: 2px;
+
+  &__btn {
+    padding: 6px 11px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+
+    &.is-active {
+      background-color: var(--accent-blue-soft);
+      color: #FFFFFF;
+    }
+  }
 }
 
 .pricing-card__subtitle {

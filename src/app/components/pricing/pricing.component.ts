@@ -1,5 +1,6 @@
 import { Component, computed, inject, output } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
+import { RegionService } from '../../core/services/region.service';
 
 @Component({
   selector: 'app-pricing',
@@ -9,6 +10,14 @@ import { LanguageService } from '../../core/services/language.service';
 })
 export class PricingComponent {
   private readonly langService = inject(LanguageService);
+  private readonly regionService = inject(RegionService);
+
   readonly copy = computed(() => this.langService.content().pricing);
+  readonly locale = this.langService.locale;
+  readonly region = this.regionService.region;
   readonly claimSlot = output<void>();
+
+  setRegion(next: 'intl' | 'ma'): void {
+    this.regionService.setRegion(next);
+  }
 }

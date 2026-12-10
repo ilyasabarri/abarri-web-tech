@@ -16,7 +16,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         parentCompany: 'Parent Company',
       },
       cta: 'Book 15-Min Call',
-      toggleLabel: 'Switch language to French (MAD pricing)',
+      toggleLabel: 'Switch language to French',
       menuOpenLabel: 'Open navigation menu',
       menuCloseLabel: 'Close navigation menu',
     },
@@ -428,7 +428,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         parentCompany: 'Maison Mère',
       },
       cta: 'Appel Découverte 15 Min',
-      toggleLabel: 'Passer en anglais (tarif USD)',
+      toggleLabel: 'Passer en anglais',
       menuOpenLabel: 'Ouvrir le menu',
       menuCloseLabel: 'Fermer le menu',
     },
@@ -751,7 +751,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         'Tout le nécessaire pour remplacer un site statique par un moteur de prise de rendez-vous et de capture de leads actif 24/7.',
       card: {
         badge: 'SYSTÈME CLÉ EN MAIN COMPLET',
-        price: '12 000 MAD',
+        price: '$1,200',
         priceSubtitle: 'Paiement unique • Zéro frais récurrents d’agence',
         checklist: [
           'Site web mobile-first sur mesure (jusqu’à 5 pages clés / architecture de conversion)',
@@ -782,7 +782,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         websitePlaceholder: 'https://votreentreprise.ma',
         goalLabel: 'Objectif Principal',
         goalOptions: [
-          'Réserver le Forfait Clé en Main (12 000 MAD • dès 7 Jours)',
+          'Réserver le Forfait Clé en Main ($1,200 • dès 7 Jours)',
           'Site Vitrine Premium & Présence Digitale Complète',
           'Site de Réservation + Rappels Automatiques SMS / WhatsApp',
           'Calculateur de Devis Instantané & Tunnel CRM Automatisé',
