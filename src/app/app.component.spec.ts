@@ -120,6 +120,25 @@ describe('App & HomeComponent', () => {
     expect(document.documentElement.classList.contains('theme-light')).toBeFalse();
   });
 
+  it('should toggle animated language switch between EN and FR', () => {
+    const fixture = TestBed.createComponent(HomeComponent);
+    const langService = TestBed.inject(LanguageService);
+    langService.setLocale('en');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const langSwitch = compiled.querySelector('button.lang-toggle') as HTMLButtonElement | null;
+    expect(langSwitch).toBeTruthy();
+    expect(langSwitch?.getAttribute('aria-checked')).toBe('false');
+    expect(langSwitch?.classList.contains('is-fr')).toBeFalse();
+
+    langSwitch?.click();
+    fixture.detectChanges();
+    expect(langService.locale()).toBe('fr');
+    expect(langSwitch?.getAttribute('aria-checked')).toBe('true');
+    expect(langSwitch?.classList.contains('is-fr')).toBeTrue();
+  });
+
   it('should generate 4 future business days dynamically from new Date() without weekends', () => {
     const thursday = new Date(2026, 11, 10); // Dec 10, 2026 (Thu)
     const enDays = getUpcomingBusinessDays('en', 4, thursday);

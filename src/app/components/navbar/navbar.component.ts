@@ -2,12 +2,13 @@ import { isPlatformBrowser } from '@angular/common';
 import { Component, HostListener, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
+import { LanguageToggleComponent } from '../language-toggle/language-toggle.component';
 import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink, ThemeToggleComponent],
+  imports: [RouterLink, ThemeToggleComponent, LanguageToggleComponent],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
 })
@@ -15,7 +16,6 @@ export class NavbarComponent {
   private readonly platformId = inject(PLATFORM_ID);
   readonly langService = inject(LanguageService);
   readonly content = computed(() => this.langService.content().nav);
-  readonly locale = this.langService.locale;
   readonly mobileMenuOpen = signal(false);
   readonly headerHidden = signal(false);
   readonly isScrolled = signal(false);
@@ -47,10 +47,6 @@ export class NavbarComponent {
     }
 
     this.lastScrollY = currentY;
-  }
-
-  toggleLanguage(): void {
-    this.langService.toggle();
   }
 
   toggleMobileMenu(): void {

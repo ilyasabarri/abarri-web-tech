@@ -1,0 +1,27 @@
+<button
+  type="button"
+  class="lang-toggle"
+  role="switch"
+  [attr.aria-checked]="isFr()"
+  [attr.aria-label]="ariaLabel()"
+  [class.is-fr]="isFr()"
+  (click)="onToggle()"
+>
+  <span class="lang-toggle__sky" aria-hidden="true">
+    <svg class="lang-toggle__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <circle cx="12" cy="12" r="9.5" />
+      <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+      <path d="M2.8 9.2h18.4M2.8 14.8h18.4" stroke-linecap="round" />
+    </svg>
+    <span class="lang-spark lang-spark--1"></span>
+    <span class="lang-spark lang-spark--2"></span>
+    <span class="lang-toggle__sheen"></span>
+  </span>
+
+  <span class="lang-toggle__thumb" aria-hidden="true"></span>
+
+  <span class="lang-toggle__labels">
+    <span class="lang-toggle__opt" [class.is-active]="!isFr()">EN</span>
+    <span class="lang-toggle__opt" [class.is-active]="isFr()">FR</span>
+  </span>
+</button>

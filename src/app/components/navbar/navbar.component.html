@@ -24,16 +24,7 @@
       <div class="navbar__actions">
         <app-theme-toggle />
 
-        <button
-          type="button"
-          class="lang-toggle"
-          (click)="toggleLanguage()"
-          [attr.aria-label]="content().toggleLabel"
-        >
-          <span class="lang-toggle__opt" [class.is-active]="locale() === 'en'">EN</span>
-          <span class="lang-toggle__sep" aria-hidden="true">/</span>
-          <span class="lang-toggle__opt" [class.is-active]="locale() === 'fr'">FR</span>
-        </button>
+        <app-language-toggle />
 
         <a routerLink="/" fragment="booking" class="btn btn--primary btn--sm navbar__cta">
           {{ content().cta }}
