@@ -3,6 +3,7 @@ import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { SITE_CONTENT } from '../i18n/content.data';
 import { Locale, SiteContent } from '../i18n/content.model';
+import { getUpcomingBusinessDays } from '../utils/schedule-dates';
 import { RegionService } from './region.service';
 
 @Injectable({
@@ -20,9 +21,19 @@ export class LanguageService {
     const lang = this.locale();
     const region = this.regionService.region();
     const base = SITE_CONTENT[lang];
+    const liveDays = getUpcomingBusinessDays(lang);
 
     if (region !== 'ma') {
-      return base;
+      return {
+        ...base,
+        booking: {
+          ...base.booking,
+          scheduler: {
+            ...base.booking.scheduler,
+            days: liveDays,
+          },
+        },
+      };
     }
 
     const maPrice = lang === 'fr' ? 'À partir de 2 500 DH' : 'Starting from 2,500 DH';
@@ -50,6 +61,10 @@ export class LanguageService {
         form: {
           ...base.booking.form,
           goalOptions: [maGoalOption, ...base.booking.form.goalOptions.slice(1)],
+        },
+        scheduler: {
+          ...base.booking.scheduler,
+          days: liveDays,
         },
       },
     };

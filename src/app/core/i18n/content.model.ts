@@ -2,6 +2,12 @@ export type Locale = 'en' | 'fr';
 
 export type DemoIndustryId = 'dental' | 'roofing' | 'medspa';
 
+export interface SchedulerDay {
+  label: string;
+  date: string;
+  isoDate: string;
+}
+
 export interface DemoOption {
   id: string;
   label: string;
@@ -183,7 +189,7 @@ export interface SiteContent {
       duration: string;
       timezone: string;
       selectDayLabel: string;
-      days: { label: string; date: string }[];
+      days: SchedulerDay[];
       selectTimeLabel: string;
       times: string[];
       nameLabel: string;

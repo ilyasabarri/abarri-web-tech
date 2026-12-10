@@ -5,6 +5,7 @@ import { routes } from './app.routes';
 import { LanguageService } from './core/services/language.service';
 import { RegionService } from './core/services/region.service';
 import { ThemeService } from './core/services/theme.service';
+import { getUpcomingBusinessDays } from './core/utils/schedule-dates';
 import { AdminComponent } from './pages/admin/admin.component';
 import { HomeComponent } from './pages/home/home.component';
 
@@ -95,5 +96,42 @@ describe('App & HomeComponent', () => {
     themeService.setTheme('dark');
     fixture.detectChanges();
     expect(document.documentElement.classList.contains('theme-light')).toBeFalse();
+  });
+
+  it('should generate 4 future business days dynamically from new Date() without weekends', () => {
+    const thursday = new Date(2026, 11, 10); // Dec 10, 2026 (Thu)
+    const enDays = getUpcomingBusinessDays('en', 4, thursday);
+    expect(enDays.map((d) => d.isoDate)).toEqual([
+      '2026-12-11',
+      '2026-12-14',
+      '2026-12-15',
+      '2026-12-16',
+    ]);
+    expect(enDays.map((d) => `${d.label} ${d.date}`)).toEqual([
+      'Fri Dec 11',
+      'Mon Dec 14',
+      'Tue Dec 15',
+      'Wed Dec 16',
+    ]);
+
+    const frDays = getUpcomingBusinessDays('fr', 4, thursday);
+    expect(frDays.map((d) => `${d.label} ${d.date}`)).toEqual([
+      'Ven 11 Déc',
+      'Lun 14 Déc',
+      'Mar 15 Déc',
+      'Mer 16 Déc',
+    ]);
+
+    // Verify rendered scheduler always uses future dates relative to today
+    const now = new Date();
+    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const fixture = TestBed.createComponent(HomeComponent);
+    fixture.detectChanges();
+    const langService = TestBed.inject(LanguageService);
+    const renderedDays = langService.content().booking.scheduler.days;
+    expect(renderedDays.length).toBe(4);
+    for (const day of renderedDays) {
+      expect(day.isoDate > todayIso).toBeTrue();
+    }
   });
 });

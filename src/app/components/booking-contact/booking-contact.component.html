@@ -140,7 +140,7 @@
             <div class="scheduler-section">
               <p class="field-label">{{ copy().scheduler.selectDayLabel }}</p>
               <div class="day-grid">
-                @for (day of copy().scheduler.days; track day.date; let idx = $index) {
+                @for (day of copy().scheduler.days; track day.isoDate; let idx = $index) {
                   <button
                     type="button"
                     class="day-pill"
@@ -161,12 +161,12 @@
                   <button
                     type="button"
                     class="time-pill"
-                    [class.is-selected]="selectedTime() === time && !isSlotBooked(copy().scheduler.days[selectedDayIndex()].date, time)"
-                    [disabled]="isSlotBooked(copy().scheduler.days[selectedDayIndex()].date, time)"
+                    [class.is-selected]="selectedTime() === time && !isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)"
+                    [disabled]="isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)"
                     (click)="selectedTime.set(time)"
                   >
                     <span>{{ time }}</span>
-                    @if (isSlotBooked(copy().scheduler.days[selectedDayIndex()].date, time)) {
+                    @if (isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)) {
                       <span class="time-pill__booked">{{ copy().scheduler.bookedTag }}</span>
                     }
                   </button>

@@ -68,14 +68,14 @@ export class BookingContactComponent {
     }
   }
 
-  isSlotBooked(dayDate: string, time: string): boolean {
-    return this.bookedSlotKeys().has(BookingDataService.makeSlotKey(dayDate, time));
+  isSlotBooked(isoDate: string, time: string): boolean {
+    return this.bookedSlotKeys().has(BookingDataService.makeSlotKey(isoDate, time));
   }
 
   selectDay(idx: number): void {
     this.selectedDayIndex.set(idx);
-    const dayDate = this.copy().scheduler.days[idx]?.date ?? '';
-    const firstAvailable = this.copy().scheduler.times.find((t) => !this.isSlotBooked(dayDate, t));
+    const isoDate = this.copy().scheduler.days[idx]?.isoDate ?? '';
+    const firstAvailable = this.copy().scheduler.times.find((t) => !this.isSlotBooked(isoDate, t));
     if (firstAvailable) {
       this.selectedTime.set(firstAvailable);
     }
@@ -124,14 +124,14 @@ export class BookingContactComponent {
     const day = this.copy().scheduler.days[this.selectedDayIndex()];
     const time = this.selectedTime();
 
-    if (!resolvedName || !resolvedEmail || !day || !time || this.isSlotBooked(day.date, time)) {
+    if (!resolvedName || !resolvedEmail || !day || !time || this.isSlotBooked(day.isoDate, time)) {
       this.schedulerError.set(true);
       return;
     }
 
     this.schedulerError.set(false);
     this.schedulerSubmitting.set(true);
-    const slotKey = BookingDataService.makeSlotKey(day.date, time);
+    const slotKey = BookingDataService.makeSlotKey(day.isoDate, time);
 
     try {
       await this.bookingData.submitBooking({

@@ -1,4 +1,5 @@
 import { Locale, SiteContent } from './content.model';
+import { getUpcomingBusinessDays } from '../utils/schedule-dates';
 
 export const SITE_CONTENT: Record<Locale, SiteContent> = {
   en: {
@@ -448,12 +449,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         duration: '15 min • Google Meet / Zoom',
         timezone: 'EST / GMT / CET Sync',
         selectDayLabel: 'Select a day',
-        days: [
-          { label: 'Thu', date: 'Dec 10' },
-          { label: 'Fri', date: 'Dec 11' },
-          { label: 'Mon', date: 'Dec 14' },
-          { label: 'Tue', date: 'Dec 15' },
-        ],
+        days: getUpcomingBusinessDays('en'),
         selectTimeLabel: 'Available windows (EST)',
         times: ['09:30 AM', '11:00 AM', '01:30 PM', '03:00 PM', '04:30 PM'],
         nameLabel: 'Your Name',
@@ -931,12 +927,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         duration: '15 min • Google Meet / Zoom',
         timezone: 'Fuseaux GMT / CET / EST',
         selectDayLabel: 'Choisir un jour',
-        days: [
-          { label: 'Jeu', date: '10 Déc' },
-          { label: 'Ven', date: '11 Déc' },
-          { label: 'Lun', date: '14 Déc' },
-          { label: 'Mar', date: '15 Déc' },
-        ],
+        days: getUpcomingBusinessDays('fr'),
         selectTimeLabel: 'Créneaux disponibles (GMT+1)',
         times: ['10:00', '11:30', '14:30', '16:00', '17:30'],
         nameLabel: 'Votre Nom',
