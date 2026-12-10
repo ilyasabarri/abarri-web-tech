@@ -85,7 +85,7 @@
 
             <div class="form-row-2">
               <div class="field-group">
-                <label class="field-label" for="lead-url">{{ copy().form.websiteLabel }} *</label>
+                <label class="field-label" for="lead-url">{{ copy().form.websiteLabel }}</label>
                 <input
                   id="lead-url"
                   name="websiteUrl"
@@ -95,7 +95,6 @@
                   [ngModel]="websiteUrl()"
                   (ngModelChange)="websiteUrl.set($event)"
                   [placeholder]="copy().form.websitePlaceholder"
-                  required
                 />
               </div>
 
@@ -117,7 +116,7 @@
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="lead-notes">{{ copy().form.notesLabel }}</label>
+              <label class="field-label" for="lead-notes">{{ copy().form.notesLabel }} *</label>
               <textarea
                 id="lead-notes"
                 name="notes"
@@ -126,6 +125,7 @@
                 [ngModel]="notes()"
                 (ngModelChange)="notes.set($event)"
                 [placeholder]="copy().form.notesPlaceholder"
+                required
               ></textarea>
             </div>
 
@@ -204,10 +204,13 @@
               <div><span>{{ copy().form.packageLabel }}:</span> <strong>{{ selectedPlanDisplay() }}</strong></div>
               <div><span>{{ copy().form.nameLabel }}:</span> <strong>{{ name() }}</strong></div>
               <div><span>{{ copy().form.emailLabel }}:</span> <strong>{{ email() }}</strong></div>
-              <div><span>{{ copy().form.websiteLabel }}:</span> <strong>{{ websiteUrl() }}</strong></div>
+              @if (websiteUrl()) {
+                <div><span>{{ copy().form.websiteLabel }}:</span> <strong>{{ websiteUrl() }}</strong></div>
+              }
               @if (goal()) {
                 <div><span>{{ copy().form.goalLabel }}:</span> <strong>{{ goal() }}</strong></div>
               }
+              <div><span>{{ copy().form.notesLabel }}:</span> <strong>{{ notes() }}</strong></div>
               <div><span>15-Min Call:</span> <strong>{{ selectedSlotDisplay() }}</strong></div>
             </div>
             <button type="button" class="btn btn--secondary btn--sm" (click)="resetForm()">

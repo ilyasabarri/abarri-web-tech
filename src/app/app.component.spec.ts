@@ -91,7 +91,11 @@ describe('App & HomeComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('#booking form').length).toBe(1);
     const goalSelect = compiled.querySelector('#lead-goal') as HTMLSelectElement | null;
+    const urlInput = compiled.querySelector('#lead-url') as HTMLInputElement | null;
+    const notesInput = compiled.querySelector('#lead-notes') as HTMLTextAreaElement | null;
     expect(goalSelect?.value).toBe('');
+    expect(urlInput?.required).toBeFalse();
+    expect(notesInput?.required).toBeTrue();
     fixture.componentInstance.onClaimSlot('complex');
     fixture.detectChanges();
     expect(compiled.querySelector('.selected-preview__value')?.textContent).toContain('Complex');

@@ -91,7 +91,7 @@ export class BookingContactComponent {
   }
 
   async submitForm(): Promise<void> {
-    if (!this.name().trim() || !this.email().trim() || !this.websiteUrl().trim()) {
+    if (!this.name().trim() || !this.email().trim() || !this.notes().trim()) {
       this.formError.set(true);
       return;
     }
@@ -110,15 +110,16 @@ export class BookingContactComponent {
 
     const planText = this.selectedPlanDisplay();
     const slotText = wantsCall ? this.selectedSlotDisplay() : 'Email / WhatsApp follow-up';
+    const resolvedWebsite = this.websiteUrl().trim() || 'Not provided';
 
     try {
       await this.bookingData.submitLead({
         name: this.name().trim(),
         email: this.email().trim(),
-        websiteUrl: this.websiteUrl().trim(),
+        websiteUrl: resolvedWebsite,
         selectedPlan: planText,
         goal: this.goal().trim() || 'General Inquiry',
-        notes: this.notes().trim() || undefined,
+        notes: this.notes().trim(),
         preferredSlot: slotText,
         locale: this.langService.locale(),
         region: this.regionService.region(),
@@ -129,7 +130,7 @@ export class BookingContactComponent {
         await this.bookingData.submitBooking({
           name: this.name().trim(),
           email: this.email().trim(),
-          websiteUrl: this.websiteUrl().trim(),
+          websiteUrl: this.websiteUrl().trim() || undefined,
           day: day.label,
           date: day.date,
           time,
