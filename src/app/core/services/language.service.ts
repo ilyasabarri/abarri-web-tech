@@ -54,10 +54,16 @@ export class LanguageService {
         ? 'Tarification selon le projet • 30 % d’acompte • Zéro frais récurrents d’agence'
         : 'Transparent project-based pricing • 30% advance • Zero monthly charges';
 
+    const maPaymentNote =
+      lang === 'fr'
+        ? '30 % d’acompte au démarrage du projet, 70 % à la livraison • Virement bancaire ou règlement en Dirhams Marocains (DH).'
+        : '30% advance to start your build, remaining 70% upon delivery • Local bank transfer or invoicing in Moroccan Dirhams (DH).';
+
     return {
       ...base,
       pricing: {
         ...base.pricing,
+        paymentNote: maPaymentNote,
         tiers: base.pricing.tiers.map((tier) => ({
           ...tier,
           price: maTierPrices[tier.id],

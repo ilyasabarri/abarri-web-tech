@@ -4,8 +4,7 @@ import { getDialCodeForCountry } from '../utils/phone-dial-codes';
 
 export type PricingRegion = 'intl' | 'ma';
 
-const STORAGE_KEY = 'awt_pricing_region';
-const COUNTRY_STORAGE_KEY = 'awt_visitor_country';
+const MOROCCO_TIMEZONES = new Set(['Africa/Casablanca', 'Africa/El_Aaiun']);
 
 @Injectable({
   providedIn: 'root',
@@ -37,29 +36,11 @@ export class RegionService {
 
   setRegion(next: PricingRegion): void {
     this.region.set(next);
-    if (isPlatformBrowser(this.platformId)) {
-      try {
-        sessionStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Ignore storage restrictions
-      }
-    }
+    this.isAutoDetectedMa.set(next === 'ma');
   }
 
   setCountryCode(code: string): void {
-    const normalized = code.trim().toUpperCase();
-    this.countryCode.set(normalized);
-    if (isPlatformBrowser(this.platformId)) {
-      try {
-        sessionStorage.setItem(COUNTRY_STORAGE_KEY, normalized);
-      } catch {
-        // Ignore storage restrictions
-      }
-    }
-  }
-
-  toggleRegion(): void {
-    this.setRegion(this.region() === 'ma' ? 'intl' : 'ma');
+    this.countryCode.set(code.trim().toUpperCase());
   }
 
   private initRegion(): void {
@@ -67,48 +48,41 @@ export class RegionService {
       const params = new URLSearchParams(window.location.search);
       const queryCountry = (params.get('country') ?? params.get('region') ?? '').trim().toUpperCase();
       if (queryCountry === 'MA') {
-        this.isAutoDetectedMa.set(true);
         this.setCountryCode('MA');
         this.setRegion('ma');
         return;
       }
       if (queryCountry === 'INTL' || queryCountry === 'GLOBAL') {
-        this.isAutoDetectedMa.set(false);
         this.setCountryCode('US');
         this.setRegion('intl');
         return;
       }
       if (/^[A-Z]{2}$/.test(queryCountry)) {
-        this.isAutoDetectedMa.set(false);
         this.setCountryCode(queryCountry);
         this.setRegion('intl');
         return;
       }
 
-      const cachedCountry = sessionStorage.getItem(COUNTRY_STORAGE_KEY);
-      if (cachedCountry && /^[A-Z]{2}$/.test(cachedCountry)) {
-        this.countryCode.set(cachedCountry);
-      }
-
-      const cached = sessionStorage.getItem(STORAGE_KEY);
-      if (cached === 'ma' || cached === 'intl') {
-        this.region.set(cached);
-        this.isAutoDetectedMa.set(cached === 'ma');
-        if (this.countryCode()) {
-          return;
-        }
+      // Immediate zero-flash timezone check before async IP lookup completes
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz && MOROCCO_TIMEZONES.has(tz)) {
+        this.setCountryCode('MA');
+        this.setRegion('ma');
       }
     } catch {
-      // Continue to network lookup if storage/query fails
+      // Continue to IP lookup
     }
 
     void this.detectVisitorCountry();
   }
 
   private async detectVisitorCountry(): Promise<void> {
-    const country =
-      (await this.fetchCountryCode('https://api.country.is/')) ??
-      (await this.fetchCountryCode('https://get.geojs.io/v1/ip/country.json'));
+    const country = await this.firstCountryFromProviders([
+      'https://api.country.is/',
+      'https://get.geojs.io/v1/ip/country.json',
+      'https://ipwho.is/',
+      'https://ipapi.co/json/',
+    ]);
 
     if (!country) {
       return;
@@ -116,19 +90,19 @@ export class RegionService {
 
     const upper = country.trim().toUpperCase();
     this.setCountryCode(upper);
-
-    const cached = this.readCachedRegion();
-    if (!cached) {
-      const detected: PricingRegion = upper === 'MA' ? 'ma' : 'intl';
-      this.isAutoDetectedMa.set(detected === 'ma');
-      this.setRegion(detected);
-    }
+    this.setRegion(upper === 'MA' ? 'ma' : 'intl');
   }
 
-  private readCachedRegion(): PricingRegion | null {
+  private async firstCountryFromProviders(urls: string[]): Promise<string | null> {
     try {
-      const value = sessionStorage.getItem(STORAGE_KEY);
-      return value === 'ma' || value === 'intl' ? value : null;
+      const promises = urls.map(async (url) => {
+        const code = await this.fetchCountryCode(url);
+        if (!code || !/^[A-Z]{2}$/i.test(code.trim())) {
+          throw new Error('No country');
+        }
+        return code.trim().toUpperCase();
+      });
+      return await Promise.any(promises);
     } catch {
       return null;
     }
@@ -136,14 +110,22 @@ export class RegionService {
 
   private async fetchCountryCode(url: string): Promise<string | null> {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2500);
+    const timer = setTimeout(() => controller.abort(), 3500);
     try {
       const response = await fetch(url, { signal: controller.signal });
       if (!response.ok) {
         return null;
       }
-      const data = (await response.json()) as { country?: string };
-      return typeof data.country === 'string' ? data.country : null;
+      const data = (await response.json()) as {
+        country?: string;
+        country_code?: string;
+        success?: boolean;
+      };
+      if (data.success === false) {
+        return null;
+      }
+      const raw = data.country ?? data.country_code;
+      return typeof raw === 'string' ? raw : null;
     } catch {
       return null;
     } finally {

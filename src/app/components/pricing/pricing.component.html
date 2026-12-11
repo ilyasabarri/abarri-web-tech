@@ -12,29 +12,6 @@
           <span class="status-dot" aria-hidden="true"></span>
           {{ copy().availabilityText }}
         </span>
-
-        <div
-          class="region-switch"
-          role="group"
-          [attr.aria-label]="locale() === 'fr' ? 'Devise régionale' : 'Regional pricing'"
-        >
-          <button
-            type="button"
-            class="region-switch__btn"
-            [class.is-active]="region() === 'intl'"
-            (click)="setRegion('intl')"
-          >
-            International ($)
-          </button>
-          <button
-            type="button"
-            class="region-switch__btn"
-            [class.is-active]="region() === 'ma'"
-            (click)="setRegion('ma')"
-          >
-            {{ locale() === 'fr' ? 'Maroc (DH)' : 'Morocco (DH)' }}
-          </button>
-        </div>
       </div>
     </div>
 
