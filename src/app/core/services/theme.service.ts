@@ -12,7 +12,7 @@ export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
 
-  readonly theme = signal<ThemeMode>('dark');
+  readonly theme = signal<ThemeMode>('light');
 
   constructor() {
     if (isPlatformBrowser(this.platformId)) {

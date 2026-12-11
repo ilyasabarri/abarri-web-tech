@@ -140,6 +140,9 @@ describe('App & HomeComponent', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     expect(codeInput.value).toBe('+44');
+
+    const dialOptions = compiled.querySelectorAll('#phone-dial-presets option');
+    expect(dialOptions.length).toBeGreaterThan(150);
   });
 
   it('should render the /admin dashboard component', () => {
@@ -149,15 +152,21 @@ describe('App & HomeComponent', () => {
     expect(compiled.textContent).toContain('ABARRI WEB TECH • Admin');
   });
 
-  it('should toggle dark and light theme classes on documentElement', () => {
+  it('should default to light theme and toggle dark and light theme classes on documentElement', () => {
+    localStorage.removeItem('awt_theme');
     const fixture = TestBed.createComponent(HomeComponent);
     const themeService = TestBed.inject(ThemeService);
-    themeService.setTheme('light');
     fixture.detectChanges();
+    expect(themeService.theme()).toBe('light');
     expect(document.documentElement.classList.contains('theme-light')).toBeTrue();
+
     themeService.setTheme('dark');
     fixture.detectChanges();
     expect(document.documentElement.classList.contains('theme-light')).toBeFalse();
+
+    themeService.setTheme('light');
+    fixture.detectChanges();
+    expect(document.documentElement.classList.contains('theme-light')).toBeTrue();
   });
 
   it('should toggle animated language switch between EN and FR', () => {
