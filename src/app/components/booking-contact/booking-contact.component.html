@@ -85,6 +85,42 @@
 
             <div class="form-row-2">
               <div class="field-group">
+                <label class="field-label" for="lead-phone">{{ copy().form.phoneLabel }} *</label>
+                <div class="phone-input-group">
+                  <input
+                    id="lead-phone-code"
+                    name="phoneDialCode"
+                    type="tel"
+                    autocomplete="tel-country-code"
+                    list="phone-dial-presets"
+                    maxlength="6"
+                    class="phone-input-group__code"
+                    [attr.aria-label]="copy().form.phoneCodeLabel"
+                    [ngModel]="phoneDialCode()"
+                    (ngModelChange)="onDialCodeChange($event)"
+                    placeholder="+212"
+                    required
+                  />
+                  <datalist id="phone-dial-presets">
+                    @for (preset of dialCodePresets; track preset.dial + preset.label) {
+                      <option [value]="preset.dial">{{ preset.label }}</option>
+                    }
+                  </datalist>
+                  <input
+                    id="lead-phone"
+                    name="phoneNumber"
+                    type="tel"
+                    autocomplete="tel-national"
+                    class="phone-input-group__number"
+                    [ngModel]="phoneNumber()"
+                    (ngModelChange)="phoneNumber.set($event)"
+                    [placeholder]="phonePlaceholder()"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field-group">
                 <label class="field-label" for="lead-url">{{ copy().form.websiteLabel }}</label>
                 <input
                   id="lead-url"
@@ -97,22 +133,22 @@
                   [placeholder]="copy().form.websitePlaceholder"
                 />
               </div>
+            </div>
 
-              <div class="field-group">
-                <label class="field-label" for="lead-goal">{{ copy().form.goalLabel }}</label>
-                <select
-                  id="lead-goal"
-                  name="goal"
-                  class="form-input"
-                  [ngModel]="goal()"
-                  (ngModelChange)="goal.set($event)"
-                >
-                  <option value="">{{ copy().form.goalPlaceholder }}</option>
-                  @for (opt of copy().form.goalOptions; track opt) {
-                    <option [value]="opt">{{ opt }}</option>
-                  }
-                </select>
-              </div>
+            <div class="field-group">
+              <label class="field-label" for="lead-goal">{{ copy().form.goalLabel }}</label>
+              <select
+                id="lead-goal"
+                name="goal"
+                class="form-input"
+                [ngModel]="goal()"
+                (ngModelChange)="goal.set($event)"
+              >
+                <option value="">{{ copy().form.goalPlaceholder }}</option>
+                @for (opt of copy().form.goalOptions; track opt) {
+                  <option [value]="opt">{{ opt }}</option>
+                }
+              </select>
             </div>
 
             <div class="field-group">
@@ -204,6 +240,7 @@
               <div><span>{{ copy().form.packageLabel }}:</span> <strong>{{ selectedPlanDisplay() }}</strong></div>
               <div><span>{{ copy().form.nameLabel }}:</span> <strong>{{ name() }}</strong></div>
               <div><span>{{ copy().form.emailLabel }}:</span> <strong>{{ email() }}</strong></div>
+              <div><span>{{ copy().form.phoneLabel }}:</span> <strong>{{ formattedPhoneDisplay() }}</strong></div>
               @if (websiteUrl()) {
                 <div><span>{{ copy().form.websiteLabel }}:</span> <strong>{{ websiteUrl() }}</strong></div>
               }

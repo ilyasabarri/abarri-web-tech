@@ -4,10 +4,13 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // Public visitors can submit project inquiries; only authenticated admins can read/manage them.
     match /leads/{leadId} {
-      allow create: if request.resource.data.keys().hasAll(['name', 'websiteUrl', 'goal', 'status'])
+      allow create: if request.resource.data.keys().hasAll(['name', 'phone', 'websiteUrl', 'goal', 'status'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 4
+        && request.resource.data.phone.size() <= 40
         && request.resource.data.websiteUrl is string
         && request.resource.data.websiteUrl.size() <= 300
         && request.resource.data.status == 'new';

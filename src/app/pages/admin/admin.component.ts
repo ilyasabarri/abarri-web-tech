@@ -60,6 +60,7 @@ export class AdminComponent implements OnDestroy {
         !term ||
         item.name.toLowerCase().includes(term) ||
         item.email.toLowerCase().includes(term) ||
+        item.phone.toLowerCase().includes(term) ||
         item.websiteUrl.toLowerCase().includes(term) ||
         item.goal.toLowerCase().includes(term);
       return matchesStatus && matchesSearch;
@@ -75,6 +76,7 @@ export class AdminComponent implements OnDestroy {
         !term ||
         item.name.toLowerCase().includes(term) ||
         item.email.toLowerCase().includes(term) ||
+        (item.phone ?? '').toLowerCase().includes(term) ||
         item.date.toLowerCase().includes(term);
       return matchesStatus && matchesSearch;
     });
@@ -167,10 +169,11 @@ export class AdminComponent implements OnDestroy {
     const rows =
       this.activeTab() === 'leads'
         ? [
-            ['Name', 'Email', 'Website', 'Plan', 'Goal', 'Call Slot', 'Region', 'Status', 'Created'],
+            ['Name', 'Email', 'Phone', 'Website', 'Plan', 'Goal', 'Call Slot', 'Region', 'Status', 'Created'],
             ...this.filteredLeads().map((l) => [
               l.name,
               l.email,
+              l.phone,
               l.websiteUrl,
               l.selectedPlan,
               l.goal,
@@ -181,10 +184,11 @@ export class AdminComponent implements OnDestroy {
             ]),
           ]
         : [
-            ['Name', 'Email', 'Website', 'Day', 'Date', 'Time', 'Status', 'Created'],
+            ['Name', 'Email', 'Phone', 'Website', 'Day', 'Date', 'Time', 'Status', 'Created'],
             ...this.filteredBookings().map((b) => [
               b.name,
               b.email,
+              b.phone ?? '',
               b.websiteUrl ?? '',
               b.day,
               b.date,

@@ -1,9 +1,11 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
+import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { getDialCodeForCountry } from '../utils/phone-dial-codes';
 
 export type PricingRegion = 'intl' | 'ma';
 
 const STORAGE_KEY = 'awt_pricing_region';
+const COUNTRY_STORAGE_KEY = 'awt_visitor_country';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +14,20 @@ export class RegionService {
   private readonly platformId = inject(PLATFORM_ID);
 
   readonly region = signal<PricingRegion>('intl');
+  readonly countryCode = signal<string>('');
   readonly isAutoDetectedMa = signal<boolean>(false);
+
+  readonly defaultDialCode = computed(() => {
+    const region = this.region();
+    const country = this.countryCode();
+    if (region === 'ma') {
+      return '+212';
+    }
+    if (country && country !== 'MA') {
+      return getDialCodeForCountry(country, 'intl');
+    }
+    return '+1';
+  });
 
   constructor() {
     if (isPlatformBrowser(this.platformId)) {
@@ -31,6 +46,18 @@ export class RegionService {
     }
   }
 
+  setCountryCode(code: string): void {
+    const normalized = code.trim().toUpperCase();
+    this.countryCode.set(normalized);
+    if (isPlatformBrowser(this.platformId)) {
+      try {
+        sessionStorage.setItem(COUNTRY_STORAGE_KEY, normalized);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+  }
+
   toggleRegion(): void {
     this.setRegion(this.region() === 'ma' ? 'intl' : 'ma');
   }
@@ -41,20 +68,35 @@ export class RegionService {
       const queryCountry = (params.get('country') ?? params.get('region') ?? '').trim().toUpperCase();
       if (queryCountry === 'MA') {
         this.isAutoDetectedMa.set(true);
+        this.setCountryCode('MA');
         this.setRegion('ma');
         return;
       }
-      if (queryCountry === 'INTL' || queryCountry === 'US' || queryCountry === 'GLOBAL') {
+      if (queryCountry === 'INTL' || queryCountry === 'GLOBAL') {
         this.isAutoDetectedMa.set(false);
+        this.setCountryCode('US');
         this.setRegion('intl');
         return;
+      }
+      if (/^[A-Z]{2}$/.test(queryCountry)) {
+        this.isAutoDetectedMa.set(false);
+        this.setCountryCode(queryCountry);
+        this.setRegion('intl');
+        return;
+      }
+
+      const cachedCountry = sessionStorage.getItem(COUNTRY_STORAGE_KEY);
+      if (cachedCountry && /^[A-Z]{2}$/.test(cachedCountry)) {
+        this.countryCode.set(cachedCountry);
       }
 
       const cached = sessionStorage.getItem(STORAGE_KEY);
       if (cached === 'ma' || cached === 'intl') {
         this.region.set(cached);
         this.isAutoDetectedMa.set(cached === 'ma');
-        return;
+        if (this.countryCode()) {
+          return;
+        }
       }
     } catch {
       // Continue to network lookup if storage/query fails
@@ -72,9 +114,24 @@ export class RegionService {
       return;
     }
 
-    const detected: PricingRegion = country.toUpperCase() === 'MA' ? 'ma' : 'intl';
-    this.isAutoDetectedMa.set(detected === 'ma');
-    this.setRegion(detected);
+    const upper = country.trim().toUpperCase();
+    this.setCountryCode(upper);
+
+    const cached = this.readCachedRegion();
+    if (!cached) {
+      const detected: PricingRegion = upper === 'MA' ? 'ma' : 'intl';
+      this.isAutoDetectedMa.set(detected === 'ma');
+      this.setRegion(detected);
+    }
+  }
+
+  private readCachedRegion(): PricingRegion | null {
+    try {
+      const value = sessionStorage.getItem(STORAGE_KEY);
+      return value === 'ma' || value === 'intl' ? value : null;
+    } catch {
+      return null;
+    }
   }
 
   private async fetchCountryCode(url: string): Promise<string | null> {

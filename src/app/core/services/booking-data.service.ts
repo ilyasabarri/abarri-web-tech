@@ -21,6 +21,7 @@ export type BookingStatus = 'confirmed' | 'completed' | 'cancelled';
 export interface LeadSubmission {
   name: string;
   email: string;
+  phone: string;
   websiteUrl: string;
   selectedPlan: string;
   goal: string;
@@ -39,6 +40,7 @@ export interface LeadRecord extends LeadSubmission {
 export interface BookingSubmission {
   name: string;
   email: string;
+  phone?: string;
   websiteUrl?: string;
   day: string;
   date: string;
@@ -152,6 +154,7 @@ export class BookingDataService {
         id: d.id,
         name: String(data['name'] ?? ''),
         email: String(data['email'] ?? ''),
+        phone: String(data['phone'] ?? ''),
         websiteUrl: String(data['websiteUrl'] ?? ''),
         selectedPlan: String(data['selectedPlan'] ?? 'Simple'),
         goal: String(data['goal'] ?? ''),
@@ -176,6 +179,7 @@ export class BookingDataService {
         id: d.id,
         name: String(data['name'] ?? ''),
         email: String(data['email'] ?? ''),
+        phone: data['phone'] ? String(data['phone']) : '',
         websiteUrl: String(data['websiteUrl'] ?? ''),
         day: String(data['day'] ?? ''),
         date: String(data['date'] ?? ''),

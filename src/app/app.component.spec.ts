@@ -94,12 +94,52 @@ describe('App & HomeComponent', () => {
     const goalSelect = compiled.querySelector('#lead-goal') as HTMLSelectElement | null;
     const urlInput = compiled.querySelector('#lead-url') as HTMLInputElement | null;
     const notesInput = compiled.querySelector('#lead-notes') as HTMLTextAreaElement | null;
+    const phoneInput = compiled.querySelector('#lead-phone') as HTMLInputElement | null;
+    const phoneCodeInput = compiled.querySelector('#lead-phone-code') as HTMLInputElement | null;
     expect(goalSelect?.value).toBe('');
     expect(urlInput?.required).toBeFalse();
     expect(notesInput?.required).toBeTrue();
+    expect(phoneInput?.required).toBeTrue();
+    expect(phoneCodeInput?.required).toBeTrue();
     fixture.componentInstance.onClaimSlot('complex');
     fixture.detectChanges();
     expect(compiled.querySelector('.selected-preview__value')?.textContent).toContain('Complex');
+  });
+
+  it('should update phone + prefix by detected location while allowing free manual edit', async () => {
+    const fixture = TestBed.createComponent(HomeComponent);
+    const regionService = TestBed.inject(RegionService);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const codeInput = compiled.querySelector('#lead-phone-code') as HTMLInputElement;
+    expect(codeInput).toBeTruthy();
+
+    regionService.setCountryCode('FR');
+    regionService.setRegion('intl');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(codeInput.value).toBe('+33');
+
+    regionService.setCountryCode('MA');
+    regionService.setRegion('ma');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(codeInput.value).toBe('+212');
+
+    // Manual override must not be overwritten by later region changes
+    codeInput.value = '+44';
+    codeInput.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(codeInput.value).toBe('+44');
+
+    regionService.setCountryCode('US');
+    regionService.setRegion('intl');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(codeInput.value).toBe('+44');
   });
 
   it('should render the /admin dashboard component', () => {

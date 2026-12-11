@@ -172,6 +172,9 @@
                       <td>
                         <strong>{{ lead.name }}</strong>
                         <div class="admin-sub">{{ lead.email }}</div>
+                        @if (lead.phone) {
+                          <div class="admin-sub">{{ lead.phone }}</div>
+                        }
                       </td>
                       <td>{{ lead.websiteUrl }}</td>
                       <td>
@@ -227,6 +230,9 @@
                       <td>
                         <strong>{{ b.name }}</strong>
                         <div class="admin-sub">{{ b.email }}</div>
+                        @if (b.phone) {
+                          <div class="admin-sub">{{ b.phone }}</div>
+                        }
                       </td>
                       <td>
                         <strong>{{ b.day }}, {{ b.date }}</strong>

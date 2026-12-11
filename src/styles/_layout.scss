@@ -344,6 +344,55 @@ ul {
   }
 }
 
+.phone-input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-solid);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+
+  &:focus-within {
+    border-color: #43B7FF;
+  }
+
+  &__code {
+    width: 82px;
+    flex-shrink: 0;
+    height: 100%;
+    padding: 0 8px 0 10px;
+    border: none;
+    border-right: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    color: var(--text-accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__number {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 0.925rem;
+
+    &:focus {
+      outline: none;
+    }
+  }
+}
+
 .error-banner {
   padding: 10px 12px;
   border-radius: var(--radius-sm);

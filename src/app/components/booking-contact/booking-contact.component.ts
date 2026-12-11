@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { BookingDataService } from '../../core/services/booking-data.service';
 import { LanguageService } from '../../core/services/language.service';
 import { RegionService } from '../../core/services/region.service';
+import { COMMON_DIAL_CODE_PRESETS } from '../../core/utils/phone-dial-codes';
 import { PlanTierId } from '../pricing/pricing.component';
 
 @Component({
@@ -23,10 +24,13 @@ export class BookingContactComponent {
   readonly tiers = computed(() => this.langService.content().pricing.tiers);
   readonly selectedPlanId = input<PlanTierId>('standard');
   readonly selectedPlanChange = output<PlanTierId>();
+  readonly dialCodePresets = COMMON_DIAL_CODE_PRESETS;
 
   // Unified Form Signals
   readonly name = signal('');
   readonly email = signal('');
+  readonly phoneDialCode = signal('+1');
+  readonly phoneNumber = signal('');
   readonly websiteUrl = signal('');
   readonly goal = signal('');
   readonly notes = signal('');
@@ -34,11 +38,33 @@ export class BookingContactComponent {
   readonly selectedDayIndex = signal(0);
   readonly selectedTime = signal('');
 
+  private dialCodeEditedByUser = false;
+
   readonly formError = signal(false);
   readonly formSubmitting = signal(false);
   readonly formSubmitted = signal(false);
   readonly submitIssue = signal('');
   readonly bookedSlotKeys = signal<Set<string>>(new Set());
+
+  readonly phonePlaceholder = computed(() => {
+    const code = this.phoneDialCode().trim();
+    if (code === '+212' || code === '+33' || code === '+32') {
+      return '6 12 34 56 78';
+    }
+    if (code === '+44') {
+      return '7700 900123';
+    }
+    if (code === '+1') {
+      return '555 234 5678';
+    }
+    return this.copy().form.phonePlaceholder;
+  });
+
+  readonly formattedPhoneDisplay = computed(() => {
+    const code = this.normalizeDialCode(this.phoneDialCode());
+    const num = this.phoneNumber().trim();
+    return num ? `${code} ${num}`.trim() : code;
+  });
 
   readonly selectedPlanDisplay = computed(() => {
     const tier = this.tiers().find((t) => t.id === this.selectedPlanId()) ?? this.tiers()[0];
@@ -68,9 +94,24 @@ export class BookingContactComponent {
       { allowSignalWrites: true }
     );
 
+    effect(
+      () => {
+        const detectedDial = this.regionService.defaultDialCode();
+        if (!this.dialCodeEditedByUser) {
+          this.phoneDialCode.set(detectedDial);
+        }
+      },
+      { allowSignalWrites: true }
+    );
+
     if (isPlatformBrowser(this.platformId)) {
       void this.loadAvailability();
     }
+  }
+
+  onDialCodeChange(value: string): void {
+    this.dialCodeEditedByUser = true;
+    this.phoneDialCode.set(value);
   }
 
   selectPlan(planId: PlanTierId): void {
@@ -91,7 +132,12 @@ export class BookingContactComponent {
   }
 
   async submitForm(): Promise<void> {
-    if (!this.name().trim() || !this.email().trim() || !this.notes().trim()) {
+    const dialCode = this.normalizeDialCode(this.phoneDialCode());
+    const rawNumber = this.phoneNumber().trim();
+    const phoneDigits = rawNumber.replace(/\D/g, '');
+    const isPhoneValid = dialCode.length >= 2 && phoneDigits.length >= 5;
+
+    if (!this.name().trim() || !this.email().trim() || !isPhoneValid || !this.notes().trim()) {
       this.formError.set(true);
       return;
     }
@@ -111,11 +157,13 @@ export class BookingContactComponent {
     const planText = this.selectedPlanDisplay();
     const slotText = wantsCall ? this.selectedSlotDisplay() : 'Email / WhatsApp follow-up';
     const resolvedWebsite = this.websiteUrl().trim() || 'Not provided';
+    const fullPhone = `${dialCode} ${rawNumber}`;
 
     try {
       await this.bookingData.submitLead({
         name: this.name().trim(),
         email: this.email().trim(),
+        phone: fullPhone,
         websiteUrl: resolvedWebsite,
         selectedPlan: planText,
         goal: this.goal().trim() || 'General Inquiry',
@@ -130,6 +178,7 @@ export class BookingContactComponent {
         await this.bookingData.submitBooking({
           name: this.name().trim(),
           email: this.email().trim(),
+          phone: fullPhone,
           websiteUrl: this.websiteUrl().trim() || undefined,
           day: day.label,
           date: day.date,
@@ -152,12 +201,24 @@ export class BookingContactComponent {
   resetForm(): void {
     this.name.set('');
     this.email.set('');
+    this.dialCodeEditedByUser = false;
+    this.phoneDialCode.set(this.regionService.defaultDialCode());
+    this.phoneNumber.set('');
     this.websiteUrl.set('');
     this.notes.set('');
     this.goal.set('');
     this.formError.set(false);
     this.submitIssue.set('');
     this.formSubmitted.set(false);
+  }
+
+  private normalizeDialCode(raw: string): string {
+    const cleaned = raw.trim().replace(/[^\d+]/g, '');
+    if (!cleaned) {
+      return '';
+    }
+    const digitsOnly = cleaned.replace(/\+/g, '');
+    return digitsOnly ? `+${digitsOnly}` : '';
   }
 
   private async loadAvailability(): Promise<void> {

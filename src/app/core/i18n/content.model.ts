@@ -198,6 +198,9 @@ export interface SiteContent {
       namePlaceholder: string;
       emailLabel: string;
       emailPlaceholder: string;
+      phoneLabel: string;
+      phoneCodeLabel: string;
+      phonePlaceholder: string;
       websiteLabel: string;
       websitePlaceholder: string;
       goalLabel: string;
