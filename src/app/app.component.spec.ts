@@ -72,8 +72,8 @@ describe('App & HomeComponent', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     const workSection = compiled.querySelector('#work')?.textContent ?? '';
-    expect(workSection).toContain('Supreme Toiture');
-    expect(workSection).toContain('Kesh Majestic Mobility');
+    expect(workSection).toContain('BelleVoeu');
+    expect(workSection).toContain('Medade Travel');
     expect(workSection).toContain('Taha El Maanaoui');
     expect(workSection).toContain('North Creative Agency');
   });
