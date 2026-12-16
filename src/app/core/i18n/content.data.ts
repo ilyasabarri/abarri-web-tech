@@ -305,7 +305,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         {
           id: 'taha-el-maanaoui',
           title: 'Taha El Maanaoui',
-          url: 'https://portfolio-taha-editor.vercel.app/',
+          url: 'https://taha-elmaanaoui-studio.web.app/',
           image: 'assets/portfolio/taha-editor.jpg',
           category: 'Global • Senior Video Editor & 3D Specialist',
           statusLabel: 'Final Launch Phase',
@@ -991,7 +991,7 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
         {
           id: 'taha-el-maanaoui',
           title: 'Taha El Maanaoui',
-          url: 'https://portfolio-taha-editor.vercel.app/',
+          url: 'https://taha-elmaanaoui-studio.web.app/',
           image: 'assets/portfolio/taha-editor.jpg',
           category: 'International • Monteur Vidéo Senior & Artiste 3D',
           statusLabel: 'Finition en Cours',
