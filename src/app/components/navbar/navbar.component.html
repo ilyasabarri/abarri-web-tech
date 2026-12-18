@@ -1,78 +1,120 @@
 <div class="navbar-wrap" [class.is-hidden]="headerHidden()" [class.is-scrolled]="isScrolled()">
   <header class="navbar">
     <div class="navbar__inner">
-      <div class="navbar__brand">
-        <a routerLink="/" class="navbar__logo" aria-label="AWT — ABARRI WEB TECH">
-          <img
-            src="assets/logo-awt.png"
-            alt="AWT — ABARRI WEB TECH"
-            width="136"
-            height="40"
-            class="navbar__logo-img"
-          />
-        </a>
-      </div>
-
-      <nav class="navbar__links" aria-label="Primary Navigation">
-        <a routerLink="/" fragment="live-systems" class="navbar__link">{{ content().links.liveSystems }}</a>
-        <a routerLink="/" fragment="work" class="navbar__link">{{ content().links.work }}</a>
-        <a routerLink="/" fragment="process" class="navbar__link">{{ content().links.process }}</a>
-        <a routerLink="/" fragment="pricing" class="navbar__link">{{ content().links.pricing }}</a>
-        <a routerLink="/" fragment="parent-company" class="navbar__link">{{ content().links.parentCompany }}</a>
-      </nav>
+      <a routerLink="/" fragment="top" class="navbar__brand" aria-label="AWT — ABARRI WEB TECH">
+        <img
+          src="assets/logo-awt.png"
+          alt="AWT — ABARRI WEB TECH"
+          width="136"
+          height="40"
+          class="navbar__logo-img"
+        />
+      </a>
 
       <div class="navbar__actions">
         <app-theme-toggle />
-
         <app-language-toggle />
 
-        <a routerLink="/" fragment="booking" class="btn btn--primary btn--sm navbar__cta">
+        <a routerLink="/start-a-project" class="btn btn--primary btn--sm navbar__cta">
           {{ content().cta }}
         </a>
 
         <button
           type="button"
-          class="navbar__menu-btn"
+          class="navbar__menu-trigger"
           (click)="toggleMobileMenu()"
           [attr.aria-expanded]="mobileMenuOpen()"
           [attr.aria-label]="mobileMenuOpen() ? content().menuCloseLabel : content().menuOpenLabel"
         >
-          @if (mobileMenuOpen()) {
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
-            </svg>
-          } @else {
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
-            </svg>
-          }
+          <span class="navbar__menu-label">{{ mobileMenuOpen() ? 'CLOSE' : 'MENU' }}</span>
+          <span class="navbar__hamburger" [class.is-open]="mobileMenuOpen()" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
         </button>
       </div>
     </div>
-
-    @if (mobileMenuOpen()) {
-      <div class="navbar__mobile-drawer" role="region" aria-label="Mobile Menu">
-        <div class="navbar__mobile-inner">
-          <a routerLink="/" fragment="live-systems" class="navbar__mobile-link" (click)="closeMobileMenu()">
-            {{ content().links.liveSystems }}
-          </a>
-          <a routerLink="/" fragment="work" class="navbar__mobile-link" (click)="closeMobileMenu()">
-            {{ content().links.work }}
-          </a>
-          <a routerLink="/" fragment="process" class="navbar__mobile-link" (click)="closeMobileMenu()">
-            {{ content().links.process }}
-          </a>
-          <a routerLink="/" fragment="pricing" class="navbar__mobile-link" (click)="closeMobileMenu()">
-            {{ content().links.pricing }}
-          </a>
-          <a routerLink="/" fragment="parent-company" class="navbar__mobile-link" (click)="closeMobileMenu()">
-            {{ content().links.parentCompany }}
-          </a>
-          <a routerLink="/" fragment="booking" class="btn btn--primary btn--full" (click)="closeMobileMenu()">
-            {{ content().cta }}
-          </a>
-        </div>
-      </div>
-    }
   </header>
 </div>
+
+@if (mobileMenuOpen()) {
+  <div class="studio-overlay" role="dialog" aria-modal="true" aria-label="Studio Navigation">
+    <div class="studio-overlay__grid" aria-hidden="true"></div>
+    <div class="studio-overlay__watermark" aria-hidden="true">{{ activeMenuItem().num }}</div>
+
+    <div class="studio-overlay__inner">
+      <div class="studio-overlay__top">
+        <a routerLink="/" fragment="top" class="navbar__brand" (click)="closeMobileMenu()">
+          <img
+            src="assets/logo-awt.png"
+            alt="AWT — ABARRI WEB TECH"
+            width="136"
+            height="40"
+            class="navbar__logo-img navbar__logo-img--overlay"
+          />
+        </a>
+
+        <button type="button" class="navbar__menu-trigger" (click)="closeMobileMenu()">
+          <span class="navbar__menu-label">CLOSE</span>
+          <span class="navbar__hamburger is-open" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="studio-overlay__body">
+        <nav class="studio-overlay__nav" aria-label="Overlay Navigation">
+          @for (item of menuItems(); track item.num; let idx = $index) {
+            <a
+              [routerLink]="item.route || '/'"
+              [fragment]="item.route ? undefined : item.fragment"
+              class="studio-overlay__item"
+              [class.is-active]="hoveredIndex() === idx"
+              (mouseenter)="hoveredIndex.set(idx)"
+              (focus)="hoveredIndex.set(idx)"
+              (click)="closeMobileMenu()"
+            >
+              <span class="studio-overlay__num">{{ item.num }}</span>
+              <span class="studio-overlay__label">{{ item.label }}</span>
+              <span class="studio-overlay__arrow" aria-hidden="true">→</span>
+            </a>
+          }
+        </nav>
+
+        <aside class="studio-overlay__aside">
+          <div class="studio-overlay__card">
+            <span class="studio-overlay__card-meta">
+              <span class="status-dot status-dot--blue"></span>
+              <span>{{ activeMenuItem().num }} · {{ activeMenuItem().tag }}</span>
+            </span>
+            <h2 class="studio-overlay__card-title">{{ activeMenuItem().label }}</h2>
+            <p class="studio-overlay__card-desc">{{ activeMenuItem().summary }}</p>
+            <a
+              routerLink="/start-a-project"
+              class="btn btn--primary btn--sm"
+              (click)="closeMobileMenu()"
+            >
+              {{ content().cta }} →
+            </a>
+          </div>
+
+          <div class="studio-overlay__card">
+            <span class="studio-overlay__card-meta">DIRECT CHANNELS</span>
+            <div class="studio-overlay__contacts">
+              <a href="mailto:abarri.ilyas@gmail.com">ABARRI.ILYAS&#64;GMAIL.COM ↗</a>
+              <a href="https://abarri.tech/" target="_blank" rel="noopener noreferrer">ABARRI.TECH ↗</a>
+              <a routerLink="/privacy-policy" (click)="closeMobileMenu()">PRIVACY ↗</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="studio-overlay__contacts">
+        <span>© 2026 ABARRI WEB TECH</span>
+        <span>•</span>
+        <span>{{ content().divisionBadge }}</span>
+      </div>
+    </div>
+  </div>
+}

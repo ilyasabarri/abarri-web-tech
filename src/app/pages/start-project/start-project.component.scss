@@ -1,0 +1,55 @@
+.plan-pills, .form-row-2, .day-grid, .time-grid { display: grid; gap: 8px; }
+.form-row-2 { grid-template-columns: minmax(0, 1fr); }
+.day-grid, .time-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (min-width: 560px) {
+  .form-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .day-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .time-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+.day-pill, .time-pill {
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  &.is-selected { border-color: var(--accent-blue); background: var(--accent-blue-soft); color: var(--text-accent); }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+.day-pill__label { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; }
+.time-pill__booked { font-size: 0.64rem; text-transform: uppercase; color: var(--text-muted); }
+.form-textarea { height: auto; padding: 12px 14px; resize: vertical; }
+
+.call-slot-box {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  &__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; .field-label { margin-bottom: 0; } }
+}
+
+.slot-mode-btn {
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  &.is-active { border-color: var(--accent-blue); background: var(--accent-blue-soft); color: var(--text-accent); }
+}
+
+.contact-link { font-size: 0.95rem; font-weight: 600; color: var(--text-accent); &:hover { text-decoration: underline; } }

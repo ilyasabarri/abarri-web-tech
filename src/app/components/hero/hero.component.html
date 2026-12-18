@@ -1,76 +1,200 @@
-<section id="top" class="hero">
-  <div class="hero__backdrop" aria-hidden="true"></div>
+<section id="top" class="hero studio-grid-bg">
+  <div class="hero__glow" aria-hidden="true"></div>
 
   <div class="container hero__container">
-    <div class="hero__split">
-      <!-- Left: Oak Harbor Bold Condensed Headline + Xtract Dual CTAs -->
-      <div class="hero__content">
-        <span class="hero__eyebrow">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>{{ hero().eyebrow }}</span>
-        </span>
-
-        <h1 class="hero__headline">{{ hero().headline }}</h1>
-
-        <p class="hero__subheadline">{{ hero().subheadline }}</p>
-
-        <div class="hero__actions">
-          <a href="#booking" class="btn btn--primary btn--lg">
-            <span>{{ hero().primaryCta }}</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <a href="#live-systems" class="hero__secondary-link">
-            <span>{{ hero().secondaryCta }}</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
+    <div class="hero__header">
+      <div class="hero__eyebrow-wrap">
+        <span class="hero__line" aria-hidden="true"></span>
+        <span class="hero__eyebrow">{{ hero().eyebrow }}</span>
+        <span class="hero__line hero__line--right" aria-hidden="true"></span>
       </div>
 
-      <!-- Right: Oak Harbor Angled Device Frame + Xtract Layered UI Collage -->
-      <div class="hero__visual" aria-hidden="true">
-        <div class="mockup-browser">
-          <div class="mockup-browser__bar">
-            <span class="dot dot--r"></span>
-            <span class="dot dot--y"></span>
-            <span class="dot dot--g"></span>
-            <span class="mockup-browser__url">abarri-web-tech.web.app</span>
+      <h1 class="hero__headline">
+        <span class="hero__headline-top title-metallic">{{ headlineLines()[0] }}</span>
+        @if (headlineLines()[1]) {
+          <span class="hero__headline-bottom">{{ headlineLines()[1] }}</span>
+        }
+      </h1>
+
+      <p class="hero__subheadline">{{ hero().subheadline }}</p>
+    </div>
+
+    <!-- Interactive Live Dashboard Showcase Centerpiece -->
+    <div class="hero__stage">
+      <div class="hero__badge-float" aria-label="100 out of 100 Lighthouse Score">
+        <div class="hero__badge-score">100<span>/100</span></div>
+        <div class="hero__badge-label">LIGHTHOUSE</div>
+      </div>
+
+      <div class="dash-frame">
+        <div class="dash-frame__topbar">
+          <div class="dash-frame__brand">
+            <span class="status-dot status-dot--blue" aria-hidden="true"></span>
+            <span class="dash-frame__logo">ABARRI</span>
+            <span class="dash-frame__sep">/</span>
+            <span class="dash-frame__title">Live booking</span>
           </div>
 
-          <div class="mockup-browser__body">
-            <div class="mockup-collage-card">
-              <span class="collage-tag">01 · LIGHTHOUSE</span>
-              <div class="collage-score">100<span>/100</span></div>
-              <div class="collage-bar"><span style="width: 98%"></span></div>
-            </div>
-
-            <div class="mockup-collage-card">
-              <span class="collage-tag collage-tag--green">02 · BOOKING LIVE</span>
-              <div class="collage-row">
-                <span class="status-dot"></span>
-                <span>Calendar + SMS Synced</span>
-              </div>
-              <div class="collage-pills">
-                <span>09:30</span>
-                <span class="is-on">14:15</span>
-                <span>16:30</span>
-              </div>
-            </div>
+          <div class="dash-frame__tabs" role="tablist" aria-label="Dashboard Preview Modes">
+            <button
+              type="button"
+              role="tab"
+              class="dash-tab"
+              [class.is-active]="activeTab() === 'overview'"
+              (click)="activeTab.set('overview')"
+            >
+              Overview
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="dash-tab"
+              [class.is-active]="activeTab() === 'booking'"
+              (click)="activeTab.set('booking')"
+            >
+              Bookings
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="dash-tab"
+              [class.is-active]="activeTab() === 'automation'"
+              (click)="activeTab.set('automation')"
+            >
+              Automation
+            </button>
           </div>
         </div>
 
-        <div class="mockup-phone">
-          <span class="mockup-phone__tag">03 · INSTANT LEAD</span>
-          <div class="mockup-phone__msg">
-            <strong>New Booking</strong>
-            <span>SMS + WhatsApp dispatched in &lt;2s</span>
+        <div class="dash-frame__grid">
+          <!-- Mini Sidebar -->
+          <aside class="dash-sidebar" aria-hidden="true">
+            <button
+              type="button"
+              class="dash-sidebar__item"
+              [class.is-active]="activeTab() === 'overview'"
+              (click)="activeTab.set('overview')"
+            >
+              <span></span> Overview
+            </button>
+            <button
+              type="button"
+              class="dash-sidebar__item"
+              [class.is-active]="activeTab() === 'booking'"
+              (click)="activeTab.set('booking')"
+            >
+              <span></span> Calendar
+            </button>
+            <button
+              type="button"
+              class="dash-sidebar__item"
+              [class.is-active]="activeTab() === 'automation'"
+              (click)="activeTab.set('automation')"
+            >
+              <span></span> Workflows
+            </button>
+            <div class="dash-sidebar__foot">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>CRM Synced</span>
+            </div>
+          </aside>
+
+          <!-- Main Analytics + Booking View -->
+          <div class="dash-main">
+            <div class="dash-kpis">
+              @for (kpi of kpis(); track kpi.label) {
+                <div class="dash-kpi">
+                  <span class="dash-kpi__label">{{ kpi.label }}</span>
+                  <strong class="dash-kpi__value">{{ kpi.value }}</strong>
+                </div>
+              }
+            </div>
+
+            <div class="dash-panels">
+              <div class="dash-panel">
+                <div class="dash-panel__head">
+                  <span>Conversion Velocity</span>
+                  <span class="dash-panel__pill">+142%</span>
+                </div>
+                <svg class="dash-chart" viewBox="0 0 360 110" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="awtChartFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.38" />
+                      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0,90 C45,84 70,62 120,66 C170,70 205,36 255,34 C295,32 325,14 360,10 L360,110 L0,110 Z"
+                    fill="url(#awtChartFill)"
+                  />
+                  <path
+                    d="M0,90 C45,84 70,62 120,66 C170,70 205,36 255,34 C295,32 325,14 360,10"
+                    fill="none"
+                    stroke="#43B7FF"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="255" cy="34" r="4" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2" />
+                  <circle cx="360" cy="10" r="4.5" fill="#43B7FF" />
+                </svg>
+
+                <div class="dash-feed">
+                  @for (row of activityFeed(); track row.title) {
+                    <div class="dash-feed__row">
+                      <span class="status-dot" aria-hidden="true"></span>
+                      <div class="dash-feed__text">
+                        <strong>{{ row.title }}</strong>
+                        <span>{{ row.detail }}</span>
+                      </div>
+                      <span class="dash-feed__time">{{ row.time }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="dash-panel dash-panel--calendar">
+                <div class="dash-panel__head">
+                  <span>Live Slots</span>
+                  <span class="dash-panel__pill dash-panel__pill--live">24/7</span>
+                </div>
+                <div class="dash-days" aria-hidden="true">
+                  <span>MON</span><span>TUE</span><span class="is-on">WED</span><span>THU</span><span>FRI</span>
+                </div>
+                <div class="dash-slots">
+                  @for (slot of ['09:30', '11:00', '14:15', '16:30']; track slot) {
+                    <button
+                      type="button"
+                      class="dash-slot"
+                      [class.is-selected]="selectedSlot() === slot"
+                      (click)="selectedSlot.set(slot)"
+                    >
+                      {{ slot }}
+                    </button>
+                  }
+                </div>
+                <div class="dash-dispatch">
+                  <span class="status-dot status-dot--blue" aria-hidden="true"></span>
+                  <span>SMS + WhatsApp armed for {{ selectedSlot() }}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Xtract-style Hairline Proof Bar -->
+    <div class="hero__actions">
+      <a routerLink="/start-a-project" class="btn btn--primary btn--lg">
+        <span>{{ hero().primaryCta }}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="#live-systems" class="btn btn--secondary btn--lg">
+        <span>{{ hero().secondaryCta }}</span>
+      </a>
+    </div>
+
     <div class="hero__proof-bar" role="list" aria-label="Core Guarantees">
       @for (item of hero().trustStrip; track item.title) {
         <div class="proof-cell" role="listitem">
@@ -80,9 +204,16 @@
       }
     </div>
   </div>
-
-  <!-- Oak Harbor Asymmetric Sweeping Bottom Wave -->
-  <svg class="hero__wave" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,48 C360,96 1020,0 1440,56 L1440,84 L0,84 Z" />
-  </svg>
 </section>
+
+<!-- Full-Bleed Kinetic Marquee Strip -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    @for (item of marqueeItems(); track $index) {
+      <span class="marquee-item">{{ item }}</span>
+    }
+    @for (item of marqueeItems(); track $index + '_dup') {
+      <span class="marquee-item">{{ item }}</span>
+    }
+  </div>
+</div>

@@ -1,1 +1,31 @@
+<div class="studio-noise" aria-hidden="true"></div>
+
+<div class="scroll-rail" aria-hidden="true">
+  <div class="scroll-rail__fill" [style.height.%]="scrollPercent()"></div>
+</div>
+
+<div
+  class="studio-cursor-dot"
+  aria-hidden="true"
+  [style.transform]="dotTransform()"
+></div>
+<div
+  class="studio-cursor-ring"
+  aria-hidden="true"
+  [class.is-hover]="cursorHover()"
+  [style.transform]="ringTransform()"
+></div>
+
+<div class="studio-preloader" [class.is-done]="preloaderDone()" aria-hidden="true">
+  <div class="studio-preloader__brand">
+    <span class="status-dot status-dot--blue"></span>
+    <span>ABARRI WEB TECH</span>
+  </div>
+  <div class="studio-preloader__count">{{ bootPercent().toString().padStart(2, '0') }}</div>
+  <div class="studio-preloader__bar">
+    <span [style.width.%]="bootPercent()"></span>
+  </div>
+  <div class="studio-preloader__sub">INITIALIZING DIGITAL SYSTEMS</div>
+</div>
+
 <router-outlet />

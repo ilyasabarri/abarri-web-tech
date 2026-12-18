@@ -10,4 +10,5 @@ import { LanguageService } from '../../core/services/language.service';
 export class SprintProcessComponent {
   private readonly langService = inject(LanguageService);
   readonly copy = computed(() => this.langService.content().process);
+  readonly isFr = computed(() => this.langService.locale() === 'fr');
 }

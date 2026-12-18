@@ -9,15 +9,11 @@
     <app-parent-company />
     <app-sprint-process />
     <app-pricing (claimSlot)="onClaimSlot($event)" />
-    <app-booking-contact
-      [selectedPlanId]="selectedPlanId()"
-      (selectedPlanChange)="onClaimSlot($event)"
-    />
   </main>
 
   <app-footer />
 
-  <a href="#booking" class="xt-edge-tab" aria-label="Book 15-Minute Discovery Call">
+  <a routerLink="/start-a-project" class="xt-edge-tab" aria-label="Book 15-Minute Discovery Call">
     {{ navCopy().cta }}
   </a>
 

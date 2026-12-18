@@ -1,21 +1,22 @@
-<section id="pricing" class="section section-divider" aria-labelledby="pricing-title">
-  <div class="container">
+<section id="pricing" class="section section-divider studio-grid-bg" aria-labelledby="pricing-title">
+  <div class="pricing-glow" aria-hidden="true"></div>
+
+  <div class="container pricing-container">
     <div class="pricing-top-bar">
       <div class="section-header pricing-top-bar__header">
-        <span class="eyebrow">{{ copy().eyebrow }}</span>
-        <h2 id="pricing-title" class="section-title">{{ copy().title }}</h2>
+        <span class="eyebrow">{{ isFr() ? '06 · FORFAITS' : '06 · PACKAGES' }} — {{ copy().eyebrow }}</span>
+        <h2 id="pricing-title" class="section-title title-metallic">{{ copy().title }}</h2>
         <p class="section-subtitle">{{ copy().subtitle }}</p>
       </div>
 
       <div class="pricing-controls">
-        <span class="pricing-availability">
+        <span class="glass-pill pricing-availability">
           <span class="status-dot" aria-hidden="true"></span>
           {{ copy().availabilityText }}
         </span>
       </div>
     </div>
 
-    <!-- 3-Tier Oak Harbor + Recommended Center Card Grid -->
     <div class="pricing-grid">
       @for (tier of copy().tiers; track tier.id) {
         <article
@@ -37,7 +38,7 @@
             @for (item of tier.checklist; track item) {
               <li class="tier-card__item">
                 <span class="tier-card__check" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
                     <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </span>
@@ -47,13 +48,17 @@
           </ul>
 
           <a
-            href="#booking"
+            routerLink="/start-a-project"
+            [queryParams]="{ plan: tier.id }"
             class="btn btn--full tier-card__cta"
             [class.btn--primary]="tier.recommended"
             [class.btn--secondary]="!tier.recommended"
             (click)="onSelectTier(tier.id)"
           >
             <span>{{ tier.cta }}</span>
+            @if (tier.recommended) {
+              <span aria-hidden="true">→</span>
+            }
           </a>
         </article>
       }

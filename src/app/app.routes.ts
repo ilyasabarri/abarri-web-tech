@@ -6,6 +6,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
   },
   {
+    path: 'start-a-project',
+    loadComponent: () =>
+      import('./pages/start-project/start-project.component').then((m) => m.StartProjectComponent),
+  },
+  {
     path: 'privacy-policy',
     loadComponent: () =>
       import('./pages/legal/legal-page.component').then((m) => m.LegalPageComponent),

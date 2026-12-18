@@ -1,40 +1,39 @@
-<section id="parent-company" class="section section--navy" aria-labelledby="parent-title">
-  <div class="container">
-    <div class="parent-banner">
-      <div class="parent-banner__top">
-        <div class="parent-banner__intro">
-          <span class="eyebrow">{{ copy().eyebrow }}</span>
-          <h2 id="parent-title" class="section-title">{{ copy().title }}</h2>
-          <p class="section-subtitle">{{ copy().description }}</p>
-        </div>
+<section id="parent-company" class="section section--navy section-divider" aria-labelledby="parent-title">
+  <div class="parent-glow" aria-hidden="true"></div>
+  <div class="container parent-banner">
+    <div class="parent-banner__top">
+      <div class="parent-banner__intro">
+        <span class="eyebrow">04 · INFRASTRUCTURE — {{ copy().eyebrow }}</span>
+        <h2 id="parent-title" class="section-title title-metallic">{{ copy().title }}</h2>
+        <p class="section-subtitle">{{ copy().description }}</p>
+      </div>
 
+      <a
+        href="https://abarri.tech/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary parent-banner__cta"
+      >
+        {{ copy().ctaLink }}
+      </a>
+    </div>
+
+    <div class="proof-grid">
+      @for (card of copy().proofCards; track card.title; let idx = $index) {
         <a
-          href="https://abarri.tech/"
+          [href]="card.url || 'https://abarri.tech/'"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn--primary parent-banner__cta"
+          class="proof-card"
         >
-          {{ copy().ctaLink }}
+          <div class="proof-card__top">
+            <span class="proof-card__tag">0{{ idx + 1 }} · {{ card.tag }}</span>
+            <span class="proof-card__ext" aria-hidden="true">↗</span>
+          </div>
+          <h3 class="proof-card__title">{{ card.title }}</h3>
+          <p class="proof-card__desc">{{ card.description }}</p>
         </a>
-      </div>
-
-      <div class="proof-grid">
-        @for (card of copy().proofCards; track card.title) {
-          <a
-            [href]="card.url || 'https://abarri.tech/'"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="proof-card"
-          >
-            <div class="proof-card__top">
-              <span class="proof-card__tag">{{ card.tag }}</span>
-              <span class="proof-card__ext" aria-hidden="true">↗</span>
-            </div>
-            <h3 class="proof-card__title">{{ card.title }}</h3>
-            <p class="proof-card__desc">{{ card.description }}</p>
-          </a>
-        }
-      </div>
+      }
     </div>
   </div>
 </section>

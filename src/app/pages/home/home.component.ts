@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { BookingContactComponent } from '../../components/booking-contact/booking-contact.component';
+import { RouterLink } from '@angular/router';
 import { ComparisonComponent } from '../../components/comparison/comparison.component';
 import { DemoModalComponent } from '../../components/demo-modal/demo-modal.component';
 import { FooterComponent } from '../../components/footer/footer.component';
@@ -17,6 +17,7 @@ import { LanguageService } from '../../core/services/language.service';
   selector: 'app-home',
   standalone: true,
   imports: [
+    RouterLink,
     NavbarComponent,
     HeroComponent,
     ComparisonComponent,
@@ -25,7 +26,6 @@ import { LanguageService } from '../../core/services/language.service';
     ParentCompanyComponent,
     SprintProcessComponent,
     PricingComponent,
-    BookingContactComponent,
     FooterComponent,
     DemoModalComponent,
   ],

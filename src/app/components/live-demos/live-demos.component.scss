@@ -1,116 +1,103 @@
 .demos-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
-  padding-top: 18px;
-
-  @media (min-width: 900px) {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
+  gap: 22px;
+  @media (min-width: 900px) { grid-template-columns: repeat(3, 1fr); }
 }
 
 .demo-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 44px 26px 28px;
-  background-color: var(--bg-surface-solid);
+  padding: 26px;
 
   &:hover {
-    border-color: #43B7FF;
-    transform: translateY(-3px);
+    border-color: rgba(67, 183, 255, 0.55);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5), 0 0 36px rgba(37, 99, 235, 0.16);
   }
 
-  /* Oak Harbor signature overhanging top-left icon box */
-  &__icon-box {
-    position: absolute;
-    top: -20px;
-    left: 26px;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background-color: #001F3F;
-    border: 2px solid #43B7FF;
-    color: #43B7FF;
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__num {
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--accent-blue-soft);
+    border: 1px solid var(--accent-blue-border);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-accent);
+  }
+
+  &__badge {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-size: 1.05rem;
+    gap: 6px;
+    margin-right: auto;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__title {
+    margin-top: 18px;
+    font-size: 1.4rem;
     font-weight: 800;
-    box-shadow: 0 8px 20px rgba(0, 31, 63, 0.25);
+    text-transform: uppercase;
+    line-height: 1.15;
   }
-}
 
-.demo-card__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.demo-card__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--status-emerald);
-}
-
-.demo-card__metric {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-}
-
-.demo-card__title {
-  margin-top: 14px;
-  font-size: 1.35rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1.2;
-}
-
-.demo-card__summary {
-  margin-top: 10px;
-  font-size: 0.925rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.demo-card__features {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  flex: 1;
-}
-
-.demo-card__feature {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-size: 0.8875rem;
-  line-height: 1.5;
-  color: var(--text-primary);
-
-  svg {
-    margin-top: 3px;
-    color: #43B7FF;
-    flex-shrink: 0;
+  &__summary {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    line-height: 1.58;
+    color: var(--text-secondary);
   }
-}
 
-.demo-card__footer { margin-top: 24px; }
+  &__metric {
+    margin-top: 14px;
+    align-self: flex-start;
+    padding: 4px 11px;
+    border-radius: var(--radius-full);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--status-emerald);
+  }
+
+  &__features {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.88rem;
+    line-height: 1.48;
+    color: var(--text-primary);
+
+    svg { margin-top: 3px; color: #43B7FF; flex-shrink: 0; }
+  }
+
+  &__footer { margin-top: 22px; }
+}

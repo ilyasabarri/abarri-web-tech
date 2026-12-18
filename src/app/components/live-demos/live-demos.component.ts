@@ -11,5 +11,6 @@ import { LanguageService } from '../../core/services/language.service';
 export class LiveDemosComponent {
   private readonly langService = inject(LanguageService);
   readonly copy = computed(() => this.langService.content().demos);
+  readonly isFr = computed(() => this.langService.locale() === 'fr');
   readonly openDemo = output<DemoIndustryId>();
 }

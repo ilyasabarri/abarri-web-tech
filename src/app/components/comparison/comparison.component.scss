@@ -1,106 +1,75 @@
 .comparison-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
-  padding-top: 14px;
-
-  @media (min-width: 860px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
-  }
+  gap: 24px;
+  @media (min-width: 860px) { grid-template-columns: repeat(2, 1fr); }
 }
 
 .comp-card {
   position: relative;
-  padding: 40px 28px 32px;
+  overflow: hidden;
+  padding: 28px;
+  @media (min-width: 768px) { padding: 34px; }
 
-  @media (min-width: 768px) {
-    padding: 44px 36px 36px;
-  }
-
-  &--problem {
-    border-color: var(--danger-rose-border);
-  }
+  &--problem { border-color: var(--danger-rose-border); }
 
   &--solution {
-    border-color: #43B7FF;
-    box-shadow: 0 18px 42px rgba(67, 183, 255, 0.12);
+    border-color: rgba(59, 130, 246, 0.45);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), 0 0 40px rgba(37, 99, 235, 0.14);
   }
 
-  &__corner {
+  &__glow {
     position: absolute;
-    top: -18px;
-    left: 28px;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    display: inline-flex;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(360px 220px at 85% 0%, rgba(59, 130, 246, 0.14), transparent 70%);
+  }
+
+  &__head {
+    position: relative;
+    display: flex;
     align-items: center;
-    justify-content: center;
-    font-weight: 900;
-    font-size: 1.05rem;
+    justify-content: space-between;
+    gap: 12px;
+  }
 
-    &--problem {
-      background-color: var(--bg-surface-solid);
-      border: 1px solid var(--danger-rose-border);
-      color: var(--danger-rose);
-    }
-
-    &--solution {
-      background-color: #43B7FF;
-      color: #001F3F;
-      box-shadow: 0 8px 20px rgba(67, 183, 255, 0.35);
-    }
+  &__code {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    &--ok { color: var(--text-accent); }
   }
 }
 
 .comp-card__badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 4px 11px;
   border-radius: var(--radius-full);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 
-  &--problem {
-    background-color: var(--danger-rose-soft);
-    color: var(--text-danger);
-    border: 1px solid var(--danger-rose-border);
-  }
-
-  &--solution {
-    background-color: var(--accent-blue-soft);
-    color: var(--text-accent);
-    border: 1px solid var(--accent-blue-border);
-  }
+  &--problem { background: var(--danger-rose-soft); color: var(--text-danger); border: 1px solid var(--danger-rose-border); }
+  &--solution { background: var(--accent-blue-soft); color: var(--text-accent); border: 1px solid var(--accent-blue-border); }
 }
 
 .comp-card__title {
-  margin-top: 14px;
+  position: relative;
+  margin-top: 16px;
   font-size: 1.5rem;
   font-weight: 800;
   text-transform: uppercase;
-  line-height: 1.18;
+  line-height: 1.15;
 }
 
-.comp-card__list {
-  margin-top: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.comp-card__item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 0.9625rem;
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
-
+.comp-card__list { position: relative; margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+.comp-card__item { display: flex; align-items: flex-start; gap: 12px; font-size: 0.94rem; line-height: 1.55; color: var(--text-secondary); }
 .comp-card--solution .comp-card__item { color: var(--text-primary); }
 
 .comp-card__icon {
@@ -113,6 +82,6 @@
   justify-content: center;
   flex-shrink: 0;
 
-  &--problem { background-color: var(--danger-rose-soft); color: var(--danger-rose); }
-  &--solution { background-color: var(--status-emerald-soft); color: var(--status-emerald); }
+  &--problem { background: var(--danger-rose-soft); color: var(--danger-rose); }
+  &--solution { background: rgba(59, 130, 246, 0.18); color: #60A5FA; }
 }

@@ -1,8 +1,8 @@
-<section id="process" class="section section--tinted" aria-labelledby="process-title">
+<section id="process" class="section section--tinted section-divider" aria-labelledby="process-title">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">{{ copy().eyebrow }}</span>
-      <h2 id="process-title" class="section-title">{{ copy().title }}</h2>
+      <span class="eyebrow">{{ isFr() ? '05 · EXÉCUTION' : '05 · EXECUTION' }} — {{ copy().eyebrow }}</span>
+      <h2 id="process-title" class="section-title title-metallic">{{ copy().title }}</h2>
       <p class="section-subtitle">{{ copy().subtitle }}</p>
     </div>
 
@@ -16,7 +16,10 @@
           <span class="timeline-card__step">{{ step.stepLabel }}</span>
           <h3 class="timeline-card__title">{{ step.title }}</h3>
           <p class="timeline-card__desc">{{ step.description }}</p>
-          <div class="timeline-card__tag">{{ step.deliverableTag }}</div>
+          <div class="timeline-card__tag">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{{ step.deliverableTag }}</span>
+          </div>
         </article>
       }
     </div>

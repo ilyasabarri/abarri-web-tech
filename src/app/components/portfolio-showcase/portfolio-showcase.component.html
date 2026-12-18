@@ -1,33 +1,30 @@
-<section id="work" class="section" aria-labelledby="portfolio-title">
+<section id="work" class="section section-divider studio-grid-bg" aria-labelledby="portfolio-title">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">{{ copy().eyebrow }}</span>
-      <h2 id="portfolio-title" class="section-title">{{ copy().title }}</h2>
+      <span class="eyebrow">03 · ARCHIVE — {{ copy().eyebrow }}</span>
+      <h2 id="portfolio-title" class="section-title title-metallic">{{ copy().title }}</h2>
       <p class="section-subtitle">{{ copy().subtitle }}</p>
     </div>
 
-    <div class="work-grid">
-      @for (item of copy().items; track item.id) {
-        <article class="surface-card work-card">
-          <div class="work-card__topbar">
-            <div class="work-card__chrome" aria-hidden="true">
-              <span></span><span></span><span></span>
+    <div class="bento-grid">
+      @for (item of orderedItems(); track item.id; let idx = $index) {
+        <article class="surface-card bento-card">
+          <div class="bento-card__head">
+            <div class="bento-card__id">
+              <span class="bento-card__num">0{{ idx + 1 }}</span>
+              <h3 class="bento-card__title">{{ item.title }}</h3>
             </div>
-            <span
-              class="work-card__status"
-              [class.is-progress]="item.isInProgress"
-            >
-              <span class="status-dot" aria-hidden="true"></span>
+            <span class="bento-card__status" [class.is-progress]="item.isInProgress">
+              <span class="status-dot" [class.status-dot--blue]="item.isInProgress" aria-hidden="true"></span>
               <span>{{ item.statusLabel }}</span>
             </span>
           </div>
 
-          <a
-            [href]="item.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="work-card__media"
-            [attr.aria-label]="item.title + ' — ' + item.visitLabel"
+          <button
+            type="button"
+            class="bento-card__media"
+            (click)="openLightbox(idx)"
+            [attr.aria-label]="item.title + ' — ' + (isFr() ? 'Inspecter' : 'Inspect project')"
           >
             <img
               [src]="item.image"
@@ -35,33 +32,84 @@
               width="960"
               height="540"
               loading="lazy"
-              class="work-card__img"
+              class="bento-card__img"
             />
-          </a>
+            <span class="bento-card__inspect">{{ isFr() ? 'APERÇU ↗' : 'INSPECT ↗' }}</span>
+          </button>
 
-          <div class="work-card__body">
-            <span class="work-card__category">{{ item.category }}</span>
-            <h3 class="work-card__title">{{ item.title }}</h3>
-            <p class="work-card__summary">{{ item.summary }}</p>
+          <div class="bento-card__body">
+            <span class="bento-card__category">{{ item.category }}</span>
+            <p class="bento-card__summary">{{ item.summary }}</p>
 
-            <div class="work-card__tags">
+            <div class="bento-card__tags">
               @for (tag of item.highlights; track tag) {
-                <span class="work-card__tag">{{ tag }}</span>
+                <span class="bento-card__tag">{{ tag }}</span>
               }
             </div>
 
-            <a
-              [href]="item.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="work-card__link"
-            >
-              <span>{{ item.visitLabel }}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+            <div class="bento-card__actions">
+              <button type="button" class="bento-card__btn" (click)="openLightbox(idx)">
+                {{ isFr() ? 'Détails' : 'Inspect' }}
+              </button>
+              <a
+                [href]="item.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bento-card__link"
+              >
+                <span>{{ item.visitLabel }}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </article>
       }
     </div>
   </div>
 </section>
+
+@if (activeItem(); as item) {
+  <div
+    class="work-lightbox"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="item.title"
+    (click)="closeLightbox()"
+  >
+    <div class="work-lightbox__panel" (click)="$event.stopPropagation()">
+      <button type="button" class="work-lightbox__close" (click)="closeLightbox()" aria-label="Close">×</button>
+
+      <div class="work-lightbox__media">
+        <img [src]="item.image" [alt]="item.title" />
+      </div>
+
+      <div class="work-lightbox__info">
+        <span class="eyebrow">0{{ (activeIndex() ?? 0) + 1 }} / 0{{ orderedItems().length }} · ARCHIVE</span>
+        <h3 class="work-lightbox__title">{{ item.title }}</h3>
+        <span class="bento-card__category">{{ item.category }}</span>
+        <p class="work-lightbox__summary">{{ item.summary }}</p>
+
+        <div class="bento-card__tags">
+          @for (tag of item.highlights; track tag) {
+            <span class="bento-card__tag">{{ tag }}</span>
+          }
+        </div>
+
+        <div class="work-lightbox__foot">
+          <div class="work-lightbox__nav">
+            <button type="button" class="btn btn--secondary btn--sm" (click)="stepLightbox(-1)">← PREV</button>
+            <button type="button" class="btn btn--secondary btn--sm" (click)="stepLightbox(1)">NEXT →</button>
+          </div>
+          <a
+            [href]="item.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary btn--sm"
+          >
+            {{ item.visitLabel }} ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+}

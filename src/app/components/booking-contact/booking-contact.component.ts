@@ -1,5 +1,16 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, PLATFORM_ID, computed, effect, inject, input, output, signal } from '@angular/core';
+import {
+  Component,
+  NgZone,
+  PLATFORM_ID,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BookingDataService } from '../../core/services/booking-data.service';
 import { LanguageService } from '../../core/services/language.service';
@@ -16,11 +27,13 @@ import { PlanTierId } from '../pricing/pricing.component';
 })
 export class BookingContactComponent {
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly ngZone = inject(NgZone);
   private readonly langService = inject(LanguageService);
   private readonly regionService = inject(RegionService);
   private readonly bookingData = inject(BookingDataService);
 
   readonly copy = computed(() => this.langService.content().booking);
+  readonly isFr = computed(() => this.langService.locale() === 'fr');
   readonly tiers = computed(() => this.langService.content().pricing.tiers);
   readonly selectedPlanId = input<PlanTierId>('standard');
   readonly selectedPlanChange = output<PlanTierId>();
@@ -105,7 +118,11 @@ export class BookingContactComponent {
     );
 
     if (isPlatformBrowser(this.platformId)) {
-      void this.loadAvailability();
+      afterNextRender(() => {
+        this.ngZone.runOutsideAngular(() => {
+          void this.loadAvailability();
+        });
+      });
     }
   }
 

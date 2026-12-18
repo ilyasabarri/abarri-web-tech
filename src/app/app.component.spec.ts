@@ -8,11 +8,12 @@ import { ThemeService } from './core/services/theme.service';
 import { getUpcomingBusinessDays } from './core/utils/schedule-dates';
 import { AdminComponent } from './pages/admin/admin.component';
 import { HomeComponent } from './pages/home/home.component';
+import { StartProjectComponent } from './pages/start-project/start-project.component';
 
 describe('App & HomeComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AppComponent, HomeComponent, AdminComponent],
+      imports: [AppComponent, HomeComponent, StartProjectComponent, AdminComponent],
       providers: [provideRouter(routes)],
     }).compileComponents();
   });
@@ -28,9 +29,8 @@ describe('App & HomeComponent', () => {
     regionService.setRegion('intl');
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Custom Booking Websites & Automated Lead Systems Starting From 7 Days.'
-    );
+    expect(compiled.querySelector('h1')?.textContent).toContain('Digital Systems');
+    expect(compiled.querySelector('h1')?.textContent).toContain('That Convert');
     expect(compiled.textContent).toContain('$1,199 before tax');
     expect(compiled.textContent).toContain('$1,499 before tax');
     expect(compiled.textContent).toContain('$1,999 before tax');
@@ -47,9 +47,8 @@ describe('App & HomeComponent', () => {
     langService.setLocale('fr');
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Sites de Réservation Sur Mesure & Systèmes de Leads Automatisés dès 7 Jours.'
-    );
+    expect(compiled.querySelector('h1')?.textContent).toContain('Systèmes Digitaux');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Qui Convertissent');
     expect(compiled.textContent).toContain('$1,199 HT');
   });
 
@@ -89,8 +88,14 @@ describe('App & HomeComponent', () => {
     );
   });
 
-  it('should render only one unified inquiry+booking form and sync selected pricing option', () => {
-    const fixture = TestBed.createComponent(HomeComponent);
+  it('should render the unified inquiry+booking form on /start-a-project and keep home clean', () => {
+    const homeFixture = TestBed.createComponent(HomeComponent);
+    homeFixture.detectChanges();
+    const homeEl = homeFixture.nativeElement as HTMLElement;
+    expect(homeEl.querySelector('#booking form')).toBeNull();
+    expect(homeEl.querySelector('a[href^="/start-a-project"]')).toBeTruthy();
+
+    const fixture = TestBed.createComponent(StartProjectComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('#booking form').length).toBe(1);
@@ -104,13 +109,13 @@ describe('App & HomeComponent', () => {
     expect(notesInput?.required).toBeTrue();
     expect(phoneInput?.required).toBeTrue();
     expect(phoneCodeInput?.required).toBeTrue();
-    fixture.componentInstance.onClaimSlot('complex');
+    fixture.componentInstance.selectedPlanId.set('complex');
     fixture.detectChanges();
-    expect(compiled.querySelector('.selected-preview__value')?.textContent).toContain('Complex');
+    expect(compiled.querySelector('.blueprint-card__val')?.textContent).toContain('Complex');
   });
 
   it('should update phone + prefix by detected location while allowing free manual edit', async () => {
-    const fixture = TestBed.createComponent(HomeComponent);
+    const fixture = TestBed.createComponent(StartProjectComponent);
     const regionService = TestBed.inject(RegionService);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -155,21 +160,21 @@ describe('App & HomeComponent', () => {
     expect(compiled.textContent).toContain('ABARRI WEB TECH • Admin');
   });
 
-  it('should default to light theme and toggle dark and light theme classes on documentElement', () => {
+  it('should default to dark theme and toggle dark and light theme classes on documentElement', () => {
     localStorage.removeItem('awt_theme');
     const fixture = TestBed.createComponent(HomeComponent);
     const themeService = TestBed.inject(ThemeService);
     fixture.detectChanges();
-    expect(themeService.theme()).toBe('light');
-    expect(document.documentElement.classList.contains('theme-light')).toBeTrue();
-
-    themeService.setTheme('dark');
-    fixture.detectChanges();
+    expect(themeService.theme()).toBe('dark');
     expect(document.documentElement.classList.contains('theme-light')).toBeFalse();
 
     themeService.setTheme('light');
     fixture.detectChanges();
     expect(document.documentElement.classList.contains('theme-light')).toBeTrue();
+
+    themeService.setTheme('dark');
+    fixture.detectChanges();
+    expect(document.documentElement.classList.contains('theme-light')).toBeFalse();
   });
 
   it('should toggle animated language switch between EN and FR', () => {

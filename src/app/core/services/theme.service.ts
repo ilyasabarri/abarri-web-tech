@@ -12,7 +12,7 @@ export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
 
-  readonly theme = signal<ThemeMode>('light');
+  readonly theme = signal<ThemeMode>('dark');
 
   constructor() {
     if (isPlatformBrowser(this.platformId)) {
@@ -55,7 +55,7 @@ export class ThemeService {
 
     const metaTheme = this.document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', mode === 'light' ? '#F8FAFC' : '#0D131F');
+      metaTheme.setAttribute('content', mode === 'light' ? '#F8FAFC' : '#050811');
     }
   }
 

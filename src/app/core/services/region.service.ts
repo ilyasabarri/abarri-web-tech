@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { Injectable, NgZone, PLATFORM_ID, afterNextRender, computed, inject, signal } from '@angular/core';
 import { getDialCodeForCountry } from '../utils/phone-dial-codes';
 
 export type PricingRegion = 'intl' | 'ma';
@@ -11,6 +11,7 @@ const MOROCCO_TIMEZONES = new Set(['Africa/Casablanca', 'Africa/El_Aaiun']);
 })
 export class RegionService {
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly ngZone = inject(NgZone);
 
   readonly region = signal<PricingRegion>('intl');
   readonly countryCode = signal<string>('');
@@ -73,15 +74,15 @@ export class RegionService {
       // Continue to IP lookup
     }
 
-    void this.detectVisitorCountry();
+    this.ngZone.runOutsideAngular(() => {
+      void this.detectVisitorCountry();
+    });
   }
 
   private async detectVisitorCountry(): Promise<void> {
     const country = await this.firstCountryFromProviders([
-      'https://api.country.is/',
       'https://get.geojs.io/v1/ip/country.json',
       'https://ipwho.is/',
-      'https://ipapi.co/json/',
     ]);
 
     if (!country) {

@@ -1,24 +1,25 @@
-<section class="section" aria-labelledby="comparison-title">
+<section id="architecture" class="section section-divider studio-grid-bg" aria-labelledby="comparison-title">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">{{ copy().eyebrow }}</span>
-      <h2 id="comparison-title" class="section-title">{{ copy().title }}</h2>
+      <span class="eyebrow">01 · {{ copy().eyebrow }}</span>
+      <h2 id="comparison-title" class="section-title title-metallic">{{ copy().title }}</h2>
       <p class="section-subtitle">{{ copy().subtitle }}</p>
     </div>
 
     <div class="comparison-grid">
-      <!-- Left Card: Problem -->
       <article class="surface-card comp-card comp-card--problem">
-        <div class="comp-card__corner comp-card__corner--problem" aria-hidden="true">✕</div>
-        <span class="comp-card__badge comp-card__badge--problem">
-          {{ copy().problemCard.badge }}
-        </span>
+        <div class="comp-card__head">
+          <span class="comp-card__badge comp-card__badge--problem">
+            {{ copy().problemCard.badge }}
+          </span>
+          <span class="comp-card__code" aria-hidden="true">ERR // STATIC</span>
+        </div>
         <h3 class="comp-card__title">{{ copy().problemCard.title }}</h3>
         <ul class="comp-card__list">
           @for (item of copy().problemCard.items; track item) {
             <li class="comp-card__item">
               <span class="comp-card__icon comp-card__icon--problem" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
                   <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
                 </svg>
               </span>
@@ -28,18 +29,21 @@
         </ul>
       </article>
 
-      <!-- Right Card: ABARRI Web Tech System -->
       <article class="surface-card comp-card comp-card--solution">
-        <div class="comp-card__corner comp-card__corner--solution" aria-hidden="true">✓</div>
-        <span class="comp-card__badge comp-card__badge--solution">
-          {{ copy().solutionCard.badge }}
-        </span>
+        <div class="comp-card__glow" aria-hidden="true"></div>
+        <div class="comp-card__head">
+          <span class="comp-card__badge comp-card__badge--solution">
+            <span class="status-dot status-dot--blue" aria-hidden="true"></span>
+            {{ copy().solutionCard.badge }}
+          </span>
+          <span class="comp-card__code comp-card__code--ok" aria-hidden="true">SYS // 24/7</span>
+        </div>
         <h3 class="comp-card__title">{{ copy().solutionCard.title }}</h3>
         <ul class="comp-card__list">
           @for (item of copy().solutionCard.items; track item) {
             <li class="comp-card__item">
               <span class="comp-card__icon comp-card__icon--solution" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
                   <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </span>

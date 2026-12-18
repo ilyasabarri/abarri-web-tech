@@ -1,12 +1,29 @@
 <footer class="footer-wrap">
-  <svg class="footer-wave" viewBox="0 0 1440 76" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,24 C420,84 1020,0 1440,48 L1440,76 L0,76 Z" />
-  </svg>
+  @if (showCta()) {
+    <!-- Kinetic Finale CTA Banner -->
+    <section class="footer-cta studio-grid-bg" aria-label="Start a Project">
+      <div class="footer-cta__glow" aria-hidden="true"></div>
+      <div class="container footer-cta__inner">
+        <span class="eyebrow">
+          {{ isFr() ? 'PRÊT POUR LE LANCEMENT' : 'READY FOR DEPLOYMENT' }}
+        </span>
+        <h2 class="footer-cta__title">
+          <span class="title-metallic">{{ isFr() ? 'CONSTRUISONS VOTRE' : "LET'S BUILD YOUR" }}</span>
+          <span class="footer-cta__accent">{{ isFr() ? 'SYSTÈME DE REVENUS' : 'REVENUE SYSTEM' }}</span>
+        </h2>
+        <a routerLink="/start-a-project" class="btn btn--primary btn--lg">
+          <span>{{ isFr() ? 'DÉMARRER UN PROJET' : 'START A PROJECT' }}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  }
 
-  <footer class="footer">
+  <!-- Minimal Studio Footer Bar -->
+  <div class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <a routerLink="/" class="footer__logo" aria-label="AWT — ABARRI WEB TECH">
+        <a routerLink="/" fragment="top" class="footer__logo" aria-label="AWT — ABARRI WEB TECH">
           <img
             src="assets/logo-awt.png"
             alt="AWT — ABARRI WEB TECH"
@@ -16,7 +33,7 @@
           />
         </a>
         <p class="footer__division">{{ copy().divisionText }}</p>
-        <a href="mailto:abarri.ilyas@gmail.com" class="footer__email">abarri.ilyas&#64;gmail.com</a>
+        <p class="footer__copyright">{{ copy().copyright }}</p>
       </div>
 
       <div class="footer__right">
@@ -27,25 +44,27 @@
           <a routerLink="/" fragment="work" class="footer__link">{{ copy().links.work }}</a>
           <a routerLink="/" fragment="live-systems" class="footer__link">{{ copy().links.liveDemos }}</a>
           <a routerLink="/" fragment="pricing" class="footer__link">{{ copy().links.pricing }}</a>
-          <a routerLink="/" fragment="booking" class="footer__link">{{ copy().links.contact }}</a>
+          <a routerLink="/start-a-project" class="footer__link">{{ copy().links.contact }}</a>
         </nav>
 
-        <nav class="footer__legal-links" aria-label="Legal Navigation">
-          <a routerLink="/privacy-policy" routerLinkActive="is-active" class="footer__legal-link">
-            {{ copy().legalLinks.privacy }}
-          </a>
-          <span class="footer__legal-sep" aria-hidden="true">•</span>
-          <a routerLink="/terms-of-service" routerLinkActive="is-active" class="footer__legal-link">
-            {{ copy().legalLinks.terms }}
-          </a>
-          <span class="footer__legal-sep" aria-hidden="true">•</span>
-          <a routerLink="/refund-policy" routerLinkActive="is-active" class="footer__legal-link">
-            {{ copy().legalLinks.refund }}
-          </a>
-        </nav>
+        <div class="footer__bottom-meta">
+          <nav class="footer__legal-links" aria-label="Legal Navigation">
+            <a routerLink="/privacy-policy" routerLinkActive="is-active" class="footer__legal-link">
+              {{ copy().legalLinks.privacy }}
+            </a>
+            <span class="footer__legal-sep" aria-hidden="true">·</span>
+            <a routerLink="/terms-of-service" routerLinkActive="is-active" class="footer__legal-link">
+              {{ copy().legalLinks.terms }}
+            </a>
+            <span class="footer__legal-sep" aria-hidden="true">·</span>
+            <a routerLink="/refund-policy" routerLinkActive="is-active" class="footer__legal-link">
+              {{ copy().legalLinks.refund }}
+            </a>
+          </nav>
 
-        <p class="footer__copyright">{{ copy().copyright }}</p>
+          <a href="mailto:abarri.ilyas@gmail.com" class="footer__email">abarri.ilyas&#64;gmail.com ↗</a>
+        </div>
       </div>
     </div>
-  </footer>
+  </div>
 </footer>

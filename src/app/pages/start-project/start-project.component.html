@@ -1,0 +1,460 @@
+<div class="page-shell">
+  <app-navbar />
+
+  <main id="main">
+    <!-- Atmospheric Studio Intake Hero -->
+    <section class="intake-hero studio-grid-bg" aria-labelledby="intake-title">
+      <div class="intake-hero__glow" aria-hidden="true"></div>
+
+      <div class="container intake-hero__inner">
+        <div class="intake-hero__top">
+          <a routerLink="/" class="intake-hero__back">
+            <span aria-hidden="true">←</span>
+            <span>{{ isFr() ? 'RETOUR À L’ACCUEIL' : 'BACK TO HOME' }}</span>
+          </a>
+
+          <span class="glass-pill">
+            <span class="status-dot status-dot--blue" aria-hidden="true"></span>
+            <span>{{ isFr() ? '2 CRÉNEAUX OUVERTS CETTE SEMAINE' : 'BOOKING NEW BUILDS • 2 SLOTS OPEN' }}</span>
+          </span>
+        </div>
+
+        <div class="intake-hero__grid">
+          <h1 id="intake-title" class="intake-hero__title">
+            <span class="title-metallic">{{ isFr() ? 'CONCEVONS' : "LET'S" }}</span>
+            <span class="title-metallic">{{ isFr() ? 'VOTRE SYSTÈME' : 'ENGINEER YOUR' }}</span>
+            <span class="intake-hero__title-accent">{{ isFr() ? 'DE CONVERSION' : 'REVENUE SYSTEM' }}</span>
+          </h1>
+
+          <div class="intake-hero__aside">
+            <p class="intake-hero__copy">{{ copy().subcopy }}</p>
+
+            <div class="intake-hero__stats">
+              <div class="intake-hero__stat">
+                <strong>7+</strong>
+                <span>{{ isFr() ? 'Jours Lancement' : 'Day Launch' }}</span>
+              </div>
+              <div class="intake-hero__stat">
+                <strong>100%</strong>
+                <span>{{ isFr() ? 'Propriété Code' : 'Ownership' }}</span>
+              </div>
+              <div class="intake-hero__stat">
+                <strong>&lt;24H</strong>
+                <span>{{ isFr() ? 'Réponse Directe' : 'Reply Time' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Intake Studio + Sticky Live Blueprint -->
+    <section id="booking" class="intake-workspace" aria-label="Project Brief Builder">
+      <div class="container">
+        <div class="readiness-bar">
+          <div class="readiness-bar__head">
+            <span class="readiness-bar__title">
+              {{ isFr() ? 'ÉTAT DU DOSSIER PROJET' : 'PROJECT BRIEF READINESS' }}
+            </span>
+            <span class="readiness-bar__pct">{{ readinessPercent() }}%</span>
+          </div>
+
+          <div class="readiness-bar__track">
+            <span [style.width.%]="readinessPercent()"></span>
+          </div>
+
+          <div class="readiness-bar__steps">
+            <span class="is-ok">✓ 01 {{ isFr() ? 'ARCHITECTURE' : 'ARCHITECTURE' }}</span>
+            <span [class.is-ok]="selectedCapabilities().length > 0">
+              {{ selectedCapabilities().length > 0 ? '✓' : '○' }} 02 {{ isFr() ? 'MODULES' : 'MODULES' }}
+            </span>
+            <span [class.is-ok]="detailsComplete()">
+              {{ detailsComplete() ? '✓' : '○' }} 03 {{ isFr() ? 'COORDONNÉES' : 'DETAILS & CALL' }}
+            </span>
+            <span [class.is-ok]="briefComplete()">
+              {{ briefComplete() ? '✓' : '○' }} 04 {{ isFr() ? 'BRIEF' : 'PROJECT BRIEF' }}
+            </span>
+          </div>
+        </div>
+
+        @if (!formSubmitted()) {
+          <form (ngSubmit)="submitForm()" novalidate class="intake-grid">
+            <div class="intake-stack">
+              <!-- Module 01: Architecture Tier -->
+              <article class="surface-card intake-card">
+                <div class="intake-card__head">
+                  <span class="intake-card__num">01</span>
+                  <h2 class="intake-card__title">
+                    {{ isFr() ? 'Choisissez Votre Architecture' : 'Choose Your Architecture' }}
+                  </h2>
+                  <span class="intake-card__meta is-hi">{{ selectedTier().name }}</span>
+                </div>
+
+                <div class="tier-select-grid" role="group" [attr.aria-label]="copy().form.packageLabel">
+                  @for (tier of tiers(); track tier.id) {
+                    <button
+                      type="button"
+                      class="tier-opt"
+                      [class.is-selected]="selectedPlanId() === tier.id"
+                      (click)="selectedPlanId.set(tier.id)"
+                    >
+                      <div class="tier-opt__top">
+                        <span class="tier-opt__name">{{ tier.name }}</span>
+                        @if (tier.recommended) {
+                          <span class="tier-opt__tag">{{ isFr() ? 'POPULAIRE' : 'POPULAR' }}</span>
+                        }
+                      </div>
+                      <strong class="tier-opt__price">{{ tier.price }}</strong>
+                      <span class="tier-opt__desc">{{ tier.summary }}</span>
+                      <span class="tier-opt__eta">{{ tierEta(tier.id) }}</span>
+                    </button>
+                  }
+                </div>
+              </article>
+
+              <!-- Module 02: Capabilities Multi-Select -->
+              <article class="surface-card intake-card">
+                <div class="intake-card__head">
+                  <span class="intake-card__num">02</span>
+                  <h2 class="intake-card__title">
+                    {{ isFr() ? 'Fonctionnalités & Automatisations' : 'Capabilities & Stack' }}
+                  </h2>
+                  <span class="intake-card__meta" [class.is-hi]="selectedCapabilities().length > 0">
+                    {{
+                      selectedCapabilities().length
+                        ? selectedCapabilities().length + (isFr() ? ' SÉLECTIONNÉS' : ' SELECTED')
+                        : (isFr() ? 'CHOIX MULTIPLE' : 'MULTI-SELECT')
+                    }}
+                  </span>
+                </div>
+
+                <div class="cap-grid">
+                  @for (cap of capabilityOptions; track cap.id) {
+                    <button
+                      type="button"
+                      class="cap-pill"
+                      [class.is-selected]="hasCapability(cap.id)"
+                      (click)="toggleCapability(cap.id)"
+                    >
+                      <span>{{ hasCapability(cap.id) ? '✓' : '+' }}</span>
+                      <span>{{ isFr() ? cap.fr : cap.en }}</span>
+                    </button>
+                  }
+                </div>
+              </article>
+
+              <!-- Module 03: Contact Details + Live Discovery Call Slot -->
+              <article class="surface-card intake-card">
+                <div class="intake-card__head">
+                  <span class="intake-card__num">03</span>
+                  <h2 class="intake-card__title">
+                    {{ isFr() ? 'Vos Coordonnées & Appel' : 'Your Details & Call Slot' }}
+                  </h2>
+                  <span class="intake-card__meta">{{ isFr() ? 'REQUIS *' : 'REQUIRED *' }}</span>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="lead-name">{{ copy().form.nameLabel }} *</label>
+                    <input
+                      id="lead-name"
+                      name="name"
+                      type="text"
+                      autocomplete="name"
+                      class="form-input"
+                      [ngModel]="name()"
+                      (ngModelChange)="name.set($event)"
+                      [placeholder]="copy().form.namePlaceholder"
+                      required
+                    />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="lead-email">{{ copy().form.emailLabel }} *</label>
+                    <input
+                      id="lead-email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      class="form-input"
+                      [ngModel]="email()"
+                      (ngModelChange)="email.set($event)"
+                      [placeholder]="copy().form.emailPlaceholder"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label class="field-label" for="lead-phone">{{ copy().form.phoneLabel }} *</label>
+                    <div class="phone-input-group">
+                      <input
+                        id="lead-phone-code"
+                        name="phoneDialCode"
+                        type="tel"
+                        autocomplete="tel-country-code"
+                        list="phone-dial-presets"
+                        maxlength="7"
+                        class="phone-input-group__code"
+                        [attr.aria-label]="copy().form.phoneCodeLabel"
+                        [ngModel]="phoneDialCode()"
+                        (ngModelChange)="onDialCodeChange($event)"
+                        placeholder="+212"
+                        required
+                      />
+                      <datalist id="phone-dial-presets">
+                        @for (preset of dialCodePresets; track preset.dial + preset.label) {
+                          <option [value]="preset.dial">{{ preset.label }}</option>
+                        }
+                      </datalist>
+                      <input
+                        id="lead-phone"
+                        name="phoneNumber"
+                        type="tel"
+                        autocomplete="tel-national"
+                        class="phone-input-group__number"
+                        [ngModel]="phoneNumber()"
+                        (ngModelChange)="phoneNumber.set($event)"
+                        [placeholder]="phonePlaceholder()"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="lead-url">{{ copy().form.websiteLabel }}</label>
+                    <input
+                      id="lead-url"
+                      name="websiteUrl"
+                      type="url"
+                      autocomplete="url"
+                      class="form-input"
+                      [ngModel]="websiteUrl()"
+                      (ngModelChange)="websiteUrl.set($event)"
+                      [placeholder]="copy().form.websitePlaceholder"
+                    />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="lead-goal">{{ copy().form.goalLabel }}</label>
+                  <select
+                    id="lead-goal"
+                    name="goal"
+                    class="form-input"
+                    [ngModel]="goal()"
+                    (ngModelChange)="goal.set($event)"
+                  >
+                    <option value="">{{ copy().form.goalPlaceholder }}</option>
+                    @for (opt of copy().form.goalOptions; track opt) {
+                      <option [value]="opt">{{ opt }}</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="call-slot-box">
+                  <div class="call-slot-box__head">
+                    <span class="field-label">{{ copy().form.callSlotToggleLabel }}</span>
+                    <button
+                      type="button"
+                      class="slot-mode-btn"
+                      [class.is-active]="!includeCallSlot()"
+                      (click)="includeCallSlot.set(!includeCallSlot())"
+                    >
+                      {{ includeCallSlot() ? copy().form.callSlotSkipLabel : copy().scheduler.selectDayLabel }}
+                    </button>
+                  </div>
+
+                  @if (includeCallSlot()) {
+                    <div class="day-grid">
+                      @for (day of copy().scheduler.days; track day.isoDate; let idx = $index) {
+                        <button
+                          type="button"
+                          class="day-pill"
+                          [class.is-selected]="selectedDayIndex() === idx"
+                          (click)="selectDay(idx)"
+                        >
+                          <span class="day-pill__label">{{ day.label }}</span>
+                          <span class="day-pill__date">{{ day.date }}</span>
+                        </button>
+                      }
+                    </div>
+
+                    <div class="time-grid">
+                      @for (time of copy().scheduler.times; track time; let tIdx = $index) {
+                        <button
+                          type="button"
+                          class="time-pill"
+                          [class.is-selected]="selectedTimeIndex() === tIdx && !isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)"
+                          [disabled]="isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)"
+                          (click)="selectTime(tIdx)"
+                        >
+                          <span>{{ time }}</span>
+                          @if (isSlotBooked(copy().scheduler.days[selectedDayIndex()].isoDate, time)) {
+                            <span class="time-pill__booked">{{ copy().scheduler.bookedTag }}</span>
+                          }
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
+              </article>
+
+              <!-- Module 04: Launch Timeline & Project Brief -->
+              <article class="surface-card intake-card">
+                <div class="intake-card__head">
+                  <span class="intake-card__num">04</span>
+                  <h2 class="intake-card__title">
+                    {{ isFr() ? 'Délai & Brief du Projet' : 'Launch Window & Brief' }}
+                  </h2>
+                  <span class="intake-card__meta">{{ isFr() ? 'REQUIS *' : 'REQUIRED *' }}</span>
+                </div>
+
+                <div class="field-group">
+                  <span class="field-label">{{ isFr() ? 'Cadence souhaitée' : 'Target Launch Window' }}</span>
+                  <div class="timeline-pill-row">
+                    @for (tl of timelineOptions; track tl.id) {
+                      <button
+                        type="button"
+                        class="timeline-pill"
+                        [class.is-selected]="selectedTimelineId() === tl.id"
+                        (click)="selectedTimelineId.set(tl.id)"
+                      >
+                        {{ isFr() ? tl.fr : tl.en }}
+                      </button>
+                    }
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="lead-notes">{{ copy().form.notesLabel }} *</label>
+                  <textarea
+                    id="lead-notes"
+                    name="notes"
+                    rows="4"
+                    class="form-input form-textarea"
+                    [ngModel]="notes()"
+                    (ngModelChange)="notes.set($event)"
+                    [placeholder]="copy().form.notesPlaceholder"
+                    required
+                  ></textarea>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sticky Live System Blueprint Column -->
+            <aside class="blueprint-aside">
+              <div class="surface-card blueprint-card">
+                <div class="blueprint-card__head">
+                  <span class="blueprint-card__title">
+                    {{ isFr() ? 'PLAN SYSTÈME EN DIRECT' : 'LIVE SYSTEM BLUEPRINT' }}
+                  </span>
+                  <span class="status-dot status-dot--blue" aria-hidden="true"></span>
+                </div>
+
+                <div class="blueprint-card__box">
+                  <span class="blueprint-card__label">{{ copy().form.packageLabel }}</span>
+                  <strong class="blueprint-card__val">{{ selectedTier().name }} — {{ selectedTier().price }}</strong>
+                </div>
+
+                <div class="blueprint-card__split">
+                  <div class="blueprint-card__box">
+                    <span class="blueprint-card__label">{{ isFr() ? 'DÉLAI ESTIMÉ' : 'SPRINT ETA' }}</span>
+                    <strong class="blueprint-card__val">{{ estimatedDelivery() }}</strong>
+                  </div>
+                  <div class="blueprint-card__box">
+                    <span class="blueprint-card__label">{{ isFr() ? 'CADENCE' : 'TIMELINE' }}</span>
+                    <strong class="blueprint-card__val">{{ selectedTimelineLabel() }}</strong>
+                  </div>
+                </div>
+
+                <div class="blueprint-card__box">
+                  <span class="blueprint-card__label">{{ isFr() ? 'MODULES ACTIVÉS' : 'ACTIVE STACK' }}</span>
+                  @if (selectedCapabilityLabels().length) {
+                    <div class="blueprint-card__chips">
+                      @for (label of selectedCapabilityLabels(); track label) {
+                        <span class="blueprint-card__chip">{{ label }}</span>
+                      }
+                    </div>
+                  } @else {
+                    <span class="blueprint-card__val" style="opacity: 0.55">
+                      {{ isFr() ? 'Sélectionnez à gauche' : 'Select modules on left' }}
+                    </span>
+                  }
+                </div>
+
+                <div class="blueprint-card__box">
+                  <span class="blueprint-card__label">{{ isFr() ? 'CLIENT' : 'CLIENT' }}</span>
+                  <strong class="blueprint-card__val">
+                    {{ name().trim() || (isFr() ? 'Non saisi' : 'Not entered yet') }}
+                  </strong>
+                </div>
+
+                <div class="blueprint-card__box">
+                  <span class="blueprint-card__label">{{ isFr() ? 'CRÉNEAU APPEL 15 MIN' : '15-MIN DISCOVERY CALL' }}</span>
+                  <strong class="blueprint-card__val">{{ selectedSlotDisplay() }}</strong>
+                </div>
+
+                @if (formError()) {
+                  <p class="error-banner" role="alert">{{ copy().form.validationError }}</p>
+                }
+
+                @if (submitIssue()) {
+                  <p class="error-banner" role="alert">{{ submitIssue() }}</p>
+                }
+
+                <button
+                  type="submit"
+                  class="btn btn--primary btn--lg btn--full"
+                  [disabled]="formSubmitting()"
+                >
+                  <span>{{ formSubmitting() ? copy().form.submittingButton : copy().form.submitButton }}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+
+                <p class="blueprint-card__trust">
+                  {{ isFr() ? '30 % ACOMPTE • CODE SOURCE 100 % • RÉPONSE <24H' : '30% ADVANCE • 100% CODE OWNERSHIP • <24H REPLY' }}
+                </p>
+              </div>
+
+              <div class="surface-card blueprint-card">
+                <span class="blueprint-card__label">{{ copy().emailsLabel }}</span>
+                <a href="mailto:abarri.ilyas@gmail.com" class="contact-link">abarri.ilyas&#64;gmail.com ↗</a>
+                <span class="blueprint-card__label" style="margin-top: 6px">{{ copy().locationLabel }}</span>
+                <p style="font-size: 0.84rem; color: var(--text-secondary)">{{ copy().locationValue }}</p>
+              </div>
+            </aside>
+          </form>
+        } @else {
+          <div class="surface-card intake-card inquiry-success" role="status">
+            <div class="inquiry-success__head">
+              <span class="status-dot status-dot--blue" aria-hidden="true"></span>
+              <h2>{{ copy().form.successTitle }}</h2>
+            </div>
+            <p class="inquiry-success__msg">{{ copy().form.successMessage }}</p>
+            <div class="inquiry-success__summary">
+              <div><span>{{ copy().form.packageLabel }}:</span> <strong>{{ selectedTier().name }} — {{ selectedTier().price }}</strong></div>
+              <div><span>{{ copy().form.nameLabel }}:</span> <strong>{{ name() }}</strong></div>
+              <div><span>{{ copy().form.emailLabel }}:</span> <strong>{{ email() }}</strong></div>
+              <div><span>{{ copy().form.phoneLabel }}:</span> <strong>{{ formattedPhoneDisplay() }}</strong></div>
+              <div><span>{{ isFr() ? 'Modules' : 'Capabilities' }}:</span> <strong>{{ selectedCapabilityLabels().join(' • ') }}</strong></div>
+              <div><span>{{ isFr() ? 'Cadence' : 'Launch Window' }}:</span> <strong>{{ selectedTimelineLabel() }}</strong></div>
+              <div><span>15-Min Call:</span> <strong>{{ selectedSlotDisplay() }}</strong></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <button type="button" class="btn btn--secondary btn--sm" (click)="resetForm()">
+                {{ copy().form.resetButton }}
+              </button>
+              <a routerLink="/" class="btn btn--primary btn--sm">
+                {{ isFr() ? '← Retour à l’accueil' : '← Back to Home' }}
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+
+  <app-footer [showCta]="false" />
+</div>

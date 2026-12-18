@@ -3,8 +3,8 @@
     <div class="booking-grid">
       <!-- Left Column: Info & Contact -->
       <div class="booking-left">
-        <span class="eyebrow">{{ copy().eyebrow }}</span>
-        <h2 id="booking-title" class="section-title">{{ copy().headline }}</h2>
+        <span class="eyebrow">{{ isFr() ? '07 · DÉMARRER UN PROJET' : '07 · START A PROJECT' }} — {{ copy().eyebrow }}</span>
+        <h2 id="booking-title" class="section-title title-metallic">{{ copy().headline }}</h2>
         <p class="section-subtitle">{{ copy().subcopy }}</p>
 
         <div class="contact-meta">

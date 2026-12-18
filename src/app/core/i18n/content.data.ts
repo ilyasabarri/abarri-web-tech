@@ -23,12 +23,12 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       menuCloseLabel: 'Close navigation menu',
     },
     hero: {
-      eyebrow: 'HIGH-SPEED WEB & AUTOMATION DIVISION • ABARRI.TECH',
-      headline: 'Custom Booking Websites & Automated Lead Systems Starting From 7 Days.',
+      eyebrow: 'CUSTOM WEB ENGINEERING • BACKED BY ABARRI TECHNOLOGY',
+      headline: 'Digital Systems That Convert',
       subheadline:
-        'Whatever your business, we engineer your virtual presence in the best way possible. Stop losing mobile visitors and after-hours inquiries to slow, static websites—get a custom conversion platform connected to your calendar, SMS/WhatsApp, and CRM in as little as 7 days for one flat fee.',
-      primaryCta: 'Book a 15-Minute Demo Call',
-      secondaryCta: 'Explore Live Demos',
+        'Custom conversion websites, live booking engines, and automated CRM/WhatsApp lead funnels—engineered from scratch and delivered starting from 7 days for one flat fee.',
+      primaryCta: 'Book 15-Min Demo',
+      secondaryCta: 'Live Systems',
       trustStrip: [
         {
           title: '7-Day Minimum Turnaround',
@@ -709,12 +709,12 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
       menuCloseLabel: 'Fermer le menu',
     },
     hero: {
-      eyebrow: 'DIVISION WEB & AUTOMATISATION HAUTE VÉLOCITÉ • ABARRI.TECH',
-      headline: 'Sites de Réservation Sur Mesure & Systèmes de Leads Automatisés dès 7 Jours.',
+      eyebrow: 'INGÉNIERIE WEB SUR MESURE • PROPULSÉ PAR ABARRI TECHNOLOGY',
+      headline: 'Systèmes Digitaux Qui Convertissent',
       subheadline:
-        'Quel que soit votre secteur d’activité, nous concevons votre présence digitale de la meilleure façon possible. Ne perdez plus de visiteurs mobiles ni de demandes hors horaires sur un site lent : obtenez une plateforme connectée à votre agenda, SMS/WhatsApp et CRM à partir de 7 jours pour un tarif unique.',
-      primaryCta: 'Réserver un Appel Démo de 15 Min',
-      secondaryCta: 'Explorer les Démos Live',
+        'Sites haute conversion, moteurs de réservation 24/7 et tunnels CRM/WhatsApp automatisés—conçus sur mesure et livrés à partir de 7 jours pour un tarif unique transparent.',
+      primaryCta: 'Appel Démo 15 Min',
+      secondaryCta: 'Systèmes Live',
       trustStrip: [
         {
           title: 'Délai Minimum : 7 Jours',
